@@ -3,11 +3,36 @@
 > **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
-> 空间插单可行性证据。当前结论由 **R0–R3 + V2** 支撑（研究蓝图 R0–R7 的
-> 前五级）：R0 确定性几何、R1 随机路况、R2 平台选择、R3 MC 预测（裁决均
-> `ACCEPT-FEASIBLE` 限定句，`docs/r3-editorial-decision.md`）、V2 为
-> 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
+> 空间插单可行性证据。当前结论由 **R0–R4 + V2** 支撑（研究蓝图 R0–R7 的
+> 前六级）：R0 确定性几何、R1 随机路况、R2 平台选择、R3 MC 预测、
+> R4 空间系统流（裁决均 `ACCEPT-FEASIBLE` 限定句，
+> `docs/r4-editorial-decision.md`）、V2 为随机 + 选择的空间单元
+> （`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R4：空间系统流
+
+R4 是蓝图里唯一的大跳：把单元模型升级为系统层——订单按泊松流到达、
+12 名骑手在平面城市中取餐/送餐/空闲、优先订单 C 到达时按 MC 预测
+评估是否插入"在途送 B"的骑手。基准与处理共享同一批订单（订单级
+CRN）；分配由系统状态决定（插单可改变后续分配，这是被测量的连锁代价）。
+
+```powershell
+python .\r4_system_simulation.py --self-check
+python .\r4_system_simulation.py --csv .\r4_results.csv > .\r4_results.json
+python .\r4_reproduction_review.py .\r4_system_simulation.py
+python .\r4_adversarial_sweep.py
+```
+
+默认 12 骑手、λ 非峰 0.2/峰 0.4、`slack=10`、`alpha=10%`、`delta=1.0`、
+插单 MC `M=100`；复现审查 3 seed × 6 情景（订单生成重放 + 到达链重算 +
+MC 插单协议重放）；对抗网格 54 格点 + 24 行负载敏感性写入
+`r4_adversarial_results.csv` / `r4_load_sensitivity.csv`。核心结论：
+系统层存在可行格点（6/54，非峰期、alpha≥5%），但 **C 提速中位数仅
+1.55 分钟**（单元层 5–14 分钟，对照不同导致量级缩水）；**插单价值随
+负载上升**（重载时 C 快 12–19 分且系统总配送时间下降——拥堵泄压阀）；
+**系统级 B 风险方向混合**（18 降/18 升/18 持平）；基准 B 风险随负载
+升至 2%–79%（ETA 承诺被订单链推迟，承诺体系重载下崩溃）。
 
 ## R3：蒙特卡洛预测单元
 

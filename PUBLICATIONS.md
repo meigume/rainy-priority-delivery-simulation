@@ -133,3 +133,27 @@ low 全过、medium_peak slack≥20、high_offpeak/high_peak slack≥20。
 保守准入的福利含义未评估；无系统层（R4）、无 A 负担（R6）。
 裁决 `ACCEPT-FEASIBLE`（MC 预测域限定句，`docs/r3-editorial-decision.md`）。
 **Depends on:** P-20260911-r2（平台选择基线）
+
+## [P-20260911-r4] 系统层：插单价值缩水、负载依赖、B 风险方向混合（R4）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation / mechanism（合成空间系统流域）
+**Claim:** 系统层存在可行格点（6/54，非峰期、alpha≥5%、delta≤1 分）；
+系统层 C 提速中位数 1.55 分（单元层 5–14 分——对照不同导致量级缩水）；
+插单价值随负载上升、重载时系统总配送时间下降（medium_peak λ=1.0：
+C +19.5 分、系统 −13.8 分——插单是拥堵泄压阀）；系统级 B 风险变化
+方向混合（18 降/18 升/18 持平）；基准 B 风险随负载升至 2%–79%
+（ETA 承诺被订单链推迟，承诺体系在重载下崩溃）。
+**Method and evidence:** `r4_system_simulation.py`（SHA-256
+`18770BE1E199CDE17A59C0B9714EBDC85786D3E77564E0CD853BDEDAE1292942`）；
+复现 `python .\r4_reproduction_review.py .\r4_system_simulation.py`
+（3 seed × 6 情景 PASS：订单生成重放、到达链重算、MC 插单协议重放）；
+对抗 `python .\r4_adversarial_sweep.py`（54 格点 + 负载敏感性）。
+**Observed results:** 6/54 可行格点；C 提速 p50=1.55 分；b_risk_delta
+符号 18/18/18 均衡；负载敏感性 24 行；插单可行/拒绝/未兑现示例齐备。
+**Analysis and limits:** 每格点单 seed、样本小；alpha=1% 峰期不可达主要
+是承诺体系缺陷；无拒单/抢单、备餐=0、骑手无拒绝权。开发中修复两个
+bug（插单后缺完成事件、订单对象污染），复现一致。
+裁决 `ACCEPT-FEASIBLE`（系统域限定句 + 两条边界记录，
+`docs/r4-editorial-decision.md`）。
+**Depends on:** P-20260911-r3（MC 预测基线）

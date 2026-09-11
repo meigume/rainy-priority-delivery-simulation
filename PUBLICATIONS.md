@@ -112,3 +112,24 @@ low 全过、medium_peak slack≥20、high_offpeak/high_peak slack≥20。
 无系统层（R4）；A 无拒绝权（R6）。可分离性弱化是准入面效应，非灾难。
 裁决 `ACCEPT-FEASIBLE`（随机+选择域限定句，`docs/r2-editorial-decision.md`）。
 **Depends on:** P-20260911-r1（单候选随机基线）
+
+## [P-20260911-r3] MC 预测修好准入乐观（R3）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation / mechanism（合成随机+选择+MC 预测单元域）
+**Claim:** 决策前 M 次抽样预测使 216/216 格点全部满足约束——R2 期望预测
+下失败的 33 个 alpha=1% 大雨/薄承诺格点全部转正且 0 误伤；预测校准不再
+系统性乐观；代价为准入率下降（如 high_offpeak alpha=1% slack=5：
+21.7%→13.8%）。主随机流与 R2 一致（换预测工具未改实际协议）。
+**Method and evidence:** `r3_mc_prediction_unit.py`（SHA-256
+`05C78A0FEDE6411EF0E661DAC02FB5CE65DE98393DF3E2CC3550E83B40DCF369`）；
+复现 `python .\r3_reproduction_review.py .\r3_mc_prediction_unit.py`
+（3 seed × 6 情景 PASS，MC 协议独立重放 + R2 交叉验证）；对抗
+`python .\r3_adversarial_sweep.py`（216 格点 × R2/R3 对比）。
+**Observed results:** 216/216 可行；R3 实际 B 破线率几乎全 0（个别
+0.48%）；预测风险均值与实际同量级；未兑现 ≤1.1% 为贴线单元
+（M=200 估计误差）。
+**Analysis and limits:** M=200 为 [S] 设定；每格点单 seed（V4 需上界）；
+保守准入的福利含义未评估；无系统层（R4）、无 A 负担（R6）。
+裁决 `ACCEPT-FEASIBLE`（MC 预测域限定句，`docs/r3-editorial-decision.md`）。
+**Depends on:** P-20260911-r2（平台选择基线）

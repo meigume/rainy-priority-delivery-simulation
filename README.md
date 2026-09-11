@@ -3,11 +3,32 @@
 > **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
-> 空间插单可行性证据。当前结论由 **R0 + R1 + R2 + V2** 支撑（研究蓝图
-> R0–R7 的前四级）：R0 确定性几何、R1 随机路况、R2 平台选择（裁决均
-> `ACCEPT-FEASIBLE` 限定句，`docs/r2-editorial-decision.md`）、V2 为
+> 空间插单可行性证据。当前结论由 **R0–R3 + V2** 支撑（研究蓝图 R0–R7 的
+> 前五级）：R0 确定性几何、R1 随机路况、R2 平台选择、R3 MC 预测（裁决均
+> `ACCEPT-FEASIBLE` 限定句，`docs/r3-editorial-decision.md`）、V2 为
 > 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R3：蒙特卡洛预测单元
+
+R3 只换 R2 的一个机制：准入预测从"期望时间（B 风险 0/1）"换成
+**决策前 M 次抽样**——对每个候选预演 200 次雨天运气，估计
+`P(T_B > ETA + SLACK)` 与期望 C 提速；实际运行用**独立**的实际乘数
+（预测与实测真正分离）。
+
+```powershell
+python .\r3_mc_prediction_unit.py --self-check
+python .\r3_mc_prediction_unit.py --csv .\r3_results.csv > .\r3_results.json
+python .\r3_reproduction_review.py .\r3_mc_prediction_unit.py
+python .\r3_adversarial_sweep.py
+```
+
+默认每情景 240 单元、2 个候选、`M=200`、`slack=10`、`alpha=10%`、
+`delta=1.0`；复现审查 3 seed × 6 情景（MC 抽样协议独立重放 + 与 R2
+主随机流交叉验证）；对抗网格 216 格点 × R2/R3 对比写入
+`r3_adversarial_results.csv`。核心结论：**216/216 格点全部可行——
+期望预测失败的 33 个 alpha=1% 大雨格点全部被 MC 预测修好且 0 误伤**；
+预测校准不再系统性乐观；代价为准入率下降（更保守）。
 
 ## R2：平台选择单元
 

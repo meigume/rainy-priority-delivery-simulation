@@ -111,3 +111,28 @@
 
 ### Required correction
 - 无需修正。R3 将把准入预测改为决策前多次抽样，检验预测乐观能否被修好。
+
+## Review of P-20260911-r3
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句，
+`docs/r3-editorial-decision.md`）
+
+### Verification log
+- 复现（3 seed × 6 情景）：PASS。审查器独立实现 MC 抽样协议
+  （派生随机流 + 固定抽取顺序）并逐单元重算 risk_hat/saving_hat/
+  incr_hat/eligible/选择/拒绝原因，与实际到达、B 风险、未兑现一起
+  与作者输出比对；参数清单与模块常量一致。
+- 交叉验证（与 R2）：draw_fingerprint 相同；选择无关字段（几何、eta、
+  c_base、各候选 b_base/b_risk_base、服务器选择）逐单元一致——换预测
+  工具未改实际协议。
+- 对抗（216 格点 × R2/R3 对比）：216/216 可行；R2 的 33 个失败格点
+  全部转正、0 误伤；校准与准入率代价保留；未兑现例保留。
+
+### Decisive issues
+- M=200 是 [S] 设定；估计噪声决定未兑现率大小，方向性结论不变；
+- 每格点单 seed，alpha=1% 正式达标需 V4 多 seed 单侧上界验证；
+- 保守准入的福利含义未评估（[O] 权衡）；
+- 无系统层（R4）：单元安全 ≠ 系统安全未检验。
+
+### Required correction
+- 无需修正。R4 将引入订单流与骑手池，检验系统层面的连锁代价。

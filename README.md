@@ -3,12 +3,30 @@
 > **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
-> 空间插单可行性证据。当前结论由 **R0–R4 + V2** 支撑（研究蓝图 R0–R7 的
-> 前六级）：R0 确定性几何、R1 随机路况、R2 平台选择、R3 MC 预测、
-> R4 空间系统流（裁决均 `ACCEPT-FEASIBLE` 限定句，
-> `docs/r4-editorial-decision.md`）、V2 为随机 + 选择的空间单元
+> 空间插单可行性证据。当前结论由 **R0–R4 + V5 + V2** 支撑（研究蓝图
+> R0–R7 的前七级）：R0 确定性几何、R1 随机路况、R2 平台选择、R3 MC 预测、
+> R4 空间系统流、V5 可行域边界图（裁决均 `ACCEPT-FEASIBLE` 限定句，
+> `docs/r5-editorial-decision.md`）、V2 为随机 + 选择的空间单元
 > （`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## V5：可行域边界图
+
+V5 不改模型（复用 R4），把系统负载作为横轴画出完整边界图：432 格点
+（6 情景 × λ 八档 × alpha{1%,5%,10%} × delta{0.5,1,2}），每格点分类为
+可行且兑现 / 准入但低兑现 / 拒绝插单 / B 风险失控。
+
+```powershell
+python .\r5_frontier_map.py            # 主扫描 → r5_frontier_map.csv + 边界表
+python .\r5_frontier_map.py --stability  # 关键格点 3-seed 分类复核
+```
+
+核心结论：**可行域是一条窄带**——3-seed 多数类仅 14/432 格点可行
+（负载率 0.44–0.66、alpha≥5%、中高雨、delta≤1 分钟）；三层结构
+（轻载插单无价值 / 中载可行带 / 重载承诺崩溃）跨 seed 稳定；
+**单 seed 下 63.9% 格点分类漂移**——精确边界需 V4 多 seed 置信上界；
+低雨无可行格点（价值窗口不在风平浪静时）；B 风险失控占多数类 73.6%，
+多为 baseline 承诺崩溃而非插单所致。
 
 ## R4：空间系统流
 

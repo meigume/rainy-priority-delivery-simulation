@@ -163,3 +163,27 @@
 ### Required correction
 - 无需修正。V5 需把"承诺崩溃"与"插单价值"分开画（负载边界图）；
   V4 需多 seed 置信上界。
+
+## Review of P-20260911-r5
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 边界不确定性记录，`docs/r5-editorial-decision.md`）
+
+### Verification log
+- 模型层：R4 复现（3 seed × 6 情景 PASS）继续有效，V5 未改模型。
+- 扫描协议：432 格点主扫描 + 3-seed 全网格（1296 次系统仿真）由同一
+  脚本重跑；3-seed 多数类分布与漂移率（63.9%）如实记录。
+- 对抗：全部格点保留（含 336 个 B 风险失控、24 个拒绝、50 个低兑现、
+  22 个可行）；分类优先级与阈值固定；未删格点、未调阈值。
+
+### Decisive issues
+- 单 seed 精确边界不可靠（63.9% 格点漂移）——V5 只能裁决形态，
+  不能裁决精确边界；
+- 负载率是 [S] 解析近似；
+- 低雨无可行格点（价值窗口不在轻载）——反直觉但跨 seed 稳定；
+- B 风险失控多为 baseline 承诺崩溃，非插单所致（b_risk_baseline_break
+  标注保留）。
+
+### Required correction
+- 无需修正。V4（多 seed 置信上界）是把窄带边界钉稳的前置条件；
+  R6 将把骑手 A 的负担与拒绝权建模。

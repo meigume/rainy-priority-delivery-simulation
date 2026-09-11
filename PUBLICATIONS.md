@@ -157,3 +157,26 @@ bug（插单后缺完成事件、订单对象污染），复现一致。
 裁决 `ACCEPT-FEASIBLE`（系统域限定句 + 两条边界记录，
 `docs/r4-editorial-decision.md`）。
 **Depends on:** P-20260911-r3（MC 预测基线）
+
+## [P-20260911-r5] 可行域边界图：窄带形态（V5）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统流域，形态级）
+**Claim:** 可行带存在且跨 3 seed 形态稳定（多数类 14/432 格点，
+负载率 0.44–0.66、alpha≥5%、中高雨、delta≤1 分）；三层结构
+（轻载无价值/中载可行带/重载承诺崩溃）跨 seed 稳健；单 seed 下
+63.9% 格点分类在 seed 间漂移（精确边界需 V4 置信上界）；低雨无
+可行格点（价值窗口不在轻载）；B 风险失控占多数类 73.6%，多为
+baseline 承诺崩溃而非插单所致。
+**Method and evidence:** `r5_frontier_map.py`（SHA-256
+`F530EEDC624FC6BA145FE1F2437EB76CE8ACD9E2D11D069B4AE7B6E765E851C5`，
+分析层，复用 `r4_system_simulation.py` SHA-256
+`18770BE1...D1292942`）；扫描 `python .\r5_frontier_map.py`
+（432 格点）；3-seed 全网格形态复核（1296 次系统仿真）。
+**Observed results:** 主扫描 22 feasible / 336 b_risk_break / 50
+low_fulfillment / 24 reject；3-seed 多数类 14/318/10/90；边界表与
+delta 敏感性（66/432 格点随 delta 改变区域）见 r5_frontier_output.txt。
+**Analysis and limits:** 地形图非精确地图（边界漂移 63.9%）；负载率为
+解析近似；继承 R4 的全部 [S] 简化。裁决 `ACCEPT-FEASIBLE`（形态级
+限定句 + 边界不确定性记录，`docs/r5-editorial-decision.md`）。
+**Depends on:** P-20260911-r4（系统流模型）

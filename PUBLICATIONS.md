@@ -180,3 +180,25 @@ delta 敏感性（66/432 格点随 delta 改变区域）见 r5_frontier_output.t
 解析近似；继承 R4 的全部 [S] 简化。裁决 `ACCEPT-FEASIBLE`（形态级
 限定句 + 边界不确定性记录，`docs/r5-editorial-decision.md`）。
 **Depends on:** P-20260911-r4（系统流模型）
+
+## [P-20260911-v4] 统计钉稳：窄带确认、alpha=1% 不可达（V4）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统流域，统计钉稳）
+**Claim:** 8 个关键格点中 4 个在 200 组共同随机 seed 下通过统计钉稳
+判定（插单发生、B 风险 95% 单侧 Wilson 上界 ≤ alpha、C 提速 p5 ≥
+delta）；可行格点含中雨（a=5%/10%）、大雨（a=10%）与**低雨（a=5%）**
+——修正 V5 单 seed 的"低雨无价值"误判（样本噪声）；alpha=1% 系统层
+不可达（上界 3.99%–6.43%，多为基准承诺崩溃）；窄带右边界陡峭
+（λ 0.2→0.3 上界 3.99%→7.37%）。
+**Method and evidence:** `v4_confidence_analysis.py`（SHA-256
+`E6A9E2CAC7CD9BEA6FAFDEE760853EA3C9739E51AA8E32EEB1BD156DBCCB05B0`，
+统计层，复用 `r4_system_simulation.py`）；运行
+`python .\v4_confidence_analysis.py --seeds 200`（8 格点 × 200 seed）。
+**Observed results:** pass 4/8（medium_offpeak a=5/10、high_offpeak
+a=10、low_offpeak a=5）；fail 4/8（alpha=1% ×2、右边界、重载崩溃）；
+C 提速 p5 0.93–1.97 分；30-seed 预跑 p5=−2.07（左尾存在）。
+**Analysis and limits:** 8 格点抽样非穷举；Wilson 正态近似；继承 R4/V5
+全部 [S] 简化。裁决 `ACCEPT-FEASIBLE`（统计钉稳限定句 + 三条边界
+记录，`docs/v4-editorial-decision.md`）。
+**Depends on:** P-20260911-r5（边界图）

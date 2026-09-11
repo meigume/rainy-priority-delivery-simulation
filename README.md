@@ -3,12 +3,27 @@
 > **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
-> 空间插单可行性证据。当前结论由 **R0–R4 + V5 + V2** 支撑（研究蓝图
-> R0–R7 的前七级）：R0 确定性几何、R1 随机路况、R2 平台选择、R3 MC 预测、
-> R4 空间系统流、V5 可行域边界图（裁决均 `ACCEPT-FEASIBLE` 限定句，
-> `docs/r5-editorial-decision.md`）、V2 为随机 + 选择的空间单元
+> 空间插单可行性证据。当前结论由 **R0–R4 + V5 + V4 + V2** 支撑（研究蓝图
+> R0–R7 的八级）：R0 确定性几何、R1 随机路况、R2 平台选择、R3 MC 预测、
+> R4 空间系统流、V5 可行域边界图、V4 统计钉稳（裁决均 `ACCEPT-FEASIBLE`
+> 限定句，`docs/v4-editorial-decision.md`）、V2 为随机 + 选择的空间单元
 > （`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## V4：重复模拟与置信区间
+
+V4 是统计层（不改模型，复用 R4）：8 个关键格点 × **200 组共同随机
+seed**，报告 B 风险 95% 单侧 Wilson 上界与 C 提速 pooled 分位数；
+判定"统计钉稳的可行"= 插单发生且上界 ≤ alpha 且 p5 ≥ delta。
+
+```powershell
+python .\v4_confidence_analysis.py --seeds 200   # → v4_ci_results.csv
+```
+
+核心结论：**4/8 格点统计钉稳**（中雨 a=5%/10%、大雨 a=10%、低雨
+a=5%）；**alpha=1% 系统层不可达**（B 风险上界 3.99%–6.43% >> 1%，
+多为基准承诺崩溃）；窄带右边界陡峭（λ 0.2→0.3 上界 3.99%→7.37%）；
+**修正 V5 的"低雨无价值"误判**（200 seed 下低雨格点钉稳可行）。
 
 ## V5：可行域边界图
 

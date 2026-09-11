@@ -187,3 +187,25 @@
 ### Required correction
 - 无需修正。V4（多 seed 置信上界）是把窄带边界钉稳的前置条件；
   R6 将把骑手 A 的负担与拒绝权建模。
+
+## Review of P-20260911-v4
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 三条边界记录，`docs/v4-editorial-decision.md`）
+
+### Verification log
+- 模型层：R4 复现（3 seed × 6 情景 PASS）继续有效，V4 未改模型。
+- 统计层：8 格点 × 200 seed 由同一脚本重跑；Wilson 上界与 pooled
+  分位数独立实现（标准库）；30-seed 预跑与 200-seed 正式结果的差异
+  （C 提速 p5：−2.07 → 0.93–1.97）如实记录。
+- 对抗：4 个 fail 格点保留（alpha=1% ×2、右边界、重载崩溃）；未调
+  阈值、未删格点；"alpha=1% 只认上界<1%"按协议执行。
+
+### Decisive issues
+- 8 格点是抽样：窄带完整轮廓需全网格 × 200 seed（约 2 小时）；
+- Wilson 正态近似：数千样本上充分，极端低风险需更多样本；
+- V5 的"低雨无价值"被 V4 修正为"低雨可行"——单 seed 分类不可依赖；
+- 继承 R4/V5 全部 [S] 简化；A 的负担与拒绝权未建模（R6）。
+
+### Required correction
+- 无需修正。R6 把 A 的负担与拒绝权建模；R7 收入与制度比较。

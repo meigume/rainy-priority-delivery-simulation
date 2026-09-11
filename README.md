@@ -1,6 +1,38 @@
 # 雨天优先插单最小仿真
 
-这是一个可复现的最小离散事件模型，用同一批订单成对运行：
+> **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
+> **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
+> `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
+> 空间插单可行性证据。当前结论版本是 **V2**（`v2_spatial_simulation.py`，
+> 空间 (A,B,C) 插单单元，裁决 `ACCEPT-FEASIBLE`，见
+> `docs/v2-editorial-decision.md` 与 `docs/v2-results.md`）。
+
+## V2：空间插单单元模型
+
+V2 重做最小决策单元 (A,B,C)：A 已取 B 餐在途时，是否让 A 绕到 C 商家取餐、
+先送 C 再送 B。平面欧氏几何、逐路段随机旅行时间（同路段乘数在基准/处理中
+共用，common random numbers）、B 承诺 ETA = 期望直送时间、B 风险 =
+`P(T_B > ETA + 10 分钟)`、C 实际节省 = 同一 C 的基准到达 − 处理到达。
+平台只在“预测 B 风险 ≤ alpha 且预测 C 节省 ≥ delta”的候选中，选预期系统
+增量配送时间最小者插单；不满足则 C 回退基准（非 A 骑手承接）。
+
+```powershell
+python .\v2_spatial_simulation.py --self-check
+python .\v2_spatial_simulation.py --csv .\v2_results.csv > .\v2_results.json
+python .\v2_reproduction_review.py .\v2_spatial_simulation.py
+python .\v2_adversarial_sweep.py
+```
+
+默认每情景 240 个单元、2 个候选 A、`alpha=0.10`、`delta=1.0`；JSON 含逐单元
+64 字段审计输出（A/B/C 坐标、路段乘数、预测与实际的 ETA/到达/B 风险/C 节省/
+系统增量），CSV 为扁平逐单行。复现审查固定 seed `20260909/10/11`；
+对抗网格为 6 情景 × alpha{1%,5%,10%} × delta{0.5,1,2} 共 54 个单元格，
+结果写入 `v2_adversarial_results.csv`。V2 未实现抢单、拒单、退款、补偿、
+价格内生化、骑手收入与平台利润。
+
+## V1（历史版本）：队列插入机制检查器
+
+V1 是历史版本（裁决 `REVISE-UNDETERMINED`，结论 `SUPERSEDED`），保留仅供复现。它是一个可复现的最小离散事件模型，用同一批订单成对运行：
 
 - **普通派单**：新订单追加到预计最早完成的骑手队列尾部。
 - **优先插单**：优先订单插入预计最早完成骑手的“尚未开工普通单”之前；已开工订单不重排。
@@ -9,7 +41,7 @@
 - **C**：C 在两种模式都存在；实际节省定义为 `baseline.actual_arrival - priority.actual_arrival`。
 - `run_simulation(seed=..., mode=...)` 返回订单级结果、`draw_fingerprint` 和汇总，供独立复现脚本调用。
 
-## 准入规则
+## V1 准入规则
 
 默认 `delta=1.0` 分钟、`alpha=0.10`。优先策略的 C 只有同时满足以下**预测**条件才 `admitted=true`：
 
@@ -20,7 +52,7 @@
 
 预测只使用无随机扰动的期望服务时长；实际 B 风险和 C 节省在模拟完成后重新计算。`alpha`、`delta` 是研究者设定的仿真参数，不是平台真实 SLA。
 
-## 运行
+## V1 运行
 
 在仓库根目录执行：
 
@@ -45,6 +77,6 @@ python .\adversarial_sweep.py
 
 该网格是 `[S]` 合成压力测试，不是现实参数估计；结果写入 `adversarial_results.csv`，同时保留候选点和失败区间。
 
-## 有意保留的简化
+## V1 有意保留的简化
 
 这是机制检查器，不是平台校准器：没有真实路网、备餐过程、骑手异质性、价格/收入分成或平台隐藏规则。B/C 是首轮订单级口径；每个 seed 是一组配对模拟，不提供置信区间。雨天只通过服务时长右尾和峰期到达拥堵表示；这些参数应在取得数据后做敏感性分析。

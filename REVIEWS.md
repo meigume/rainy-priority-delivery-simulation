@@ -256,3 +256,29 @@
 ### Required correction
 - 无需修正。蓝图 R0–R7 全部完成；后续扩展（价格内生化、需求弹性、
   供给变化）均属新版本问题。
+
+## Review of P-20260911-r8
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 三条边界记录，`docs/r8-editorial-decision.md`）
+
+### Verification log
+- 复现（3 seed × 6 情景）：PASS。参数清单（含 ETA_MODES）一致；
+  frozen 与 R6 逐订单行为字段与汇总一致（承诺冻结 = R6，交叉验证）；
+  承诺指标逐订单重算（b_risk 用最终 eta、b_eta0_risk 用 eta0、
+  deferral 均值、结构性质：推迟非负、frozen 无推迟、dynamic 存在
+  重估）；汇总与边界。
+- 对抗（36 格点 × 2 模式，r8_grid.csv）：frozen 对照（2 个 5%/10%
+  可行）与 dynamic（3 个 1% 可行：medium_offpeak 全 alpha；low 系因
+  C 提速不达标不可行）如实记录；峰期不可达格点保留。
+
+### Decisive issues
+- 1% 可达格点为单 seed 可达性证据：统计钉稳需 V4 协议 200-seed 复核；
+- 承诺推迟（0.5–8.6 分/单）的消费者价值是 [S] 口径，无数据可判；
+- 动态 ETA 为点估计重估（无置信带）；峰期 1% 仍不可达的剩余根因
+  未分解；
+- 插单率随准入口径连锁上升——机制耦合如实报告，未放大未掩饰。
+
+### Required correction
+- 无需修正。下一优先级：1% 可达格点的 200-seed 钉稳；承诺推迟纳入
+  消费者代价评估。

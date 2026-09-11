@@ -1,0 +1,68 @@
+"""一键验证：跑全部版本的 self-check 与复现审查。
+
+用法：python run_all_checks.py
+失败时返回非零退出码（供 CI 使用）。
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+PY = sys.executable
+ROOT = Path(__file__).parent
+
+SELF_CHECKS = [
+    "priority_simulation.py",
+    "v2_spatial_simulation.py",
+    "r0_geometry_unit.py",
+    "r1_stochastic_unit.py",
+    "r2_selection_unit.py",
+    "r3_mc_prediction_unit.py",
+    "r4_system_simulation.py",
+    "r6_rider_burden.py",
+    "r7_compensation_institutions.py",
+    "r8_dynamic_eta.py",
+]
+
+REVIEWS = [
+    ["reproduction_review.py", "priority_simulation.py"],
+    ["v2_reproduction_review.py", "v2_spatial_simulation.py"],
+    ["r0_reproduction_review.py", "r0_geometry_unit.py"],
+    ["r1_reproduction_review.py", "r1_stochastic_unit.py"],
+    ["r2_reproduction_review.py", "r2_selection_unit.py"],
+    ["r3_reproduction_review.py", "r3_mc_prediction_unit.py"],
+    ["r4_reproduction_review.py", "r4_system_simulation.py"],
+    ["r6_reproduction_review.py", "r6_rider_burden.py"],
+    ["r7_reproduction_review.py", "r7_compensation_institutions.py"],
+    ["r8_reproduction_review.py", "r8_dynamic_eta.py"],
+]
+
+
+def run(cmd: list[str]) -> int:
+    proc = subprocess.run([PY, *cmd], cwd=ROOT, capture_output=True, text=True)
+    tail = "\n".join(proc.stdout.strip().splitlines()[-1:])
+    print(f"[{'OK ' if proc.returncode == 0 else 'FAIL'}] {' '.join(cmd)}  |  {tail}")
+    if proc.returncode != 0:
+        print(proc.stderr[-2000:])
+    return proc.returncode
+
+
+def main() -> int:
+    failed = 0
+    print("== self-checks ==")
+    for script in SELF_CHECKS:
+        failed += run([script, "--self-check"])
+    print("== reproduction reviews ==")
+    for review in REVIEWS:
+        failed += run(review)
+    if failed:
+        print(f"\nFAILED: {failed} 项未通过")
+        return 1
+    print("\nALL CHECKS PASSED")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

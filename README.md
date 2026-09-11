@@ -3,12 +3,32 @@
 > **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
-> 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成**：R0 确定性几何、
-> R1 随机路况、R2 平台选择、R3 MC 预测、R4 空间系统流、V5 可行域
-> 边界图、V4 统计钉稳、R6 骑手负担与拒绝权、R7 报酬与制度（裁决均
-> `ACCEPT-FEASIBLE` 限定句，`docs/r7-editorial-decision.md`），外加
-> V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
+> 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，并进入优化阶段
+> （R8 动态 ETA）**：R0 确定性几何、R1 随机路况、R2 平台选择、R3 MC
+> 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、R6 骑手负担与
+> 拒绝权、R7 报酬与制度、R8 动态 ETA（裁决均 `ACCEPT-FEASIBLE` 限定句，
+> `docs/r8-editorial-decision.md`），外加 V2 随机 + 选择的空间单元
+> （`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R8：动态 ETA（承诺体系改革）
+
+R8 只改一个机制：承诺从"派单时冻结"（frozen，= R6）改为"骑手链
+变化即重估"（dynamic）——每当新订单追加或插单，平台重新计算链上
+所有未完成 B 的 ETA。代价指标：承诺被推迟的次数与分钟（承诺稳定性）。
+
+```powershell
+python .\r8_dynamic_eta.py --self-check
+python .\r8_dynamic_eta.py --csv .\r8_results.csv > .\r8_results.json
+python .\r8_reproduction_review.py .\r8_dynamic_eta.py
+```
+
+默认 CAP=20、`eta-mode=dynamic`；复现审查 3 seed × 6 情景（frozen
+与 R6 逐订单一致 + 承诺指标重算）；网格见 `r8_grid.csv`。核心结论：
+**B 违约率从 frozen 的 2%–41% 降到 dynamic 的 0%–6.8%，并出现整个
+研究链上第一个 alpha=1% 可达格点**（medium_offpeak 非峰）；代价为
+承诺稳定性（每 B 订单平均推迟 0.5–8.6 分钟，峰期最重）；峰期仍
+不可达（medium_peak 2.3%、high_peak 6.8%）。
 
 ## R7：报酬与制度比较（蓝图收官）
 

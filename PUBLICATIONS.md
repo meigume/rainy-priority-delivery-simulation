@@ -246,3 +246,25 @@ R7(dispatch) 与 R6 逐订单一致、结算逐订单重算一致。
 裁决 `ACCEPT-FEASIBLE`（限定句 + 三条边界记录，
 `docs/r7-editorial-decision.md`）。
 **Depends on:** P-20260911-r6（负担与拒绝权）
+
+## [P-20260911-r8] 动态 ETA：修承诺机制（R8，首个优化版本）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation / mechanism（合成系统域 + 动态承诺）
+**Claim:** 动态 ETA（骑手链变化即重估 B 承诺）使 B 违约率从 frozen
+的 2%–41% 降至 0%–6.8%；出现首个 alpha=1% 可达格点（medium_offpeak
+dynamic，违约 0%、C 提速 1.92 分）；峰期仍不可达（medium_peak 2.3%、
+high_peak 6.8%）；代价为承诺稳定性（每 B 订单推迟 0.5–8.6 分/单，
+b_eta0_risk 2%–40% 显示迟到转为"更新过的迟到"）；插单率随准入口径
+连锁上升（如 low_peak 9.1%→18.2%）。R8(frozen) 与 R6 逐订单一致。
+**Method and evidence:** `r8_dynamic_eta.py`（SHA-256
+`1E54CE9FB794BA07C48AC13096D98AD2785C42A476A25477846E76C5A034BB89`）；
+复现 `python .\r8_reproduction_review.py .\r8_dynamic_eta.py`
+（3 seed × 6 情景 PASS，frozen==R6 + 承诺指标重算）；网格
+`r8_grid.csv`（36 格点 × 2 模式）。
+**Observed results:** 6 情景违约率对照、1% 可达格点、推迟代价表、
+插单率变化齐备于 r8_results.json / r8_grid.csv。
+**Analysis and limits:** 1% 格点为单 seed 可达性证据（钉稳需 V4 协议）；
+承诺推迟的消费者价值是 [S] 口径；动态 ETA 为点估计。裁决
+`ACCEPT-FEASIBLE`（限定句 + 三条边界记录，`docs/r8-editorial-decision.md`）。
+**Depends on:** P-20260911-r7（报酬与制度）

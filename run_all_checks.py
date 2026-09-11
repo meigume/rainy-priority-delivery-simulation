@@ -24,6 +24,7 @@ SELF_CHECKS = [
     "r6_rider_burden.py",
     "r7_compensation_institutions.py",
     "r8_dynamic_eta.py",
+    "r9_prep_time.py",
 ]
 
 REVIEWS = [
@@ -37,6 +38,7 @@ REVIEWS = [
     ["r6_reproduction_review.py", "r6_rider_burden.py"],
     ["r7_reproduction_review.py", "r7_compensation_institutions.py"],
     ["r8_reproduction_review.py", "r8_dynamic_eta.py"],
+    ["r9_reproduction_review.py", "r9_prep_time.py"],
 ]
 
 

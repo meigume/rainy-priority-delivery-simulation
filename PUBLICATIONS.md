@@ -268,3 +268,25 @@ b_eta0_risk 2%–40% 显示迟到转为"更新过的迟到"）；插单率随准
 承诺推迟的消费者价值是 [S] 口径；动态 ETA 为点估计。裁决
 `ACCEPT-FEASIBLE`（限定句 + 三条边界记录，`docs/r8-editorial-decision.md`）。
 **Depends on:** P-20260911-r7（报酬与制度）
+
+## [P-20260911-r9] 备餐时间（R9，优化阶段第二版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 备餐分布）
+**Claim:** 备餐时间在系统层被骑手赶路时间大量吸收（PREP_MAX=10 时
+平均等餐 0.5–2 分而非 5 分）；备餐是双刃剑——适度（PREP=5）新增
+高雨非峰 1% 可行格点（C 提速 0.71→1.28，插单相对价值上升），过度
+（PREP=10）摧毁全部 1% 可达（medium_offpeak 插单率归零）；备餐×
+峰期放大 B 风险（high_peak 6.8%→11.4%）与承诺推迟（8.6→9.7 分/单）。
+R9(PREP_MAX=0) 与 R8 逐订单一致。
+**Method and evidence:** `r9_prep_time.py`（SHA-256
+`404D1C74F767A742F5D5F6498FE76280B604F243FDBA1A6CD693A43593C4D52A`）；
+复现 `python .\r9_reproduction_review.py .\r9_prep_time.py`
+（3 seed × 6 情景 PASS，PREP=0==R8 + 等餐/承诺重算）；网格
+`r9_grid.csv`（3 档 PREP × 6 情景 × alpha）。
+**Observed results:** 3 个 1% 可行格点（PREP=0/5 的 medium_offpeak +
+PREP=5 的 high_offpeak）；等餐表、峰期恶化表齐备。
+**Analysis and limits:** prep 为 [S] 均匀分布（真实长尾未测）；峰/非峰
+共用 PREP_MAX；1% 格点单 seed。裁决 `ACCEPT-FEASIBLE`（限定句 +
+三条边界记录，`docs/r9-editorial-decision.md`）。
+**Depends on:** P-20260911-r8（动态 ETA）

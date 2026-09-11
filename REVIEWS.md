@@ -282,3 +282,28 @@
 ### Required correction
 - 无需修正。下一优先级：1% 可达格点的 200-seed 钉稳；承诺推迟纳入
   消费者代价评估。
+
+## Review of P-20260911-r9
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 三条边界记录，`docs/r9-editorial-decision.md`）
+
+### Verification log
+- 复现（3 seed × 6 情景）：PASS。参数清单（含 PREP_MAX_DEFAULT）一致；
+  PREP_MAX=0 与 R8 逐订单行为字段与汇总一致（含承诺指标）；等餐重算
+  （wait_min = pickup_done − 取餐段开始 − 取餐段时长；t_ready =
+  arrival + prep_time；PREP=0 时等餐恒 0；prep_time 越界检查）；
+  承诺指标重算；边界。
+- 对抗（54 格点：3 档 PREP × 6 情景 × alpha{1%,5%,10%}）：1% 列
+  PREP=0 有 1 个可行、PREP=5 有 2 个、PREP=10 无——双刃剑形态
+  跨格点一致；峰期恶化格点保留。
+
+### Decisive issues
+- prep 为 [S] 均匀分布：真实出餐长尾（多数快、少数极慢）未测，
+  长尾可能改变"被吸收"的量级；
+- 峰/非峰共用 PREP_MAX：真实峰期备餐更长未建模；
+- 1% 格点单 seed：钉稳需 V4 协议；
+- 备餐与需求/供给弹性（下一步②）的耦合未测。
+
+### Required correction
+- 无需修正。下一步 ② 雨天需求/供给弹性（订单量与骑手数随雨天变化）。

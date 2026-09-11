@@ -3,13 +3,32 @@
 > **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
-> 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，并进入优化阶段
-> （R8 动态 ETA）**：R0 确定性几何、R1 随机路况、R2 平台选择、R3 MC
-> 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、R6 骑手负担与
-> 拒绝权、R7 报酬与制度、R8 动态 ETA（裁决均 `ACCEPT-FEASIBLE` 限定句，
-> `docs/r8-editorial-decision.md`），外加 V2 随机 + 选择的空间单元
-> （`docs/v2-editorial-decision.md`）。
+> 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
+> （R8 动态 ETA、R9 备餐时间）**：R0 确定性几何、R1 随机路况、R2 平台
+> 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
+> R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间
+> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r9-editorial-decision.md`），
+> 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R9：备餐时间
+
+R9 只加一个机制：订单到达后经过 `prep_time`（[S]：U(0, PREP_MAX)，
+独立派生流）餐才可取；骑手到商家若餐未好则等待。等餐计入骑手链、
+插单预测与动态 ETA。PREP_MAX=0 必须与 R8 逐订单一致（等价铁证）。
+
+```powershell
+python .9_prep_time.py --self-check
+python .9_prep_time.py --csv .9_results.csv > .9_results.json
+python .9_reproduction_review.py .9_prep_time.py
+```
+
+默认 `prep-max=5`、动态 ETA；复现审查 3 seed × 6 情景（PREP=0 == R8
++ 等餐/承诺重算）；网格见 `r9_grid.csv`。核心结论：**备餐时间被骑手
+赶路大量吸收**（PREP=10 时平均等餐仅 0.5–2 分钟）；**备餐是双刃剑**
+——适度（5 分钟）新增高雨非峰 1% 可行格点（插单相对价值上升），过度
+（10 分钟）摧毁全部 1% 可达；备餐×峰期放大 B 风险（high_peak
+6.8%→11.4%）与承诺推迟。
 
 ## R8：动态 ETA（承诺体系改革）
 

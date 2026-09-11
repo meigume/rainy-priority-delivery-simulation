@@ -3,9 +3,32 @@
 > **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
-> 空间插单可行性证据。当前结论版本是 **V2**（`v2_spatial_simulation.py`，
-> 空间 (A,B,C) 插单单元，裁决 `ACCEPT-FEASIBLE`，见
-> `docs/v2-editorial-decision.md` 与 `docs/v2-results.md`）。
+> 空间插单可行性证据。当前结论由 **R0 + V2** 支撑（研究蓝图 R0–R7 的
+> 前两级）：R0 是确定性几何基底层（裁决 `ACCEPT-FEASIBLE` 几何域限定句，
+> `docs/r0-editorial-decision.md`），V2 是随机路况 + 平台选择的空间单元
+> （裁决 `ACCEPT-FEASIBLE` 限定句，`docs/v2-editorial-decision.md`）。
+> 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R0：确定性几何单元（蓝图基底层）
+
+R0 回答最干净的问题：**没有随机、没有平台选择、没有人犯错时，插单在
+几何上可不可能**。单 A、单 B、单 C，路段时间 = 距离/V0 × 期望雨天乘数
+（无扰动，预测=实际；未兑现率 0 是确定性结构，非保护成效）。准入：
+`T_B ≤ ETA + SLACK` 且 C 快于空闲骑手至少 `delta`。
+
+```powershell
+python .\r0_geometry_unit.py --self-check
+python .\r0_geometry_unit.py --csv .\r0_results.csv > .\r0_results.json
+python .\r0_reproduction_review.py .\r0_geometry_unit.py
+python .\r0_adversarial_sweep.py
+```
+
+默认每情景 240 单元、`slack=10` 分钟、`delta=1.0`；复现审查固定 seed
+`20260909/10/11`；对抗网格 72 格点（6 情景 × slack{5,10,15,20} ×
+delta{0.5,1,2}）写入 `r0_adversarial_results.csv`。核心结论：几何可行域
+非空（72/72 格点均含可行单元），且 **B 侧边界由 slack 单调决定、C 侧
+由 delta/服务器距离决定，两约束可分离**；基线承诺余量很薄（高雨峰期
+slack 余量中位数 0.77 分钟），R1 的随机扰动将叠加其上。
 
 ## V2：空间插单单元模型
 

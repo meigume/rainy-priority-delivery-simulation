@@ -1,0 +1,65 @@
+# Reviews（复现与对抗审查记录）
+
+复现审查先查溯源与可复现性，再查推理、边界条件与遗漏的替代解释；
+对抗审查主动寻找使主张失效的反例。被审查声明见 `PUBLICATIONS.md`。
+
+## Review of P-20260909-v1
+
+**Verdict:** revise（对应编辑裁决 `REVISE-UNDETERMINED`）
+
+### Verification log
+- 复现（3 seed：20260909/10/11）：PASS。订单 ID 与随机指纹成对一致、
+  C 逐单准入、B 实际到达风险、C 实际到达差、有限值与概率边界全部重算一致。
+- 对抗（seed 20260909，216 格点）：27 个候选点；high_peak 36 点全失败。
+
+### Decisive issues
+- 模型无空间位置、在途 A、C 商家取餐与逐路线旅行时间；
+- 无骑手/平台/收入口径；无完整 claim ledger 与版本清单。
+
+### Required correction
+- 空间化最小决策单元（V2 实现）；补 claim ledger 与版本元组。
+
+## Review of P-20260911-v2
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句）
+
+### Verification log
+- 复现（3 seed × 6 情景）：PASS。逐候选预测指标、平台选择 argmin、
+  拒绝原因、由坐标与路段乘数重算的实际到达、CRN（未受影响 B 不重排）、
+  B 实际风险、C 实际节省与边界全部一致；参数清单与模块常量一致。
+- 对抗（54 格点）：48 可行；6 失败全为 `alpha=1%` 大雨情景；
+  3 seed 复核失败区间稳健（1.8%–4.5%）。
+
+### Decisive issues
+- 每格点单 seed，无置信上界；
+- 预测用期望时间（0/1 风险），对 B 风险乐观；
+- A 的压力只“可见”未建模；收入、补偿、制度未模拟；
+- 合成几何与参数无真实平台标定。
+
+### Required correction
+- V3 多次抽样预测；R4 系统层（整体效率）；R6 A 负担建模；
+  R7 收入与制度比较。alpha=1% 需 V4 风险上界验证。
+
+## Review of P-20260911-r0
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句，
+`docs/r0-editorial-decision.md`）
+
+### Verification log
+- 复现（3 seed × 6 情景）：PASS。逐单元 ETA、绕行到达、C 基准
+  （服务器确定性 argmin）、C 处理到达、提速、承诺余量、B 风险、可行性、
+  拒绝原因全部由坐标与期望乘数解析重算一致；确定性结构（可行 ⇒ 提速
+  达标，未兑现率 0）被验证；里程字段与坐标一致；参数清单与模块常量一致。
+- 对抗（72 格点：6 情景 × slack{5,10,15,20} × delta{0.5,1,2}）：
+  每格点均含可行单元（72/72），同时保留 b_risk/c_saving/both 三类拒绝；
+  B 破线率随 slack 单调降（5→20 分钟：75%→0），C 侧仅由 delta 变化。
+
+### Decisive issues
+- 确定性世界无随机扰动：任何“概率”读数都是越界，只能读几何边界；
+- 单候选 A：平台选择的影响未检验（R2）；
+- slack 是 [S] 合成承诺厚度，非平台真实 SLA；
+- 基线承诺余量很薄（高雨峰期中位数 0.77 分），R1 随机扰动将叠加其上。
+
+### Required correction
+- 无需修正（域内结论成立）。R1 将恢复随机路段乘数并追问可分离性
+  是否被随机性打破。

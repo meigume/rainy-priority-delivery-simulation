@@ -1,0 +1,69 @@
+# Publications（研究登记表）
+
+按 research-commons 技能维护：每条可复用发现是一个 publication；依赖它
+之前先经复现与对抗审查（见 `REVIEWS.md`）；被取代的声明保留为历史，
+不重写。claim type 仅标注合成域内的认识级别（observation / mechanism），
+**禁止 causal**——真实平台因果需要自己的识别设计，本研究没有。
+
+登记表是薄层：每条的完整版本元组、参数清单与 claim ledger 见各版本文档，
+这里只保留可检索的一行摘要与依赖链。
+
+## [P-20260909-v1] B/C 队列插入候选点（V1）
+
+**Status:** reviewed → superseded（历史记录）
+**Claim type:** observation（合成队列域）
+**Claim:** 无空间队列模型中存在满足首轮判据的参数点（27/216），
+但 high_peak 全失败；不构成空间插单可行性证据。
+**Method and evidence:** `priority_simulation.py`（SHA-256
+`F5C73CB6B18B179D5B425AB0A102F9E3A333DE85626986D72412BA303A76C862`）；
+复现 `python .\reproduction_review.py .\priority_simulation.py`（3 seed PASS）；
+对抗 `python .\adversarial_sweep.py`（216 格点）。
+**Observed results:** 27 候选点；示例 low_offpeak α=5% δ=0.5 分：C 平均
+提速 0.911 分、未兑现率 46.2%；high_peak 36 点全失败。
+**Analysis and limits:** 无空间、无在途 A、无 C 取餐、无骑手/平台口径；
+编辑裁决 `REVISE-UNDETERMINED`（`docs/v1-editorial-decision.md`）。
+不得写成“专送有效”。
+**Depends on:** —
+
+## [P-20260911-v2] 空间 (A,B,C) 单元可行域非空（V2）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成空间单元域）
+**Claim:** 在 V2 合成域内存在候选点满足全部约束（48/54 格点，
+3 seed 复现）；`alpha=1%` 大雨情景稳健失败（实际所选 B 逾期
+1.3%–4.5% > 1%，预测乐观所致）。
+**Method and evidence:** `v2_spatial_simulation.py`（SHA-256
+`1386D55D896CF8CE2A570A07331F9639361B21B4E82B2227EEA99255E8D44A06`）；
+复现 `python .\v2_reproduction_review.py .\v2_spatial_simulation.py`
+（3 seed × 6 情景 PASS）；对抗 `python .\v2_adversarial_sweep.py`
+（54 格点）。
+**Observed results:** 默认参数准入率 68%–92%；所选 B 逾期 0–2.73%；
+C 实际平均提速 5.2–13.7 分；未兑现率 ≤1.1%；系统增量 −7.8 至 +0.2 分。
+**Analysis and limits:** 单 seed/格点；合成几何与参数无真实标定；
+预测用期望时间（B 风险退化为 0/1）；A 压力只“可见”未建模；
+收入、补偿、制度未模拟。裁决 `ACCEPT-FEASIBLE`（限定句，
+`docs/v2-editorial-decision.md`）。
+**Depends on:** P-20260909-v1（调试起点，不继承其结论）
+
+## [P-20260911-r0] 确定性几何下的插单边界（R0）
+
+**Status:** reviewed（当前支撑；V2 的几何之根）
+**Claim type:** observation（确定性合成几何域）
+**Claim:** 确定性路况下几何可行域非空（72/72 格点均含可行单元，
+53%–78% 单元可行）；B 侧边界由 slack 单调决定（5→20 分钟破线率
+75%→0）、C 侧由 delta/服务器距离决定，两约束在几何上可分离；
+预测=实际（确定性结构，未兑现率 0 非保护成效）。
+**Method and evidence:** `r0_geometry_unit.py`（SHA-256
+`C19B1F86D0255CEF35C9A0358BBCFF56E5C47152D12F779B0FC85F19B32FB84F`）；
+复现 `python .\r0_reproduction_review.py .\r0_geometry_unit.py`
+（3 seed × 6 情景 PASS，逐单元解析重算一致）；对抗
+`python .\r0_adversarial_sweep.py`（72 格点）。
+**Observed results:** 默认参数可行率 52.9%–77.9%；B 确定性破线率
+20.0%–46.3%；C 提速中位数 4.31–13.51 分；绕行超额均值 2.42 km；
+高雨峰期 slack 余量中位数 0.77 分。示例：可行、b_risk 拒、c_saving 拒、
+双拒各一（`r0_adversarial_sweep.py` 输出）。
+**Analysis and limits:** 无随机（R1 才出现预测/实际裂缝）、无平台选择
+（R2）、无系统（R4）。确定性破线不是概率风险；slack=5 时 75–80% 单元
+确定性破线，与随机无关。裁决 `ACCEPT-FEASIBLE`（几何域限定句，
+`docs/r0-editorial-decision.md`）。
+**Depends on:** —

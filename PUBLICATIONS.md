@@ -202,3 +202,24 @@ C 提速 p5 0.93–1.97 分；30-seed 预跑 p5=−2.07（左尾存在）。
 全部 [S] 简化。裁决 `ACCEPT-FEASIBLE`（统计钉稳限定句 + 三条边界
 记录，`docs/v4-editorial-decision.md`）。
 **Depends on:** P-20260911-r5（边界图）
+
+## [P-20260911-r6] A 的负担与拒绝权（R6）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation / mechanism（合成系统域 + 骑手负担/拒绝权）
+**Claim:** A 的插单负担首次量化（p50：3.3–4.5 km、9.7–16.7 分/次）；
+拒绝权实质性——CAP=10 分钟时中雨非峰插单率降为 0（候选 A 绕行负担
+普遍超阈值）；可行格点 7/90（CAP 紧则无插单）；负担–拒绝权衡无免费
+区间。R6(CAP=∞) 与 R4 逐订单一致（交叉验证修复一处拒绝原因口径 bug）。
+**Method and evidence:** `r6_rider_burden.py`（SHA-256
+`36CCF2F702E17C0797B4D61C7853334BC380B6E80D9DEBBAF3EB5A08ABA760E8`）；
+复现 `python .\r6_reproduction_review.py .\r6_rider_burden.py`
+（3 seed × 6 情景 PASS，CAP=∞ 与 R4 一致 + 负担重算）；
+对抗 `python .\r6_adversarial_sweep.py`（90 格点 CAP×alpha）。
+**Observed results:** 默认 CAP=20：插单率与 R4 一致；A 负担 p50
+3.3–4.5 km / 9.7–16.7 分；CAP 归因表（5→∞）与三类示例齐备。
+**Analysis and limits:** 单 seed（形态级，钉稳需 V4 协议）；拒绝规则
+只有一种（期望绕行阈值）；负担与报酬分开建模（R7 合起来看）；
+无抢单、无补偿。裁决 `ACCEPT-FEASIBLE`（限定句 + 两条边界记录，
+`docs/r6-editorial-decision.md`）。
+**Depends on:** P-20260911-r4（系统流模型）

@@ -209,3 +209,26 @@
 
 ### Required correction
 - 无需修正。R6 把 A 的负担与拒绝权建模；R7 收入与制度比较。
+
+## Review of P-20260911-r6
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 两条边界记录，`docs/r6-editorial-decision.md`）
+
+### Verification log
+- 复现（3 seed × 6 情景）：PASS。CAP=∞（永不拒绝）与 R4 逐订单字段
+  与汇总一致——交叉验证发现并修复一处拒绝原因口径 bug（约束混合
+  失败曾误标 rider_refused）；负担重算（detour 由坐标重算、legs km
+  守恒）；拒绝率与汇总重算；边界。
+- 对抗（90 格点：6 情景 × CAP{5,10,15,20,∞} × alpha{1%,5%,10%}）：
+  7 可行、83 失败保留；CAP 归因表量化；插单可行（含 A 负担）、
+  rider_refused 拒绝、未兑现示例保留。
+
+### Decisive issues
+- 每格点单 seed（形态级）：统计钉稳需 V4 协议重跑；
+- 拒绝规则只有一种（期望绕行阈值）：疲劳阈值、找次优候选未测；
+- 负担与报酬分开建模：A 的接受度取决于 R7 报酬结构；
+- 无抢单、无拒单补偿；备餐=0 等 [S] 简化继承 R4。
+
+### Required correction
+- 无需修正。R7 把报酬、分成、补偿与制度比较并入（负担与钱合看）。

@@ -3,12 +3,34 @@
 > **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
-> 空间插单可行性证据。当前结论由 **R0–R4 + V5 + V4 + V2** 支撑（研究蓝图
-> R0–R7 的八级）：R0 确定性几何、R1 随机路况、R2 平台选择、R3 MC 预测、
-> R4 空间系统流、V5 可行域边界图、V4 统计钉稳（裁决均 `ACCEPT-FEASIBLE`
-> 限定句，`docs/v4-editorial-decision.md`）、V2 为随机 + 选择的空间单元
-> （`docs/v2-editorial-decision.md`）。
+> 空间插单可行性证据。当前结论由 **R0–R6 + V5 + V4 + V2** 支撑（研究蓝图
+> R0–R7 的前九级）：R0 确定性几何、R1 随机路况、R2 平台选择、R3 MC 预测、
+> R4 空间系统流、V5 可行域边界图、V4 统计钉稳、R6 骑手负担与拒绝权
+> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r6-editorial-decision.md`）、
+> V2 为随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R6：骑手负担与拒绝权
+
+R6 给 R4 加两个机制：**负担记账**（每骑手累计 km/分钟；每次插单记录
+A 的绕行增量与 B 推迟）与**拒绝权**（A 在期望绕行时间超过
+A_DETOUR_CAP 时拒绝；全拒则 C 回退）。CAP=∞（永不拒绝）必须与 R4
+逐订单一致（版本等价铁证）。
+
+```powershell
+python .\r6_rider_burden.py --self-check
+python .\r6_rider_burden.py --csv .\r6_results.csv > .\r6_results.json
+python .\r6_reproduction_review.py .\r6_rider_burden.py
+python .\r6_adversarial_sweep.py
+```
+
+默认 CAP=20、12 骑手、λ 非峰 0.2/峰 0.4、`slack=10`、`alpha=10%`、
+`delta=1.0`；复现审查 3 seed × 6 情景（CAP=∞ 与 R4 一致 + 负担重算）；
+对抗网格 90 格点（6 情景 × CAP{5,10,15,20,∞} × alpha）写入
+`r6_adversarial_results.csv`。核心结论：**A 的插单负担首次量化
+（p50：3.3–4.5 km、9.7–16.7 分/次）；拒绝权实质性——CAP=10 分钟时
+插单率降为 0**（候选 A 的绕行负担普遍超阈值）；可行格点 7/90；
+负担–拒绝权衡无免费区间。
 
 ## V4：重复模拟与置信区间
 

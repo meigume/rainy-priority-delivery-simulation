@@ -1,0 +1,7 @@
+scenario,rain,peak,seed,n_orders,n_riders,priority_share,delta,alpha,ordinary_B_actual_timeout_probability,priority_B_actual_timeout_probability,ordinary_timeout_delta,C_actual_savings_minutes,C_unfulfilled_speedup_rate,C_actual_savings_total_minutes,n_admitted,admission_rule
+low_offpeak,low,False,20260909,160,18,0.2,1.0,0.1,0.0,0.007462686567164179,0.007462686567164179,0.9113466716909098,0.36363636363636365,23.695013463963654,11,predicted_C_saving>=delta and predicted_B_risk<=alpha
+low_peak,low,True,20260909,160,18,0.2,1.0,0.1,0.6044776119402985,0.6044776119402985,0.0,0.0,0.0,0.0,0,predicted_C_saving>=delta and predicted_B_risk<=alpha
+medium_offpeak,medium,False,20260909,160,18,0.2,1.0,0.1,0.15671641791044777,0.15671641791044777,0.0,0.0,0.0,0.0,0,predicted_C_saving>=delta and predicted_B_risk<=alpha
+medium_peak,medium,True,20260909,160,18,0.2,1.0,0.1,0.746268656716418,0.746268656716418,0.0,0.0,0.0,0.0,0,predicted_C_saving>=delta and predicted_B_risk<=alpha
+high_offpeak,high,False,20260909,160,18,0.2,1.0,0.1,0.5970149253731343,0.5970149253731343,0.0,0.0,0.0,0.0,0,predicted_C_saving>=delta and predicted_B_risk<=alpha
+high_peak,high,True,20260909,160,18,0.2,1.0,0.1,0.8432835820895522,0.8432835820895522,0.0,0.0,0.0,0.0,0,predicted_C_saving>=delta and predicted_B_risk<=alpha

@@ -3,11 +3,33 @@
 > **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
-> 空间插单可行性证据。当前结论由 **R0 + V2** 支撑（研究蓝图 R0–R7 的
-> 前两级）：R0 是确定性几何基底层（裁决 `ACCEPT-FEASIBLE` 几何域限定句，
-> `docs/r0-editorial-decision.md`），V2 是随机路况 + 平台选择的空间单元
-> （裁决 `ACCEPT-FEASIBLE` 限定句，`docs/v2-editorial-decision.md`）。
+> 空间插单可行性证据。当前结论由 **R0 + R1 + V2** 支撑（研究蓝图 R0–R7 的
+> 前三级）：R0 是确定性几何基底层、R1 是随机路况单元（裁决
+> `ACCEPT-FEASIBLE` 限定句，`docs/r1-editorial-decision.md`）、V2 是
+> 随机 + 平台选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R1：随机路况单元
+
+R1 只给 R0 加一个新机制：每段路的旅行时间乘以随机雨天乘数
+`m(u)=1+s*(0.55+0.45u)`（基准/处理共用同一批乘数，CRN）；仍为单 A
+（无平台选择）。预测用期望乘数（准入），实际用随机乘数（结果）——
+“未兑现”第一次出现。
+
+```powershell
+python .\r1_stochastic_unit.py --self-check
+python .\r1_stochastic_unit.py --csv .\r1_results.csv > .\r1_results.json
+python .\r1_reproduction_review.py .\r1_stochastic_unit.py
+python .\r1_adversarial_sweep.py
+```
+
+默认每情景 240 单元、`slack=10` 分钟、`alpha=10%`、`delta=1.0`；
+复现审查 3 seed × 6 情景（含与 V2 单候选的逐单元交叉验证）；
+对抗网格 216 格点（× alpha{1%,5%,10%} × slack{5,10,15,20}）写入
+`r1_adversarial_results.csv`。核心结论：随机下可行域非空（171/216），
+**alpha=1% 的大雨情景需要 slack ≥ 20 分钟才能守住**（high_peak
+slack=5 时实际 B 破线 18.2%）；B/C 可分离性在随机下保持；
+未兑现率 ≤1.8%，集中在预测贴线单元。
 
 ## R0：确定性几何单元（蓝图基底层）
 

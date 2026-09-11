@@ -63,3 +63,27 @@
 ### Required correction
 - 无需修正（域内结论成立）。R1 将恢复随机路段乘数并追问可分离性
   是否被随机性打破。
+
+## Review of P-20260911-r1
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句，
+`docs/r1-editorial-decision.md`）
+
+### Verification log
+- 复现（3 seed × 6 情景）：PASS。逐单元预测/准入/实际到达/B 风险/未兑现
+  全部解析重算一致；参数清单与模块常量一致。
+- 交叉验证（与 V2 n_candidates=1）：同 seed/情景逐单元 ETA、到达、
+  风险、准入、拒绝原因一致。交叉验证过程发现并修正三处未准入单元
+  语义差异（B 处理风险、C 处理到达、双败拒绝原因口径），最终数值一致。
+- 对抗（216 格点：6 情景 × alpha{1%,5%,10%} × delta{0.5,1,2} ×
+  slack{5,10,15,20}）：171 可行、45 失败，失败格点全部保留；
+  slack 厚度表单调；失败格点的 delta 整列（可分离性）；未兑现例保留。
+
+### Decisive issues
+- 每格点单 seed，alpha=1% 达标需 V4 上界验证；
+- slack 是 [S] 合成承诺厚度，厚度表不是平台 SLA 建议；
+- 预测用期望时间（0/1 风险），贴线单元未兑现提示 V3 需要多次抽样；
+- 无平台选择（R2）、无系统（R4）、无 A 负担（R6）。
+
+### Required correction
+- 无需修正。R2 将加入平台选择，检验可分离性是否被选择打破。

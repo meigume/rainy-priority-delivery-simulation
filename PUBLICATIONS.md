@@ -67,3 +67,25 @@ C 实际平均提速 5.2–13.7 分；未兑现率 ≤1.1%；系统增量 −7.8
 确定性破线，与随机无关。裁决 `ACCEPT-FEASIBLE`（几何域限定句，
 `docs/r0-editorial-decision.md`）。
 **Depends on:** —
+
+## [P-20260911-r1] 随机路况下的承诺厚度（R1）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成随机单元域）
+**Claim:** 随机路况下可行域非空（171/216 格点）；alpha=1% 的大雨情景
+需要 slack ≥ 20 分钟才能守住（45 失败格点保留，high_peak slack=5 时
+实际 B 破线 18.2%）；B 与 C 可分离性在随机下保持；未兑现率 ≤1.8%，
+集中在预测贴线单元。R1 等价于 V2 (n_candidates=1)，逐单元交叉验证一致。
+**Method and evidence:** `r1_stochastic_unit.py`（SHA-256
+`85DB965CBD541AB81A00186E9961A1B05E31912BFA5FF29EDA7543069E717560`）；
+复现 `python .\r1_reproduction_review.py .\r1_stochastic_unit.py`
+（3 seed × 6 情景 PASS，含 V2 交叉验证）；对抗
+`python .\r1_adversarial_sweep.py`（216 格点）。
+**Observed results:** 默认参数准入率 45–80%；准入单元 B 破线 0–6.25%；
+C 平均实际提速 5.5–13.6 分；未兑现 0–1.8%；slack 厚度表（alpha=1%）：
+low 全过、medium_peak slack≥20、high_offpeak/high_peak slack≥20。
+**Analysis and limits:** 单 seed/格点；slack 是合成承诺厚度；无平台选择
+（R2）、无系统（R4）、无 A 负担（R6）。V2 的 alpha=1% 大雨失败被确认
+与平台选择无关（单候选同样失败）。裁决 `ACCEPT-FEASIBLE`（随机域限定句，
+`docs/r1-editorial-decision.md`）。
+**Depends on:** P-20260911-r0（确定性基线）

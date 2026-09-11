@@ -89,3 +89,26 @@ low 全过、medium_peak slack≥20、high_offpeak/high_peak slack≥20。
 与平台选择无关（单候选同样失败）。裁决 `ACCEPT-FEASIBLE`（随机域限定句，
 `docs/r1-editorial-decision.md`）。
 **Depends on:** P-20260911-r0（确定性基线）
+
+## [P-20260911-r2] 平台选择对 B 风险的影响（R2）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation / mechanism（合成随机+选择单元域）
+**Claim:** 选择域可行域非空（183/216 格点）；平台选择（选预测系统增量
+最小者）整体压低而非推高 B 实际破线率（216 格点中 84 下降、33 上升、
+99 持平；下降集中高风险区如 high_peak slack=5 从 18.2%→7.9%，上升
+集中 slack=5 薄承诺处 +2–3pp）；可分离性被弱化——delta 经合格候选
+集合间接影响被选 B 风险（72 组中 15 组变化）。R2(n=2) 与 V2 逐单元
+一致、R2(n=1) 与 R1 等价。
+**Method and evidence:** `r2_selection_unit.py`（SHA-256
+`6C1C6C18C4D417BBF8F8BD6E68C1CE2D4C4879BD698C13CC408B90E9A5A93E10`）；
+复现 `python .\r2_reproduction_review.py .\r2_selection_unit.py`
+（3 seed × 6 情景 PASS，双重交叉验证）；对抗
+`python .\r2_adversarial_sweep.py`（216 格点 × n=1/2/3 归因）。
+**Observed results:** 默认参数准入率 68–92%（n=2）、被选 B 破线
+0–2.73%；n=1→n=2 选择归因与可分离性弱化数据全部保留于
+`r2_adversarial_results.csv`；未兑现仍 ≤1.1%，贴线单元为主。
+**Analysis and limits:** 单 seed/格点；只测"增量最小"一种选择规则；
+无系统层（R4）；A 无拒绝权（R6）。可分离性弱化是准入面效应，非灾难。
+裁决 `ACCEPT-FEASIBLE`（随机+选择域限定句，`docs/r2-editorial-decision.md`）。
+**Depends on:** P-20260911-r1（单候选随机基线）

@@ -87,3 +87,27 @@
 
 ### Required correction
 - 无需修正。R2 将加入平台选择，检验可分离性是否被选择打破。
+
+## Review of P-20260911-r2
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句，
+`docs/r2-editorial-decision.md`）
+
+### Verification log
+- 复现（3 seed × 6 情景）：PASS。逐单元重算覆盖逐候选预测、eligible
+  过滤、选择 argmin、实际到达、B 风险、未兑现与边界。
+- 交叉验证两层：R2(n=2) vs V2(n=2) 同 seed/情景逐单元逐字段一致
+  （含选择与拒绝原因）；R2(n=1) vs R1 汇总与逐单元等价
+  （拒绝原因按单候选双败口径映射）。
+- 对抗（216 格点 × n=1/2/3）：183 可行（n=2）、33 失败保留；
+  选择归因 n1→n2（84↓/33↑/99→）与可分离性弱化（15/72 组）量化保留；
+  未兑现例与 mixed 拒绝例保留。
+
+### Decisive issues
+- 每格点单 seed，alpha=1% 达标需 V4 上界验证；
+- 只测"预测增量最小"一种选择规则；其他规则未检验；
+- 可分离性弱化（delta 经合格集合渗入 B 侧）幅度小但有方向非单一性；
+- 无系统层（R4）：多个插单同时发生、A 被占用的连锁代价未模拟。
+
+### Required correction
+- 无需修正。R3 将把准入预测改为决策前多次抽样，检验预测乐观能否被修好。

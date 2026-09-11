@@ -3,11 +3,31 @@
 > **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
-> 空间插单可行性证据。当前结论由 **R0 + R1 + V2** 支撑（研究蓝图 R0–R7 的
-> 前三级）：R0 是确定性几何基底层、R1 是随机路况单元（裁决
-> `ACCEPT-FEASIBLE` 限定句，`docs/r1-editorial-decision.md`）、V2 是
-> 随机 + 平台选择的空间单元（`docs/v2-editorial-decision.md`）。
+> 空间插单可行性证据。当前结论由 **R0 + R1 + R2 + V2** 支撑（研究蓝图
+> R0–R7 的前四级）：R0 确定性几何、R1 随机路况、R2 平台选择（裁决均
+> `ACCEPT-FEASIBLE` 限定句，`docs/r2-editorial-decision.md`）、V2 为
+> 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R2：平台选择单元
+
+R2 只给 R1 加一个新机制：候选 A 从 1 个变为 2–3 个，平台在合格候选
+（预测 B 风险≤alpha 且 C 节省≥delta）中选**预测系统增量配送时间最小**
+者；无合格候选则 C 回退基准。与 V2 的 n_candidates=k 规格等价。
+
+```powershell
+python .\r2_selection_unit.py --self-check
+python .\r2_selection_unit.py --csv .\r2_results.csv > .\r2_results.json
+python .\r2_reproduction_review.py .\r2_selection_unit.py
+python .\r2_adversarial_sweep.py
+```
+
+默认每情景 240 单元、2 个候选 A、`slack=10`、`alpha=10%`、`delta=1.0`；
+复现审查 3 seed × 6 情景（与 V2 n=2 逐单元交叉验证 + 与 R1 n=1 等价
+对比）；对抗网格 216 格点 × n=1/2/3 归因写入 `r2_adversarial_results.csv`。
+核心结论：**平台选择整体压低而非推高 B 实际破线率**（84↓/33↑/99→，
+下降集中高风险区如 high_peak slack=5 从 18.2%→7.9%）；可分离性被
+弱化为"准入面效应"（delta 经合格集合渗入 B 侧，15/72 组变化）。
 
 ## R1：随机路况单元
 

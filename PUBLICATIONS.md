@@ -223,3 +223,26 @@ C 提速 p5 0.93–1.97 分；30-seed 预跑 p5=−2.07（左尾存在）。
 无抢单、无补偿。裁决 `ACCEPT-FEASIBLE`（限定句 + 两条边界记录，
 `docs/r6-editorial-decision.md`）。
 **Depends on:** P-20260911-r4（系统流模型）
+
+## [P-20260911-r7] 报酬与制度比较（R7，蓝图最后一级）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 报酬参数）
+**Claim:** 骑手单位在线净收入 25.6–46.1 元/小时（[S] 报酬下），插单
+贡献 +1.5%–6%（非收入主力）；平台增量利润 21/54 格点为负——优先费
+5 元覆盖不了绕行补偿（3 元/km×~4km）+ B 补偿（10 元）；dispatch 与
+grab 插单率全格点相同（合格候选均数 0.08–0.18，约束过滤决定一切，
+"抢单市场"在该域内近乎为空）；系统总配送时间 Δ ±1.7 分钟。
+R7(dispatch) 与 R6 逐订单一致、结算逐订单重算一致。
+**Method and evidence:** `r7_compensation_institutions.py`（SHA-256
+`F0B9BF2566EC52E0AFD37687A6353AA0C8E0A4E64A4FA59D0757183164F91508`）；
+复现 `python .\r7_reproduction_review.py .\r7_compensation_institutions.py`
+（3 seed × 6 情景 PASS，dispatch==R6 + 结算重算）；对抗
+`python .\r7_adversarial_sweep.py`（162 格点 × 3 制度）。
+**Observed results:** 制度归因表（dispatch/grab/ban）、平台亏损格点
+21/54、插单可行例（收入明细）与 A 拒绝例齐备于 r7_adversarial_results.csv。
+**Analysis and limits:** 报酬参数全为 [S]（真实合同不可核验）；单 seed
+（钉稳需 V4 协议）；未实现拒单补偿、抢单竞价、价格内生化、需求弹性。
+裁决 `ACCEPT-FEASIBLE`（限定句 + 三条边界记录，
+`docs/r7-editorial-decision.md`）。
+**Depends on:** P-20260911-r6（负担与拒绝权）

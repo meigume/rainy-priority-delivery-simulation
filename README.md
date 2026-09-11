@@ -3,12 +3,34 @@
 > **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
-> 空间插单可行性证据。当前结论由 **R0–R6 + V5 + V4 + V2** 支撑（研究蓝图
-> R0–R7 的前九级）：R0 确定性几何、R1 随机路况、R2 平台选择、R3 MC 预测、
-> R4 空间系统流、V5 可行域边界图、V4 统计钉稳、R6 骑手负担与拒绝权
-> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r6-editorial-decision.md`）、
-> V2 为随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
+> 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成**：R0 确定性几何、
+> R1 随机路况、R2 平台选择、R3 MC 预测、R4 空间系统流、V5 可行域
+> 边界图、V4 统计钉稳、R6 骑手负担与拒绝权、R7 报酬与制度（裁决均
+> `ACCEPT-FEASIBLE` 限定句，`docs/r7-editorial-decision.md`），外加
+> V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R7：报酬与制度比较（蓝图收官）
+
+R7 在 R6 世界上加入报酬结算（[S] 参数：基础费 5 元/单、里程费 2 元/km、
+绕行补偿 3 元/km、优先费 5 元 A 分 60%、B 迟到补偿 10 元、成本 1 元/km），
+比较三种制度：**dispatch**（平台选系统增量最小）/ **grab**（骑手选
+自己收益最大）/ **ban**（禁止插单）。
+
+```powershell
+python .\r7_compensation_institutions.py --self-check
+python .\r7_compensation_institutions.py --csv .\r7_results.csv > .\r7_results.json
+python .\r7_reproduction_review.py .\r7_compensation_institutions.py
+python .\r7_adversarial_sweep.py
+```
+
+默认 CAP=20、`alpha=10%`、`delta=1.0`；复现审查 3 seed × 6 情景
+（dispatch 与 R6 逐订单一致 + 结算逐订单重算）；对抗网格 162 格点
+（6 情景 × 3 制度 × alpha × CAP）写入 `r7_adversarial_results.csv`。
+核心结论：**骑手时薪 25.6–46.1 元/小时、插单贡献仅 +1.5%–6%**；
+**平台增量利润 21/54 格点为负**（优先费 5 元盖不住 12 元绕行补偿 +
+B 补偿）；**dispatch 与 grab 无差异**（合格候选均数 0.08–0.18，
+约束过滤决定一切）；系统总配送时间 Δ ±1.7 分钟。
 
 ## R6：骑手负担与拒绝权
 

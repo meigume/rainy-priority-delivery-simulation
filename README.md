@@ -4,13 +4,30 @@
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
-> R10 需求/供给弹性
-> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r10-editorial-decision.md`），
+> R10 需求/供给弹性、R11 合单机制
+> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r11-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R11：合单机制
+
+R11 把单次插单升级为 FIFO 合单：在途 A（带 B）可连续接收最多
+NC_MAX 个付费 C，先接入先送；插入位置 = 链中 B 段之前。NC_MAX=1
+必须与 R10 逐订单一致。
+
+```powershell
+python .11_batching.py --self-check
+python .11_batching.py --csv .11_results.csv > .11_results.json
+python .11_reproduction_review.py .11_batching.py
+```
+
+默认 `nc-max=2`；复现审查 3 seed × 6 情景（NC=1 == R10 + 合单/等餐
+重算）。核心结论：**合单（第二付费 C 接入）几乎从不发生**——30 个
+情景-seed 组合仅 1 例（B 风险约束 + 送餐窗口双重过滤）；NC=1/2 结果
+相同；与 R7"抢单市场为空"同构——**约束过滤决定一切**。
 
 ## R10：雨天需求/供给弹性
 
@@ -19,9 +36,15 @@ R10 给负载加两条会动的轴：需求弹性（λ_eff = λ × (1 + 需求�
 弹性 × 雨强)，雨天骑手变少）。双零弹性必须与 R9 逐订单一致。
 
 ```powershell
-python .10_rain_elasticity.py --self-check
-python .10_rain_elasticity.py --csv .10_results.csv > .10_results.json
-python .10_reproduction_review.py .10_rain_elasticity.py
+python .
+10_rain_elasticity.py --self-check
+python .
+10_rain_elasticity.py --csv .
+10_results.csv > .
+10_results.json
+python .
+10_reproduction_review.py .
+10_rain_elasticity.py
 ```
 
 默认 `demand-rain=0.5`、`supply-rain=0.3`；复现审查 3 seed × 6 情景

@@ -329,3 +329,24 @@
 
 ### Required correction
 - 无需修正。下一步 ③ 合单机制；④ 价格内生化。
+
+## Review of P-20260911-r11
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 两条边界记录，`docs/r11-editorial-decision.md`）
+
+### Verification log
+- 复现（3 seed × 6 情景）：PASS。参数清单一致；NC_MAX=1 与 R10 逐
+  订单行为字段与汇总一致；合单字段重算（carried 非负、合单 legs
+  含既有 C 段与 B 段）；等餐与承诺指标重算；边界。
+- 对抗：多 seed 扫描 30 组合仅 1 例合单（seed 20260910 high_peak），
+  如实记录；NC=1/2 默认参数结果一致；插入路径单元测试验证。
+
+### Decisive issues
+- 合单稀缺是约束+窗口的统计现实（非代码缺陷）——机制单元测试通过；
+- 更宽松约束/更高 C 比例的合单频率未系统扫描；
+- FIFO 为公平性简化；真实批次按商家顺路优化。
+
+### Required correction
+- 无需修正。下一步 ④ 价格内生化（C 需求随优先费变化——唯一可能让
+  合单市场"开张"的方向）。

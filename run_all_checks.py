@@ -26,6 +26,7 @@ SELF_CHECKS = [
     "r8_dynamic_eta.py",
     "r9_prep_time.py",
     "r10_rain_elasticity.py",
+    "r11_batching.py",
 ]
 
 REVIEWS = [
@@ -41,6 +42,7 @@ REVIEWS = [
     ["r8_reproduction_review.py", "r8_dynamic_eta.py"],
     ["r9_reproduction_review.py", "r9_prep_time.py"],
     ["r10_reproduction_review.py", "r10_rain_elasticity.py"],
+    ["r11_reproduction_review.py", "r11_batching.py"],
 ]
 
 

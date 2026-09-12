@@ -302,7 +302,9 @@ low_peak/medium_peak 新增 1% 格点，共 4 个）；"最需要时最不可行
 R9 逐订单一致。
 **Method and evidence:** `r10_rain_elasticity.py`（SHA-256
 `7129DDD43BDC8564DDF17E8F7A2B97AC71AC084CD8523F0D7CAA91D94C181ECC`）；
-复现 `python .10_reproduction_review.py .10_rain_elasticity.py`
+复现 `python .
+10_reproduction_review.py .
+10_rain_elasticity.py`
 （3 seed × 6 情景 PASS，双零==R9 + 弹性/等餐重算）；网格
 `r10_grid.csv`（6 组合 × 6 情景 × alpha）。
 **Observed results:** 可行格点 4–7/18 随组合移动；1% 格点明细
@@ -311,3 +313,25 @@ R9 逐订单一致。
 单 seed。裁决 `ACCEPT-FEASIBLE`（限定句 + 三条边界记录，
 `docs/r10-editorial-decision.md`）。
 **Depends on:** P-20260911-r9（备餐时间）
+
+## [P-20260911-r11] 合单机制（R11，优化阶段第四版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + FIFO 合单规则）
+**Claim:** 合单（第二付费 C 接入）在该参数域内几乎从不发生——30 个
+情景-seed 组合仅 1 例（B 风险约束 + 送餐窗口稀缺双重过滤）；NC=1 与
+NC=2 默认参数结果完全相同（合单上限边际影响为零）；FIFO 下先接入 C
+不受后来合单影响（稀释为零，代价由 B/A 承担）；与 R7"抢单市场为空"
+同构——约束过滤决定一切。NC=1 与 R10 逐订单一致；插入路径单元测试
+验证。
+**Method and evidence:** `r11_batching.py`（SHA-256
+`F328122A80914BEEBCA689BF1E8EEA780BD9EA2177930DB5A35928C3F973AE2E`）；
+复现 `python .11_reproduction_review.py .11_batching.py`
+（3 seed × 6 情景 PASS，NC=1==R10 + 合单/等餐重算）；多 seed 扫描
+（30 组合 1 例合单）。
+**Observed results:** NC=1/2 全情景结果一致；合单实例（seed 20260910
+high_peak）与拒因分布（b_risk 主导）齐备于 r11_results.json。
+**Analysis and limits:** 更宽松约束/更高 C 比例的合单频率未扫描；
+FIFO 是公平性简化（真实批次按顺路优化）。裁决 `ACCEPT-FEASIBLE`
+（限定句 + 两条边界记录，`docs/r11-editorial-decision.md`）。
+**Depends on:** P-20260911-r10（需求/供给弹性）

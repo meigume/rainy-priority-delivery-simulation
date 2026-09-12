@@ -307,3 +307,25 @@
 
 ### Required correction
 - 无需修正。下一步 ② 雨天需求/供给弹性（订单量与骑手数随雨天变化）。
+
+## Review of P-20260911-r10
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 三条边界记录，`docs/r10-editorial-decision.md`）
+
+### Verification log
+- 复现（3 seed × 6 情景）：PASS。参数清单一致；双零弹性与 R9 逐订单
+  行为字段与汇总一致；弹性重算（lam_eff/n_eff 与公式一致、n_orders
+  与行数一致）；等餐与承诺指标重算（继承 R9）；边界。
+- 对抗（108 格点：6 组合 × 6 情景 × alpha）：可行格点计数随组合
+  单调（4/5/7/6/6）、1% 格点明细（需求降 4 个）、崩溃格点
+  （B 风险 38%–51%）全部保留。
+
+### Decisive issues
+- 需求/供给弹性真实值无公开可复核数据（evidence.md 明确记录）：
+  R10 是敏感性地图，不能指认真实平台落点；
+- 弹性为雨强线性近似；供给无平台激励（雨天加价是 R7 延伸）；
+- 每格点单 seed：钉稳需 V4 协议。
+
+### Required correction
+- 无需修正。下一步 ③ 合单机制；④ 价格内生化。

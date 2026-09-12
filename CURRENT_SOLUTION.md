@@ -1,8 +1,8 @@
 # Current best solution
 
 **Updated:** 2026-09-11
-**Status:** supported（合成域内，统计钉稳；R0–R7 + R8/R9 优化）
-**Reason:** previous_improved（R8 → R9：备餐时间入模）
+**Status:** supported（合成域内，统计钉稳；R0–R7 + R8–R10 优化）
+**Reason:** previous_improved（R9 → R10：需求/供给弹性入模）
 
 ## Answer
 
@@ -22,12 +22,18 @@
 6. **备餐时间**（R9）：备餐被骑手赶路大量吸收（PREP=10 时等餐仅
    0.5–2 分）；适度备餐新增高雨非峰 1% 格点，过度备餐摧毁全部 1%；
    备餐×峰期放大 B 风险（high_peak 6.8%→11.4%）。
+7. **需求/供给弹性**（R10）：可行域随弹性组合单调移动——需求升+
+   供给降（现实常见）压到最少且 1% 全灭（B 风险 38%–51%），需求降
+   反而新增 low_peak/medium_peak 1% 格点（共 4 个）；真实弹性值无
+   公开数据（敏感性地图）。
 版本等价链：R1==V2(n=1)、R2==V2(n=2)、R6(CAP=∞)==R4、
-R7(dispatch)==R6、R8(frozen)==R6、R9(PREP=0)==R8，均经 3-seed 复现。
+R7(dispatch)==R6、R8(frozen)==R6、R9(PREP=0)==R8、
+R10(双零)==R9，均经 3-seed 复现。
 本答案不构成真实平台效果、因果效应、最优规则、报酬合同或福利主张。
 
 ## Supporting publications
 
+- [P-20260911-r10] — 需求/供给弹性（当前支撑）
 - [P-20260911-r9] — 备餐时间（当前支撑）
 - [P-20260911-r8] — 动态 ETA（当前支撑）
 - [P-20260911-r7] — 报酬与制度（当前支撑）
@@ -43,7 +49,7 @@ R7(dispatch)==R6、R8(frozen)==R6、R9(PREP=0)==R8，均经 3-seed 复现。
 
 ## Boundaries and open tests
 
-- R8/R9 的 1% 格点为单 seed 证据：200-seed 钉稳是下一优先级；
+- R8–R10 的 1% 格点为单 seed 证据：200-seed 钉稳是下一优先级；
 - prep 为 [S] 均匀分布（真实出餐长尾未测）；峰/非峰共用 PREP_MAX；
 - 承诺推迟的消费者价值是 [S] 口径；峰期 1% 仍不可达；
 - 报酬参数全为 [S]；价格内生化、需求/供给弹性、合单未实现；
@@ -52,6 +58,7 @@ R7(dispatch)==R6、R8(frozen)==R6、R9(PREP=0)==R8，均经 3-seed 复现。
 ## Change note
 
 V1（`REVISE-UNDETERMINED`）→ V2 → R0 → R1 → R2 → R3 → R4 → V5 → V4
-→ R6 → R7 → R8 → R9（除 V1 外均 `ACCEPT-FEASIBLE` 限定句）：R9 加入
-备餐时间——最基础的现实机制，发现备餐被骑手时间吸收、且是插单价值
-的双刃剑。R0–R8/V1/V2 结论作为历史与基线保留，未被改写。
+→ R6 → R7 → R8 → R9 → R10（除 V1 外均 `ACCEPT-FEASIBLE` 限定句）：
+R10 给负载加两条会动的轴——需求/供给弹性组合单调移动可行带，并指出
+"雨天订单变多还是变少"是最关键的外部不确定参数。R0–R9/V1/V2 结论
+作为历史与基线保留，未被改写。

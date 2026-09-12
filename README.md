@@ -4,12 +4,32 @@
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
-> R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间
-> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r9-editorial-decision.md`），
+> R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
+> R10 需求/供给弹性
+> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r10-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R10：雨天需求/供给弹性
+
+R10 给负载加两条会动的轴：需求弹性（λ_eff = λ × (1 + 需求弹性 × 雨强)，
+可正可负——雨天订单变多还是变少）与供给弹性（N_eff = N × (1 − 供给
+弹性 × 雨强)，雨天骑手变少）。双零弹性必须与 R9 逐订单一致。
+
+```powershell
+python .10_rain_elasticity.py --self-check
+python .10_rain_elasticity.py --csv .10_results.csv > .10_results.json
+python .10_reproduction_review.py .10_rain_elasticity.py
+```
+
+默认 `demand-rain=0.5`、`supply-rain=0.3`；复现审查 3 seed × 6 情景
+（双零 == R9 + 弹性/等餐重算）；网格见 `r10_grid.csv`。核心结论：
+**可行域随弹性组合单调移动**——需求升+供给降（现实常见）压到最少
+且 1% 全灭（B 风险 38%–51%），需求降反而新增 low_peak/medium_peak
+的 1% 格点；真实需求/供给弹性无公开数据，这是整个研究最关键的外部
+不确定参数。
 
 ## R9：备餐时间
 
@@ -18,9 +38,15 @@ R9 只加一个机制：订单到达后经过 `prep_time`（[S]：U(0, PREP_MAX)
 插单预测与动态 ETA。PREP_MAX=0 必须与 R8 逐订单一致（等价铁证）。
 
 ```powershell
-python .9_prep_time.py --self-check
-python .9_prep_time.py --csv .9_results.csv > .9_results.json
-python .9_reproduction_review.py .9_prep_time.py
+python .
+9_prep_time.py --self-check
+python .
+9_prep_time.py --csv .
+9_results.csv > .
+9_results.json
+python .
+9_reproduction_review.py .
+9_prep_time.py
 ```
 
 默认 `prep-max=5`、动态 ETA；复现审查 3 seed × 6 情景（PREP=0 == R8

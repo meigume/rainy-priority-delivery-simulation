@@ -290,3 +290,24 @@ PREP=5 的 high_offpeak）；等餐表、峰期恶化表齐备。
 共用 PREP_MAX；1% 格点单 seed。裁决 `ACCEPT-FEASIBLE`（限定句 +
 三条边界记录，`docs/r9-editorial-decision.md`）。
 **Depends on:** P-20260911-r8（动态 ETA）
+
+## [P-20260911-r10] 雨天需求/供给弹性（R10，优化阶段第三版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 弹性参数）
+**Claim:** 可行格点数随弹性组合单调变化（需求升+供给降时最少 4/18
+且 1% 全灭——高雨骑手仅 7 个、订单 180，B 风险 38%–51%；需求降时
+low_peak/medium_peak 新增 1% 格点，共 4 个）；"最需要时最不可行"；
+真实需求/供给弹性无公开数据（敏感性地图而非指认）。双零弹性与
+R9 逐订单一致。
+**Method and evidence:** `r10_rain_elasticity.py`（SHA-256
+`7129DDD43BDC8564DDF17E8F7A2B97AC71AC084CD8523F0D7CAA91D94C181ECC`）；
+复现 `python .10_reproduction_review.py .10_rain_elasticity.py`
+（3 seed × 6 情景 PASS，双零==R9 + 弹性/等餐重算）；网格
+`r10_grid.csv`（6 组合 × 6 情景 × alpha）。
+**Observed results:** 可行格点 4–7/18 随组合移动；1% 格点明细
+（需求降 4 个）与崩溃格点（B 风险 38%–51%）齐备。
+**Analysis and limits:** 弹性真实值无数据；线性近似；供给无平台激励；
+单 seed。裁决 `ACCEPT-FEASIBLE`（限定句 + 三条边界记录，
+`docs/r10-editorial-decision.md`）。
+**Depends on:** P-20260911-r9（备餐时间）

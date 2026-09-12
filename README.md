@@ -4,13 +4,32 @@
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
-> R10 需求/供给弹性、R11 合单机制
-> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r11-editorial-decision.md`），
+> R10 需求/供给弹性、R11 合单机制、R12 价格内生化
+> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r12-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R12：价格内生化（四步清单收官）
+
+R12 把优先费变成平台可以转的旋钮：费越贵申请的人越少（需求曲线
+`p = 0.20 × (5/fee)^e`）；平台利润 = 优先费收入 − 绕行补偿 − B 迟到
+补偿。fee=5 必须与 R11 逐订单一致。
+
+```powershell
+python .12_pricing.py --self-check
+python .12_pricing.py --csv .12_results.csv > .12_results.json
+python .12_reproduction_review.py .12_pricing.py
+```
+
+默认 `fee=5`、`elasticity=1.0`；复现审查 3 seed × 6 情景（fee=5 ==
+R11 + 需求曲线/利润重算）。核心结论：**平台增量利润在 fee 2.5–20、
+弹性 0.5–2 下几乎处处为负**——根因不是优先费太低，是**补偿结构
+失衡**（B 补偿 10 元 × 海量 B vs 优先费 20 元 × 少数插单；弹性关闭
+仍亏 -87 至 -93 元）；需求弹性越高利润越差。"付费优先"在 [S] 补偿
+参数下结构性不赚钱——修复是制度设计问题，不是参数扫描。
 
 ## R11：合单机制
 
@@ -19,9 +38,15 @@ NC_MAX 个付费 C，先接入先送；插入位置 = 链中 B 段之前。NC_MA
 必须与 R10 逐订单一致。
 
 ```powershell
-python .11_batching.py --self-check
-python .11_batching.py --csv .11_results.csv > .11_results.json
-python .11_reproduction_review.py .11_batching.py
+python .
+11_batching.py --self-check
+python .
+11_batching.py --csv .
+11_results.csv > .
+11_results.json
+python .
+11_reproduction_review.py .
+11_batching.py
 ```
 
 默认 `nc-max=2`；复现审查 3 seed × 6 情景（NC=1 == R10 + 合单/等餐

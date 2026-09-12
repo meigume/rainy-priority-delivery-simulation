@@ -326,7 +326,9 @@ NC=2 默认参数结果完全相同（合单上限边际影响为零）；FIFO �
 验证。
 **Method and evidence:** `r11_batching.py`（SHA-256
 `F328122A80914BEEBCA689BF1E8EEA780BD9EA2177930DB5A35928C3F973AE2E`）；
-复现 `python .11_reproduction_review.py .11_batching.py`
+复现 `python .
+11_reproduction_review.py .
+11_batching.py`
 （3 seed × 6 情景 PASS，NC=1==R10 + 合单/等餐重算）；多 seed 扫描
 （30 组合 1 例合单）。
 **Observed results:** NC=1/2 全情景结果一致；合单实例（seed 20260910
@@ -335,3 +337,25 @@ high_peak）与拒因分布（b_risk 主导）齐备于 r11_results.json。
 FIFO 是公平性简化（真实批次按顺路优化）。裁决 `ACCEPT-FEASIBLE`
 （限定句 + 两条边界记录，`docs/r11-editorial-decision.md`）。
 **Depends on:** P-20260911-r10（需求/供给弹性）
+
+## [P-20260911-r12] 价格内生化（R12，优化阶段第五版，四步清单收官）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 需求曲线/补偿）
+**Claim:** 优先费影响申请意愿（幂函数需求曲线，fee=5 回到 R11）；
+平台增量利润在 fee 2.5–20、弹性 0.5–2 下几乎处处为负——高雨峰期
+-358 至 -485 元（默认弹性）、弹性关闭时仍 -87 至 -93 元；根因是
+补偿结构失衡（B 补偿 10 元 × 海量 B vs 优先费 20 元 × 少数插单），
+非优先费水平；需求弹性越高利润越差（e=2 时 B 风险 9.7%、利润 -109）。
+fee=5 与 R11 逐订单一致。
+**Method and evidence:** `r12_pricing.py`（SHA-256
+`FD4412B0CE2E1E93CE9492040151909E664D2E5BE2EF8562B517896EE4B6E5BE`）；
+复现 `python .12_reproduction_review.py .12_pricing.py`
+（3 seed × 6 情景 PASS，fee=5==R11 + 需求曲线/利润重算）；fee 与
+弹性扫描（含弹性关闭对照）。
+**Observed results:** fee 扫描表、对照实验（弹性关闭仍亏）、弹性
+恶化表齐备于 r12_results.json。
+**Analysis and limits:** 需求曲线/弹性/补偿为 [S]（真实支付意愿需
+数据）；利润为增量口径；单 seed。裁决 `ACCEPT-FEASIBLE`（限定句 +
+两条边界记录，`docs/r12-editorial-decision.md`）。
+**Depends on:** P-20260911-r11（合单机制）

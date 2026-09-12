@@ -350,3 +350,25 @@
 ### Required correction
 - 无需修正。下一步 ④ 价格内生化（C 需求随优先费变化——唯一可能让
   合单市场"开张"的方向）。
+
+## Review of P-20260911-r12
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 两条边界记录，`docs/r12-editorial-decision.md`）
+
+### Verification log
+- 复现（3 seed × 6 情景）：PASS。参数清单（含 FEE_REF、DETOUR_FEE、
+  B_COMP）一致；fee=FEE_REF 与 R11 逐订单行为字段与汇总一致；需求
+  曲线重算（n_applied 与行内 C 数一致）；平台利润逐订单重算；等餐
+  与承诺指标重算；边界。
+- 对抗：fee 扫描（2.5–20 × 6 情景）、弹性关闭对照（仍 -87 至 -93
+  元）、弹性扫描（e 0.5–2，恶化）全部保留。
+
+### Decisive issues
+- 需求曲线/弹性/补偿参数全为 [S]：真实支付意愿需数据；
+- 平台利润为增量口径（不含基础/里程费）；
+- C 申请即付 vs 插单成功才付未测；单 seed。
+
+### Required correction
+- 无需修正。四步清单（备餐/弹性/合单/定价）全部完成；后续方向：
+  补偿结构重新设计（制度问题）、真实数据校准。

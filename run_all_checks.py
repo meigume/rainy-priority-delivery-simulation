@@ -28,6 +28,7 @@ SELF_CHECKS = [
     "r10_rain_elasticity.py",
     "r11_batching.py",
     "r12_pricing.py",
+    "r13_road_network.py",
 ]
 
 REVIEWS = [
@@ -45,6 +46,7 @@ REVIEWS = [
     ["r10_reproduction_review.py", "r10_rain_elasticity.py"],
     ["r11_reproduction_review.py", "r11_batching.py"],
     ["r12_reproduction_review.py", "r12_pricing.py"],
+    ["r13_reproduction_review.py", "r13_road_network.py"],
 ]
 
 

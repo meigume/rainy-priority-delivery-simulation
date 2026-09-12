@@ -4,13 +4,29 @@
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
-> R10 需求/供给弹性、R11 合单机制、R12 价格内生化
-> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r12-editorial-decision.md`），
+> R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网
+> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R13：路网（随机几何图）
+
+R13 把欧氏直线升级为随机几何图路网：40 节点撒点、距离 < 1.6 km 连边、
+最短路径距离；商家/顾客/骑手落在节点上。图自检与独立重算通过。
+
+```powershell
+python .13_road_network.py --self-check
+python .13_road_network.py --csv .13_results.csv > .13_results.json
+python .13_reproduction_review.py .13_road_network.py
+```
+
+核心结论：**路网下插单明显变难**——大多情景插单率归零（欧氏 6–14%
+→ 路网 0–5%，图绕行增量被 B 风险约束放大）；节点离散化压短平均
+距离（绝对量级不可与 R12 直接对比）；介数"插单热点"假说证据不足
+（0–1 插单/情景）。
 
 ## R12：价格内生化（四步清单收官）
 
@@ -19,9 +35,15 @@ R12 把优先费变成平台可以转的旋钮：费越贵申请的人越少（�
 补偿。fee=5 必须与 R11 逐订单一致。
 
 ```powershell
-python .12_pricing.py --self-check
-python .12_pricing.py --csv .12_results.csv > .12_results.json
-python .12_reproduction_review.py .12_pricing.py
+python .
+12_pricing.py --self-check
+python .
+12_pricing.py --csv .
+12_results.csv > .
+12_results.json
+python .
+12_reproduction_review.py .
+12_pricing.py
 ```
 
 默认 `fee=5`、`elasticity=1.0`；复现审查 3 seed × 6 情景（fee=5 ==

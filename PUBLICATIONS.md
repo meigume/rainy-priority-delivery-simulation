@@ -350,7 +350,9 @@ FIFO 是公平性简化（真实批次按顺路优化）。裁决 `ACCEPT-FEASIB
 fee=5 与 R11 逐订单一致。
 **Method and evidence:** `r12_pricing.py`（SHA-256
 `FD4412B0CE2E1E93CE9492040151909E664D2E5BE2EF8562B517896EE4B6E5BE`）；
-复现 `python .12_reproduction_review.py .12_pricing.py`
+复现 `python .
+12_reproduction_review.py .
+12_pricing.py`
 （3 seed × 6 情景 PASS，fee=5==R11 + 需求曲线/利润重算）；fee 与
 弹性扫描（含弹性关闭对照）。
 **Observed results:** fee 扫描表、对照实验（弹性关闭仍亏）、弹性
@@ -359,3 +361,23 @@ fee=5 与 R11 逐订单一致。
 数据）；利润为增量口径；单 seed。裁决 `ACCEPT-FEASIBLE`（限定句 +
 两条边界记录，`docs/r12-editorial-decision.md`）。
 **Depends on:** P-20260911-r11（合单机制）
+
+## [P-20260911-r13] 路网（R13，优化阶段第六版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成路网域 + [S] RGG 拓扑）
+**Claim:** 路网（RGG：40 节点、24 连通、最短路径距离）下插单明显
+变难——大多数情景插单率归零（欧氏 6–14% → 路网 0–5%），图绕行增量
+被 B 风险约束放大；节点离散化压短平均距离（绝对量级不可与 R12 直接
+对比）；介数"插单热点"假说证据不足（0–1 插单/情景，方向不一致）。
+机制变化版本，无逐订单等价物（图自检 + 节点一致性代替）。
+**Method and evidence:** `r13_road_network.py`（SHA-256
+`4C4B0F81B28CDADA75515A3D6D9C3317459D5BC3E18A988B1778A94C9FE94243`）；
+复现 `python .13_reproduction_review.py .13_road_network.py`
+（3 seed × 6 情景 PASS，图独立重算 + 节点一致性）；介数分层分析。
+**Observed results:** 6 情景插单率对照、离散化偏差记录、介数分层
+齐备于 r13_results.json。
+**Analysis and limits:** 离散化偏差（24 节点聚集效应）；RGG 合成拓扑；
+A 在边中途绕行为 min(前进/折返) 近似；介数样本不足。裁决
+`ACCEPT-FEASIBLE`（限定句 + 三条边界记录，`docs/r13-editorial-decision.md`）。
+**Depends on:** P-20260911-r12（价格内生化）

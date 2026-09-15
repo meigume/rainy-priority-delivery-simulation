@@ -30,6 +30,7 @@ SELF_CHECKS = [
     "r12_pricing.py",
     "r13_road_network.py",
     "r13b_network_criticality.py",
+    "r14_insertion_window.py",
 ]
 
 REVIEWS = [
@@ -49,6 +50,7 @@ REVIEWS = [
     ["r12_reproduction_review.py", "r12_pricing.py"],
     ["r13_reproduction_review.py", "r13_road_network.py"],
     ["r13b_reproduction_review.py"],
+    ["r14_reproduction_review.py", "r14_insertion_window.py"],
 ]
 
 

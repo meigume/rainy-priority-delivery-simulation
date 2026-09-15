@@ -437,3 +437,29 @@
 
 ### Required correction
 - 无需修正 R13 文件；边界记录已并入 P-r13b 与 docs/r13b-editorial-decision.md。
+
+## Review of P-20260915-r14
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r14-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS（3 seed × 6 情景）。参数清单一致（含
+  INSERT_WINDOW_DEFAULT）；**W=0 == R13 逐订单等价**（独立加载 r13
+  与 r14 模块，summary 与行级逐项一致）；窗口语义（wait_insert ⟹
+  评估 2 次、window_eval_at = arrival + W、assigned_at ==
+  window_eval_at；非池 C 评估 1 次）；行内节点坐标 = 图节点坐标；
+  等餐/承诺/平台利润指标重算。
+- 对抗：W 极端值（15/20 延续有害模式，无反转）；多种子
+  （3 seed × 3 情景 × W∈{0,2,4}：W=4 净提速 7/9 为负、
+  medium_peak W=2 B 风险 3/3 降、插单率无系统方向）；降雨弹性交互
+  （demand_rain=0 时 high_peak W=4 反而 +12.4 分钟）。
+
+### Decisive issues
+- 窗口只评估两次；事件触发持续重估未测（可能改变结论）；
+- medium_peak W=2 正效果小样本（1–2 插单/情景），量级不稳；
+- 单图实例（R13 协议塌缩继承）；3-seed 只换订单流没换图；
+- 近距分析（被拒 C 离门槛多远）未存盘。
+
+### Required correction
+- 无需修正。持续重估与近距分析列入后续版本。

@@ -4,15 +4,34 @@
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
 > R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网、
-> R13-B 路网临界性重读
+> R13-B 路网临界性重读、R14 插入窗口
 > （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md` /
-> `docs/r13b-editorial-decision.md`），
+> `docs/r13b-editorial-decision.md` / `docs/r14-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R14：插入窗口（市场厚度试验）
+
+R14 借"市场厚度"（MSOM 2024 [F]）思想：C 插单失败后不立即放弃，等
+INSERT_WINDOW 分钟再评估一次（W=0 == R13 逐订单等价，复现审查强制
+检查）。结果总体是**阴性**：等待给所有 C 上了"等待税"——6 情景 ×
+W=4 中 C 净提速 4/6 为负（high_peak -16.4 分钟），跨 3 seed 7/9 为
+负；c_saving 拒单数几乎不变（窗口没救回"提速不值"）。唯一稳健
+例外：medium_peak × W=2（B 风险跨 seed 3/3 下降、提速均值 0.93 →
+3.16 分钟）。负载交互：关闭降雨需求弹性后 high_peak × W=4 反而
++12.4 分钟——**窗口在不挤的世界有用、在挤的世界有害，而雨天恰是
+挤的世界**。
+
+```powershell
+python .\r14_insertion_window.py --self-check
+python .\r14_insertion_window.py --window 4 --csv .\r14_results.csv > .\r14_results.json
+python .\r14_reproduction_review.py .\r14_insertion_window.py
+python .\r14_adversarial_sweep.py
+```
 
 ## R13-B：路网临界性重读（纯重读，不跑新配送模拟）
 

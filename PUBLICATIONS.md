@@ -407,3 +407,31 @@ r13b_adversarial_results.json/csv。
 协议外变体；近距分析需带仪器重跑。裁决 `ACCEPT-FEASIBLE`（限定句
 + 四条边界记录，`docs/r13b-editorial-decision.md`）。
 **Depends on:** P-20260911-r13（路网）
+
+## [P-20260915-r14] 插入窗口（R14，优化阶段第七版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 窗口参数）
+**Claim:** 等待窗口（C 插入失败后等 INSERT_WINDOW 分钟重估一次，
+W=0 == R13 逐订单等价）总体不可行——6 情景 × W=4 中 C 净提速 4/6
+为负（high_peak -16.4 分钟），跨 3 seed 的 9 格中 7/9 W=4 净提速为
+负；c_saving 拒单数在 W 扫描下几乎不变（窗口没救回"提速不值"）；
+唯一稳健例外：medium_peak × W=2——B 风险跨 seed 3/3 下降
+（0.41/0.52/0.42 → 0.35/0.43/0.31）、C 提速均值 0.93 → 3.16 分钟、
+插单率不丢；负载交互：关闭降雨需求弹性后 high_peak × W=4 反而
++12.4 分钟（窗口在不挤的世界有用、在挤的世界有害——雨天恰是挤的
+世界）。
+**Method and evidence:** `r14_insertion_window.py`（SHA-256
+`A856B50AAABDF3347F7E18572B0C49CF07BD8EE90F31CB517F803BAD192F45BE`）；
+复现 `python .\r14_reproduction_review.py .\r14_insertion_window.py`
+（3 seed × 6 情景 PASS，W=0==R13 逐订单等价 + 窗口语义 + 指标重算）；
+对抗 `python .\r14_adversarial_sweep.py`（W 极端值 + 多种子 + 降雨
+弹性交互）。
+**Observed results:** 6 情景 W=4 主结果、W 扫描 grid（0–10）、对抗
+三部分齐备于 r14_results.json/csv、r14_grid.csv、
+r14_adversarial_results.json/csv。
+**Analysis and limits:** 窗口只评估两次（事件触发持续重估未测）；
+medium_peak W=2 正效果小样本（1–2 插单/情景）；单图实例（R13 协议
+塌缩继承）；近距分析未存盘。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条
+边界记录，`docs/r14-editorial-decision.md`）。
+**Depends on:** P-20260915-r13b（重读，处方来源）、P-20260911-r13（路网）

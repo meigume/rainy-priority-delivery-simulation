@@ -1,5 +1,42 @@
 # 雨天优先插单最小仿真
 
+## 这个项目解决什么问题
+
+**雨天外卖爆单时，平台想卖"付费优先送达"：顾客 C 多付一笔优先费，
+把 C 的订单插进忙碌骑手 A 正在配送的订单 B 之前，让 C 先送到。**
+这个机制听起来简单，但有一个必须回答的问题，也是本项目从头到尾
+追着问的核心：
+
+> **C 能否获得真实提速，同时不把超出承诺的延误风险转嫁给 B，
+> 也不把未被记录的额外压力转嫁给骑手 A？**
+
+本项目用**从最简单情景开始、逐版本增加机制、全程可复现可审查**的
+模拟链回答它：每个版本只加一个机制（随机路况 → 平台选择 → MC 预测
+→ 系统流 → 骑手负担 → 报酬制度 → 动态 ETA → 备餐 → 降雨弹性 →
+合单 → 定价 → 路网 → 插入窗口 → 事件触发重估），每个版本都经过
+"自检 → 独立复现审查 → 对抗扫描 → 编辑裁决"，旧结论从不改写。
+
+**到目前为止的核心答案（全部为合成域内的 [O] 证据，不构成真实
+平台主张）：**
+
+- 单元层面，插单几何可行、MC 预测能修好准入的乐观偏差（216/216）；
+- 系统层面，可行带很窄且统计钉稳：**低载世界没有值得卖的提速
+  （"提速不值"占拒绝的 49%），高载世界没有可以给的风险余量
+  （B 风险约束占 40%）**——"约束过滤决定一切"；
+- 平台层面，在 [S] 补偿参数下付费优先结构性不赚钱（B 补偿失衡），
+  与机制无关；
+- 路网（RGG）让插单更难但方向稳健；R15 的事件触发重估第一次在
+  最难的雨天高峰打赢基线（C 提速 +4.4~+12.7 分钟、跨 3 seed），
+  但它是单图现象、B 风险未守住、对超时参数极度敏感；
+- 近距分析揭示：低载的瓶颈是"价值差 1 分钟"（近失，可救），高载的
+  瓶颈是"风险必爆"（远失，不可救）。
+
+**研究纪律**：共同随机数对照、版本等价链（R14(W=0)==R13、
+R15(T=0)==R13 等）、证据标签 [F]/[A]/[S]/[O] 永不悬浮、失败案例
+全部保留。所有版本代码 + 结果 + 审查记录在此仓库，可逐条复现。
+
+---
+
 > **版本状态**：V1（`priority_simulation.py`，无空间 B/C 队列插入检查器）已标记为
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
@@ -463,3 +500,28 @@ python .\adversarial_sweep.py
 ## V1 有意保留的简化
 
 这是机制检查器，不是平台校准器：没有真实路网、备餐过程、骑手异质性、价格/收入分成或平台隐藏规则。B/C 是首轮订单级口径；每个 seed 是一组配对模拟，不提供置信区间。雨天只通过服务时长右尾和峰期到达拥堵表示；这些参数应在取得数据后做敏感性分析。
+
+## 参考文献（文献借用地图）
+
+优化阶段（R13 起）引入复杂网络与平台机制文献，作为建模思想与方法
+的借用来源。所有条目元数据（标题/作者/年份/期刊/DOI）经
+OpenAlex/Crossref 于 2026-09-15 核验（证据标签 [F]）；机制描述基于
+摘要或既有知识，**借入前建议读全文**。完整参数证据表见
+`docs/evidence.md`。
+
+| 文献 | 借用到 | 用途 |
+|---|---|---|
+| Bimpikis, Candogan, Sabán (2017, EC/OR) *Spatial pricing in ride-sharing networks* | R14 候选（区域定价） | 网络结构 → 区域均衡价格的理论先例；"中心性→价格" |
+| Liu, He, Shen (2020, Management Science) *On-Time Last-Mile Delivery* | R7/R8 对标 | 行程时间预测器 + 派单优化集成（对标我们的 MC 预测） |
+| Zhao, Papier, Teo (2024, MSOM) *Market Thickness* | R14（插入窗口） | 延迟派单让市场变厚——R14 的机制来源（结果：失灵） |
+| So & Song (1998, EJOR) *Price, delivery time guarantees and capacity selection* | R8 对标 | 承诺+价格+运力联合最优（我们的 ETA 承诺体系） |
+| Hu, Hu, Han (2021, MSOM) *Surge Pricing and Two-Sided Temporal Responses* | R10 对标 | 骑手供给响应滞后于需求——雨天可行带窄的供给侧解释 |
+| Castillo et al. (2022, JOM) *Customer tipping on crowdsourced delivery* | R15 候选（小费优先） | 与"付费换优先"最接近的实证先例 |
+| Crucitti, Latora, Porta (2006, PRE) / Porta et al. (2006, Physica A; Chaos) *Street centrality* | R13-B 对标 | 真实街网介数强异质——RGG"弱枢纽"的 [F] 对照基线 |
+| Abdulla & Birgisson (2020, JCCE) *Road network percolation* | R13-B（枢纽攻击） | 路网渗流/关键节点方法来源 |
+| Solé et al. (2008, PRE) *Power grids under intentional attack* | R13-B（枢纽攻击） | 按介数移除→相变的标准方法来源 |
+| Li, Krushinsky, Reijers, Van Woensel (2014, EJOR) *The Share-a-Ride Problem* | 插单机制对标 | 乘客+包裹共乘、插单绕行约束的最接近运筹模型 |
+| Zhang et al. (2023, IEEE TITS) *Stable Matching for Crowdsourcing Last-Mile Delivery* | 第二层人本边界候选 | 稳定匹配 → 骑手公平的量化概念 |
+| Fatehi & Wagner (2021, MSOM) *Crowdsourcing Last-Mile Deliveries* | 背景 | 众包最后一公里运营 |
+| Boysen, Fedtke, Schwerdfeger (2020, OR Spectrum) *Last-mile delivery survey* | 背景 | 最后一公里运筹综述 |
+| Chen et al. (2021, Complex & Intelligent Systems) *Matching with adaptive tie-breaking (Meituan)* | 背景 | 真实平台（美团）派单匹配算法公开研究 |

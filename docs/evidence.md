@@ -66,6 +66,49 @@ created: 2026-09-09
 3. 将“预测正确、完整观察骑手位置和路况分布”写作第一版的效率上界假设。
 4. 若所有合理情景下双赢区域为空，或只出现在极端加价／分成下，则结论应为该机制在当前条件下缺乏可行性，而非继续挑选参数。
 
+## 五、优化阶段文献借用地图（2026-09-15 检索，[F] 元数据核验）
+
+复杂网络与平台机制文献，作为 R13 起建模思想与方法借用来源。全部条目
+的元数据（标题/作者/年份/期刊/DOI）经 OpenAlex/Crossref 于
+2026-09-15 核验；机制描述基于摘要或既有知识，**借入前建议读全文**。
+检索渠道说明：arXiv API 当日 503/429 限流、Semantic Scholar 429、
+Zotero 本地 API 502，均不可用；以 OpenAlex/Crossref 为主。
+
+### 平台机制类（借用到优化阶段各版本）
+
+| 文献 | 借用到 | 用途与结果 |
+|---|---|---|
+| Bimpikis, Candogan, Sabán (2017). *Spatial pricing in ride-sharing networks*. Proc. 12th Workshop on the Economics of Networks (EC'17). DOI 10.1145/3106723.3106728 | R14 候选（区域定价） | 网络供需流结构 → 区域均衡价格；"中心性→价格"理论先例（介数热点假设的第二次检验依据） |
+| Liu, He, Shen (2020). *On-Time Last-Mile Delivery: Order Assignment with Travel-Time Predictors*. Management Science. DOI 10.1287/mnsc.2020.3741 | R7/R8 对标 | 行程时间预测器与派单优化的兼容性设计（对标 MC 预测 + 插单决策） |
+| Zhao, Papier, Teo (2024). *Market Thickness in Online Food Delivery Platforms: The Impact of Food Processing Times*. MSOM. DOI 10.1287/msom.2021.0354 | R14（插入窗口） | 延迟派单让市场变厚——R14 机制来源（实测：固定窗口失灵，等待税 > 匹配收益） |
+| So & Song (1998). *Price, delivery time guarantees and capacity selection*. EJOR. DOI 10.1016/s0377-2217(97)00314-7 | R8 对标 | 定价 + 送达时间承诺 + 运力选择的联合最优（我们的 ETA 承诺体系） |
+| Hu, Hu, Han (2021). *Surge Pricing and Two-Sided Temporal Responses in Ride Hailing*. MSOM. DOI 10.1287/msom.2020.0960 | R10 对标 | 骑手供给响应滞后于顾客——雨天可行带窄的供给侧解释 |
+| Castillo, Mollenkopf, Bell, Esper (2022). *Designing technology for on-demand delivery: The effect of customer tipping...*. JOM. DOI 10.1002/joom.1187 | R15 候选（小费优先） | 与"付费换优先"最接近的实证先例（小费 → 骑手行为 → 履约） |
+| Fatehi & Wagner (2021). *Crowdsourcing Last-Mile Deliveries*. MSOM. DOI 10.1287/msom.2021.0973 | 背景 | 众包最后一公里 |
+| Boysen, Fedtke, Schwerdfeger (2020). *Last-mile delivery concepts: a survey from an operational research perspective*. OR Spectrum. DOI 10.1007/s00291-020-00607-8 | 背景 | 最后一公里运筹综述 |
+| Chen, Wang, Wang, Wang, Ren (2021). *An effective matching algorithm with adaptive tie-breaking strategy for online food delivery problem*. Complex & Intelligent Systems. DOI 10.1007/s40747-021-00340-x | 背景 | 真实平台（美团）派单匹配的公开研究 |
+| Qi, Li, Liu, Shen (2018). *Shared Mobility for Last-Mile Delivery: Design, Operational Prescriptions...*. MSOM. DOI 10.1287/msom.2017.0683 | 背景 | 共享出行做最后一公里 |
+| Gdowska, Viana, Pedroso (2018). *Stochastic last-mile delivery with crowdshipping*. Transportation Research Procedia. DOI 10.1016/j.trpro.2018.09.011 | 背景 | 随机性 + 众包配送 |
+
+### 复杂网络方法类（借用到 R13-B 与路网分析）
+
+| 文献 | 借用到 | 用途与结果 |
+|---|---|---|
+| Crucitti, Latora, Porta (2006). *Centrality measures in spatial networks of urban streets*. Physical Review E. DOI 10.1103/physreve.73.036125 | R13-B 对标 | 真实街网介数强异质——RGG"弱枢纽"结论的 [F] 对照基线 |
+| Porta, Crucitti, Latora (2006). *The network analysis of urban streets: A dual approach*. Physica A. DOI 10.1016/j.physa.2005.12.063 | R13-B 对标 | 街网中心性分析（对偶方法） |
+| Crucitti, Latora, Porta (2006). *Centrality in networks of urban streets*. Chaos. DOI 10.1063/1.2150162 | R13-B 对标 | 街网中心性与自组织 |
+| Abdulla & Birgisson (2020). *Characterization of Vulnerability of Road Networks to Random and Nonrandom Disruptions Using Network Percolation Approach*. J. Computing in Civil Engineering. DOI 10.1061/(asce)cp.1943-5487.0000938 | R13-B（枢纽攻击） | 路网渗流/关键节点脆弱性方法 |
+| Solé, Rosas-Casals, Corominas-Murtra, Valverde (2008). *Robustness of the European power grids under intentional attack*. Physical Review E. DOI 10.1103/physreve.77.026102 | R13-B（枢纽攻击） | 按介数移除 → 相变的标准方法（R13-B Tier B 的直接来源） |
+| Li, Krushinsky, Reijers, Van Woensel (2014). *The Share-a-Ride Problem: People and parcels sharing taxis*. EJOR. DOI 10.1016/j.ejor.2014.03.003 | 插单机制对标 | 乘客+包裹共乘、插单绕行约束——与"C 插进 A 的链"最接近的运筹模型 |
+| Zhang, Liu, Li, Xu, Chen (2023). *Stable Matching for Crowdsourcing Last-Mile Delivery*. IEEE TITS. DOI 10.1109/tits.2023.3266754 | 第二层人本边界候选 | 稳定匹配 → 骑手公平的量化概念 |
+
+**证据标签**：以上全部为 [F]（元数据核验）；其中已读摘要的
+（Mgmt Sci 2020、MSOM 2024、EJOR 1998、MSOM 2021、JOM 2022、
+JCCE 2020、C&IS 2021）机制描述基于摘要；其余基于既有知识，借入前
+需读全文。未检索到"付费优先插单"的 exact 同类模型——最接近的是
+小费换优先（JOM 2022）、送达承诺定价（EJOR 1998）与插单运筹
+（Share-a-Ride 2014）。
+
 ## 参考来源
 
 1. Simoni, M. D., & Winkenbach, M. (2023). *Crowdsourced on-demand food delivery: An order batching and assignment algorithm*. Transportation Research Part C, 149, 104055. https://doi.org/10.1016/j.trc.2023.104055
@@ -74,3 +117,21 @@ created: 2026-09-09
 4. Zhang, Y., et al. (2020). *Impacts of rainfall on travel time reliability*. Journal of Advanced Transportation. https://doi.org/10.1155/2020/8816020
 5. Lu, M., Liu, R., Jin, Z., & Yuan, Q. (2026). *A causal discovery and inference framework for on-demand food delivery delays*. npj Sustainable Mobility and Transport, 3, 22. https://doi.org/10.1038/s44333-026-00097-1
 6. Uber Eats. *How the different delivery options work*. https://help.uber.com/en/ubereats/restaurants/article/how-the-different-delivery-options-work?nodeId=b11a4cf0-efb6-4334-96b4-b6ad34481253
+7. Bimpikis, K., Candogan, O., & Sabán, D. (2017). *Spatial pricing in ride-sharing networks*. Proceedings of the 12th Workshop on the Economics of Networks, Systems and Computation (EC'17). https://doi.org/10.1145/3106723.3106728（OpenAlex 合并记录亦指向 Operations Research 同名期刊版，页码本次未单独核验）
+8. Liu, S., He, L., & Shen, Z.-J. M. (2020). *On-Time Last-Mile Delivery: Order Assignment with Travel-Time Predictors*. Management Science, 67(7), 4095–4119. https://doi.org/10.1287/mnsc.2020.3741
+9. Zhao, Y., Papier, F., & Teo, C.-P. (2024). *Market Thickness in Online Food Delivery Platforms: The Impact of Food Processing Times*. Manufacturing & Service Operations Management, 26(3), 853–872. https://doi.org/10.1287/msom.2021.0354
+10. So, K. C., & Song, J.-S. (1998). *Price, delivery time guarantees and capacity selection*. European Journal of Operational Research, 111(1), 28–49. https://doi.org/10.1016/s0377-2217(97)00314-7
+11. Hu, B., Hu, M., & Han, Z. (2021). *Surge Pricing and Two-Sided Temporal Responses in Ride Hailing*. Manufacturing & Service Operations Management, 24(1), 91–109. https://doi.org/10.1287/msom.2020.0960
+12. Castillo, V. E., Mollenkopf, D. A., Bell, J. E., & Esper, T. L. (2022). *Designing technology for on-demand delivery: The effect of customer tipping on crowdsourced driver behavior and last mile performance*. Journal of Operations Management, 68(5), 424–453. https://doi.org/10.1002/joom.1187
+13. Crucitti, P., Latora, V., & Porta, S. (2006). *Centrality measures in spatial networks of urban streets*. Physical Review E, 73(3), 036125. https://doi.org/10.1103/physreve.73.036125
+14. Porta, S., Crucitti, P., & Latora, V. (2006). *The network analysis of urban streets: A dual approach*. Physica A, 369(2), 853–866. https://doi.org/10.1016/j.physa.2005.12.063
+15. Crucitti, P., Latora, V., & Porta, S. (2006). *Centrality in networks of urban streets*. Chaos, 16(1), 015113. https://doi.org/10.1063/1.2150162
+16. Abdulla, B., & Birgisson, B. (2020). *Characterization of Vulnerability of Road Networks to Random and Nonrandom Disruptions Using Network Percolation Approach*. Journal of Computing in Civil Engineering, 35(1). https://doi.org/10.1061/(asce)cp.1943-5487.0000938（页码未收录于 OpenAlex）
+17. Solé, R. V., Rosas-Casals, M., Corominas-Murtra, B., & Valverde, S. (2008). *Robustness of the European power grids under intentional attack*. Physical Review E, 77(2), 026102. https://doi.org/10.1103/physreve.77.026102
+18. Li, B., Krushinsky, D., Reijers, H. A., & Van Woensel, T. (2014). *The Share-a-Ride Problem: People and parcels sharing taxis*. European Journal of Operational Research, 238(1), 31–40. https://doi.org/10.1016/j.ejor.2014.03.003
+19. Zhang, N., Liu, Z., Li, F., Xu, Z., & Chen, Z. (2023). *Stable Matching for Crowdsourcing Last-Mile Delivery*. IEEE Transactions on Intelligent Transportation Systems, 24(8), 8174–8187. https://doi.org/10.1109/tits.2023.3266754
+20. Fatehi, S., & Wagner, M. R. (2021). *Crowdsourcing Last-Mile Deliveries*. Manufacturing & Service Operations Management, 24(2), 791–809. https://doi.org/10.1287/msom.2021.0973
+21. Boysen, N., Fedtke, S., & Schwerdfeger, S. (2020). *Last-mile delivery concepts: a survey from an operational research perspective*. OR Spectrum, 43(1), 1–58. https://doi.org/10.1007/s00291-020-00607-8
+22. Chen, J.-f., Wang, L., Wang, S., Wang, X., & Ren, H. (2021). *An effective matching algorithm with adaptive tie-breaking strategy for online food delivery problem*. Complex & Intelligent Systems, 8(1), 107–128. https://doi.org/10.1007/s40747-021-00340-x
+23. Qi, W., Li, L., Liu, S., & Shen, Z.-J. M. (2018). *Shared Mobility for Last-Mile Delivery: Design, Operational Prescriptions, and Environmental Impact*. Manufacturing & Service Operations Management, 20(4), 737–751. https://doi.org/10.1287/msom.2017.0683
+24. Gdowska, K., Viana, A., & Pedroso, J. P. (2018). *Stochastic last-mile delivery with crowdshipping*. Transportation Research Procedia, 30, 90–100. https://doi.org/10.1016/j.trpro.2018.09.011

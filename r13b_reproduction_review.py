@@ -12,7 +12,10 @@
 4. Tier B 独立重算：独立实现诱导子图 S/E/P、攻击曲线与 f50 插值，
    对全部 24 个图 seed 与 r13b 输出逐点比对（E/S/P 容差 1e-9，
    f50 容差 1e-6）；聚合均值/最值一致；
-5. 溯源：r13_road_network.py 的 SHA-256 与 R13 发布值一致（协议未改）。
+5. 溯源：r13_road_network.py 的 SHA-256（LF 规范化形式）与 R13
+   发布值一致（协议未改）。注意：R13 发布值 4C4B0F81… 是 Windows
+   CRLF 检出形式的哈希；本项目哈希统一按 LF 规范化（\r\n → \n）
+   计算，LF 规范形式为 710AE905…，比较一律用 LF 规范形式。
 """
 
 from __future__ import annotations
@@ -28,7 +31,7 @@ from pathlib import Path
 R13_JSON = "r13_results.json"
 R13_PY = "r13_road_network.py"
 R13B_JSON = "r13b_results.json"
-R13_PUBLISHED_SHA = "4C4B0F81B28CDADA75515A3D6D9C3317459D5BC3E18A988B1778A94C9FE94243"
+R13_PUBLISHED_SHA = "710AE9051D15636B70F7CB01C08486D984057F69D699C6188E60C73DFA01F9E3"  # LF 规范化形式
 ATTACK_SEED = 2026090901
 F_GRID = (0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
 CHECK_SEEDS = (1047512493, 20260001, 20260002, 20260003)
@@ -338,8 +341,9 @@ def _check_tier_b(r13b: dict) -> None:
 
 def main() -> int:
     module = _load("r13_road_network", R13_PY)
-    # 溯源：R13 协议文件未改
-    sha_now = hashlib.sha256(Path(R13_PY).read_bytes()).hexdigest().upper()
+    # 溯源：R13 协议文件未改（LF 规范化哈希，跨平台一致）
+    sha_now = hashlib.sha256(
+        Path(R13_PY).read_bytes().replace(b"\r\n", b"\n")).hexdigest().upper()
     assert sha_now == R13_PUBLISHED_SHA, f"r13_road_network.py 被修改: {sha_now}"
     r13b = json.loads(Path(R13B_JSON).read_text(encoding="utf-8"))
     assert r13b["model_spec_id"] == "r13b-network-criticality-1.0"

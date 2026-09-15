@@ -62,8 +62,15 @@ _sha_cache: dict[str, str] = {}
 
 
 def _sha256(path: str) -> str:
+    """文件 SHA-256（LF 规范化：\r\n → \n）。
+
+    Git 在 Windows 检出为 CRLF、Linux 为 LF，直接哈希文件字节会得到
+    平台相关的值（CI 与本地不一致）。统一按 LF 规范形式哈希，使记录
+    跨平台可复现。
+    """
     if path not in _sha_cache:
-        _sha_cache[path] = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+        data = Path(path).read_bytes().replace(b"\r\n", b"\n")
+        _sha_cache[path] = hashlib.sha256(data).hexdigest()
     return _sha_cache[path]
 
 

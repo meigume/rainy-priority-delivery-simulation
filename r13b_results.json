@@ -1,7 +1,7 @@
 {
   "model_spec_id": "r13b-network-criticality-1.0",
-  "r13_results_sha256": "a3ee05f45f4e5fb18f6c403b337258bc1bdae2cc34392900b4c5c1a4a065f5ef",
-  "r13_code_sha256": "4c4b0f81b28cdada75515a3d6d9c3317459d5bc3e18a988b1778a94c9fe94243",
+  "r13_results_sha256": "04e1fc5c806a68b357d1503edcede5c93866b397a105a877d7f87c132c318e64",
+  "r13_code_sha256": "710ae9051d15636b70f7cb01c08486d984057f69d699c6188e60c73dfa01f9e3",
   "n_graphs": 24,
   "attack_seed": 2026090901,
   "f_grid": [

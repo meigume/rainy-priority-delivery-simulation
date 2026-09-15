@@ -395,10 +395,11 @@ _derived 派生 key 未拼 seed → R13 全部情景 × 多 seed 共用单一路
 R13B-ext（换图重跑，协议外）插单塌缩方向跨 5 图稳健（0–10.5%，
 均值 1.8%），R13 主图偏保守。
 **Method and evidence:** `r13b_network_criticality.py`（SHA-256
-`B96ADA2B7A8ACEB06C3E97CA6308A5FCD9AE43D2BC6DEC888BB010C46734675F`）；
+`704DF4F8A1FE25FB8D5D2BBB27DA2FADDB2A08E3D9CD6A2EA8392C1CCE7B3BBC`）；
 复现 `python .\r13b_reproduction_review.py`（独立重读 + 独立图族
 重算全 24 图 PASS）；对抗 `python .\r13b_adversarial_sweep.py`
 （攻击顺序变体 + 图密度探测 + 换图插单稳健性，控制逐单复现 OK）。
+注：哈希统一按 LF 规范化（\r\n→\n）计算，跨平台可复现。
 **Observed results:** 拒绝分解表、协议观察、24 图攻击曲线与聚合、
 对抗三部分齐备于 r13b_results.json/csv 与
 r13b_adversarial_results.json/csv。

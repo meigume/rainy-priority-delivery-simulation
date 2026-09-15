@@ -37,17 +37,19 @@ created: 2026-09-15
 ```text
 R13-B = (
   model_spec_id      = r13b-network-criticality-1.0,
-  code_sha256        = B96ADA2B7A8ACEB06C3E97CA6308A5FCD9AE43D2BC6DEC888BB010C46734675F
+  code_sha256        = 704DF4F8A1FE25FB8D5D2BBB27DA2FADDB2A08E3D9CD6A2EA8392C1CCE7B3BBC
                        （r13b_network_criticality.py）
-  code_sha256_review = D9C2E5DC200346AA02EC07C011F7A23B275F42C0E2B16505AAAE650711F039C8
+  code_sha256_review = 5308089F7FD55818BBF6263A8562A4E7DA79AF742F4F8F280D4BC109C629159E
                        （r13b_reproduction_review.py）
-  code_sha256_adv    = 1D50D89274F01509BA9B99B4B5973C2D6937BE204610E5458E8AB1DCaffBDA63
+  code_sha256_adv    = 1D50D89274F01509BA9B99B4B5973C2D6937BE204610E5458E8AB1DCAFFBDA63
                        （r13b_adversarial_sweep.py）
   python             = 3.13.9,
   random_seed_set    = {ATTACK_SEED=2026090901 + 图序号；GRAPH_SEEDS 声明列表
                        （首项 1047512493 = R13 实际图，其余 20260001..20260023）},
   CRN_protocol       = 无新配送随机协议（纯重读 + 网络层重算）；R13 配送协议
-                       未改（r13_road_network.py SHA 与 R13 发布值一致）,
+                       未改（r13_road_network.py LF 规范化 SHA 与 R13 发布值
+                       710AE905… 一致；注：R13 编辑决议中 4C4B0F81… 为 Windows
+                       CRLF 检出形式的哈希，本项目哈希一律按 LF 规范化计算）,
   output_manifest    = r13b_results.json, r13b_results.csv,
                        r13b_adversarial_results.json, r13b_adversarial_results.csv,
                        docs/r13b-results.md

@@ -463,3 +463,30 @@
 
 ### Required correction
 - 无需修正。持续重估与近距分析列入后续版本。
+
+## Review of P-20260915-r15
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r15-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS（3 seed × 6 情景）。参数清单一致（含
+  WAIT_TIMEOUT_DEFAULT）；**timeout=0 == R13 逐订单等价**（summary
+  与行级逐项一致）；池语义（timeout_at = arrival + T、插入在超时前、
+  未插入在超时后指派、n_c_windowed 一致）；近距日志（单次评估的 C
+  上 c_saving ⟹ max_saving_pred < delta、b_risk ⟹ min_risk_hat >
+  alpha）；行内节点坐标 = 图节点坐标；等餐/承诺/平台利润指标重算。
+- 对抗：多种子 × 超时（high_peak T∈{6,8} 跨 seed 正提速 6/6、
+  低载交税、T 曲线混沌）；超时极端（15/20：低载延续负、high_peak
+  摆动 +13/-12）；跨图重跑（协议外，3/3 翻负 -14.2/-15.5/-40.0）；
+  近距汇总（low_peak 近失 0.94、high_peak 远失 1.00）。
+
+### Decisive issues
+- 正效果单图现象（R13 协议塌缩继承）：跨 3 seed 成立但不跨图；
+- B 风险 2/3 seed 上升："不转嫁 B"未成立；
+- T 参数混沌：最优超时不可调；
+- 低载交税：off-peak 全体 C 进池等待无果。
+
+### Required correction
+- 无需修正。单图问题指向派生协议修复（范围决策）；低载进池资格与
+  delta 政策扫描列入候选。

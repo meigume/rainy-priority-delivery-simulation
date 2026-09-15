@@ -31,6 +31,7 @@ SELF_CHECKS = [
     "r13_road_network.py",
     "r13b_network_criticality.py",
     "r14_insertion_window.py",
+    "r15_event_reeval.py",
 ]
 
 REVIEWS = [
@@ -51,6 +52,7 @@ REVIEWS = [
     ["r13_reproduction_review.py", "r13_road_network.py"],
     ["r13b_reproduction_review.py"],
     ["r14_reproduction_review.py", "r14_insertion_window.py"],
+    ["r15_reproduction_review.py", "r15_event_reeval.py"],
 ]
 
 

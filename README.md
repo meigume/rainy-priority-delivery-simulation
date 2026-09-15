@@ -4,15 +4,36 @@
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
 > R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网、
-> R13-B 路网临界性重读、R14 插入窗口
+> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估
 > （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md` /
-> `docs/r13b-editorial-decision.md` / `docs/r14-editorial-decision.md`），
+> `docs/r13b-editorial-decision.md` / `docs/r14-editorial-decision.md` /
+> `docs/r15-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R15：事件触发重估（等对时机）
+
+R15 把 R14 的"固定窗口"换成"事件触发"：C 插单失败进等待池，每次
+骑手链变化就按 FIFO 重估整个池，捕捉"恰好有骑手路过"的瞬间；
+WAIT_TIMEOUT 超时后指派（timeout=0 == R13 逐订单等价，复现审查
+强制检查）。结果：**第一次在 worst-case 打赢 R13**——high_peak ×
+T∈{6,8} 的 C 净提速跨 3 seed 全正（+4.4 ~ +12.7 分钟，主图插单率
+30.4% vs 4.3%）。但四条边界：正效果是单图现象（换 3 图全翻负
+-14 ~ -40 分钟，协议外）；B 风险 2/3 seed 反而上升；T 参数混沌
+（T=4 -20 → T=6 +11 → T=10 -20）；低载世界全体交税。近距分析
+（还 R13-B 的债）：low_peak 的 c_saving 是近失（0.94 分钟贴门槛）、
+high_peak 的 b_risk 是远失（风险 1.0 vs 阈值 0.1，提速却 62 分钟）。
+
+```powershell
+python .\r15_event_reeval.py --self-check
+python .\r15_event_reeval.py --timeout 6 --csv .\r15_results.csv > .\r15_results.json
+python .\r15_reproduction_review.py .\r15_event_reeval.py
+python .\r15_adversarial_sweep.py
+```
 
 ## R14：插入窗口（市场厚度试验）
 

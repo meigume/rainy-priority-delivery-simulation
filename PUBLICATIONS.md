@@ -435,3 +435,32 @@ medium_peak W=2 正效果小样本（1–2 插单/情景）；单图实例（R13
 塌缩继承）；近距分析未存盘。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条
 边界记录，`docs/r14-editorial-decision.md`）。
 **Depends on:** P-20260915-r13b（重读，处方来源）、P-20260911-r13（路网）
+
+## [P-20260915-r15] 事件触发重估（R15，优化阶段第八版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 超时/重估规则）
+**Claim:** 评估时机策略有效——high_peak × WAIT_TIMEOUT∈{6,8} 的 C
+净提速跨 3 seed 全部为正（T=6：+11.0/+5.3/+4.4 分钟；T=8：
++5.7/+12.7/+10.3），R8–R14 以来首个在 worst-case 情景显著优于
+R13 的机制（主图插单率 30.4% vs 4.3%；timeout=0 == R13 逐订单
+等价）；但四条边界：正效果单图现象（换 3 图全翻负 -14.2/-15.5/
+-40.0，协议外）、B 风险 2/3 seed 上升（0.66/0.80/0.79 vs
+0.72/0.69/0.75）、T 参数混沌（T=4 -20.2 / T=6 +11.0 / T=10
+-20.7）、低载交税（off-peak T≥2 净提速为负）；近距分析（还
+R13-B 的债）：low_peak c_saving 近失（历次最大提速均值 0.94 分钟
+贴 delta=1）、high_peak b_risk 远失（历次最小风险均值 1.00 vs
+alpha=0.10，预测提速却 62 分钟）。
+**Method and evidence:** `r15_event_reeval.py`（SHA-256
+`9767BCB532E1EDDF5605BEB91B3C187A944D2DE283183304C77C79C1E4F5DAB7`）；
+复现 `python .\r15_reproduction_review.py .\r15_event_reeval.py`
+（3 seed × 6 情景 PASS，timeout=0==R13 + 池语义 + 近距日志 + 指标
+重算）；对抗 `python .\r15_adversarial_sweep.py`（多种子 × 超时 +
+极端 + 跨图重跑 + 近距汇总）。
+**Observed results:** 6 情景 T=6 主结果、超时扫描 grid、对抗四部分
+齐备于 r15_results.json/csv、r15_grid.csv、
+r15_adversarial_results.json/csv。
+**Analysis and limits:** 单图实例（R13 协议塌缩继承）——正效果不跨图；
+T 混沌使最优超时不可调；低载进池资格需改进；B 风险未守住。裁决
+`ACCEPT-FEASIBLE`（限定句 + 四条边界记录，`docs/r15-editorial-decision.md`）。
+**Depends on:** P-20260915-r14（窗口，反例）、P-20260915-r13b（重读，协议观察 + 近距债）

@@ -4,13 +4,33 @@
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
-> R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网
-> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md`），
+> R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网、
+> R13-B 路网临界性重读
+> （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md` /
+> `docs/r13b-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R13-B：路网临界性重读（纯重读，不跑新配送模拟）
+
+R13-B 把 R13 的旧数据重读一遍 + 在网络层做关键节点攻击（借电网蓄意
+攻击与路网渗流文献的方法）：**卡住插单的不是"没顺路"**——96 个 C
+订单中 no_candidate 仅 9.4%，c_saving（提速不足）49.0%、b_risk
+（B 无余量）39.6%；RGG 图族枢纽结构"弱-中"（连通分量敏感、效率弱、
+密度依赖）；**协议观察**：_derived 派生 key 未拼 seed → R13 全部
+情景 × 多 seed 共用单一路网（graph_seed 1047512493），派生流跨
+seed 相同（CRN 不受影响）；换图重跑（协议外变体）显示插单塌缩
+方向跨图稳健（0–10.5%，均值 1.8%），R13 主图偏保守。
+
+```powershell
+python .\r13b_network_criticality.py --self-check
+python .\r13b_network_criticality.py --csv .\r13b_results.csv > .\r13b_results.json
+python .\r13b_reproduction_review.py
+python .\r13b_adversarial_sweep.py
+```
 
 ## R13：路网（随机几何图）
 

@@ -381,3 +381,29 @@ fee=5 与 R11 逐订单一致。
 A 在边中途绕行为 min(前进/折返) 近似；介数样本不足。裁决
 `ACCEPT-FEASIBLE`（限定句 + 三条边界记录，`docs/r13-editorial-decision.md`）。
 **Depends on:** P-20260911-r12（价格内生化）
+
+## [P-20260915-r13b] 路网临界性重读（R13-B，R13 补遗）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（重读既有输出 + 网络层重算；无新配送随机协议）
+**Claim:** 插单失败主因不是"顺路稀有"（96 个 C 中 no_candidate 仅
+9.4%）而是 c_saving（提速不足，49.0%）与 b_risk（B 无余量，39.6%）；
+RGG 图族枢纽结构"弱-中"（连通分量对定向移除敏感 f50S 比率 0.55、
+全局效率弱敏感 ratioE 0.77、判定依赖指标与密度）；协议观察：
+_derived 派生 key 未拼 seed → R13 全部情景 × 多 seed 共用单一路网
+（graph_seed 1047512493），派生流跨 seed 相同（CRN 不受影响）；
+R13B-ext（换图重跑，协议外）插单塌缩方向跨 5 图稳健（0–10.5%，
+均值 1.8%），R13 主图偏保守。
+**Method and evidence:** `r13b_network_criticality.py`（SHA-256
+`B96ADA2B7A8ACEB06C3E97CA6308A5FCD9AE43D2BC6DEC888BB010C46734675F`）；
+复现 `python .\r13b_reproduction_review.py`（独立重读 + 独立图族
+重算全 24 图 PASS）；对抗 `python .\r13b_adversarial_sweep.py`
+（攻击顺序变体 + 图密度探测 + 换图插单稳健性，控制逐单复现 OK）。
+**Observed results:** 拒绝分解表、协议观察、24 图攻击曲线与聚合、
+对抗三部分齐备于 r13b_results.json/csv 与
+r13b_adversarial_results.json/csv。
+**Analysis and limits:** 枢纽判定依赖 [S] 阈值（效率弱/连通强/密度
+依赖）；派生协议未修复（协议冻结，修复属范围决策）；R13B-ext 为
+协议外变体；近距分析需带仪器重跑。裁决 `ACCEPT-FEASIBLE`（限定句
++ 四条边界记录，`docs/r13b-editorial-decision.md`）。
+**Depends on:** P-20260911-r13（路网）

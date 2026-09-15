@@ -393,3 +393,47 @@
 
 ### Required correction
 - 无需修正。介数热点假说留待更高插单率配置；真实路网拓扑属后续。
+
+## Review of P-20260915-r13b
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r13b-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS。Tier A 独立重读逐项一致；协议观察独立验证（4 个世界
+  seed 同图 1047512493 + 派生流跨 seed 相同）；图族独立重算（独立
+  实现 RGG/介数/攻击曲线，前 4 seed 图一致）；Tier B 全 24 图独立
+  重算逐点比对（E/S/P 1e-9、f50 1e-6、聚合一致）；溯源
+  （r13_road_network.py SHA 与 R13 发布值一致）。
+- 对抗：攻击顺序变体（重算介数更强、度序不稳）、图密度探测
+  （(60,1.4) hub_present、(30,1.8)/(50,1.5) hub_poor——判定依赖
+  密度）、换图插单（控制逐单复现 OK；新图 0–10.5%、均值 1.8%）。
+
+### Decisive issues
+- 协议观察（_derived 未拼 seed）是 R13 的边界记录：R13 结论基于单一
+  路网实例；多 seed 统计含义收窄（R4–R13 派生流跨 seed 相同），
+  未修复（协议冻结，修复属范围决策）；
+- 枢纽判定依赖 [S] 阈值与指标：效率弱敏感、连通分量敏感、密度依赖；
+- R13B-ext 为协议外变体，不进入 R13 声明域；
+- 近距分析（被拒 C 离门槛多远）未存盘，需带仪器重跑。
+
+### Required correction
+- 无需修正。派生协议修复与近距分析列入范围决策与后续版本。
+
+## Review addendum to P-20260911-r13（单图实例）
+
+**Verdict:** accept with limits（增补；原裁决不变）
+
+### Verification log
+- P-r13b 的协议观察与独立验证表明：R13 的"3 seed 复现"实为同一张图
+  × 3 组订单（_derived 派生 key 未拼 seed，所有世界 seed → graph_seed
+  1047512493）。R13 的 [O] 数字在其声明域内仍真，但"多 seed"不再
+  意味着"多路网样本"。
+
+### Decisive issues
+- R13"路网下插单率大幅下降"的推广范围收窄为单一路网实例；跨图方向
+  稳健性由 P-r13b 的 R13B-ext（协议外）提供初步证据（0–10.5%，
+  均值 1.8%，R13 主图偏保守）。
+
+### Required correction
+- 无需修正 R13 文件；边界记录已并入 P-r13b 与 docs/r13b-editorial-decision.md。

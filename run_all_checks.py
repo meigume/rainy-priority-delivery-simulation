@@ -36,6 +36,7 @@ SELF_CHECKS = [
     "r17_customer_patience.py",
     "r18_street_network.py",
     "r19_daily_demand.py",
+    "r20_supply_rhythm.py",
 ]
 
 REVIEWS = [
@@ -61,6 +62,7 @@ REVIEWS = [
     ["r17_reproduction_review.py", "r17_customer_patience.py"],
     ["r18_reproduction_review.py", "r18_street_network.py"],
     ["r19_reproduction_review.py", "r19_daily_demand.py"],
+    ["r20_reproduction_review.py", "r20_supply_rhythm.py"],
 ]
 
 

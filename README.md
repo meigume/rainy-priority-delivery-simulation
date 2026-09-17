@@ -41,16 +41,35 @@ R15(T=0)==R13 等）、证据标签 [F]/[A]/[S]/[O] 永不悬浮、失败案例
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
 > R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网、
-> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求
+> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动
 > （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md` /
 > `docs/r13b-editorial-decision.md` / `docs/r14-editorial-decision.md` /
-> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md` / `docs/r19-editorial-decision.md`），
+> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md` / `docs/r19-editorial-decision.md` / `docs/r20-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R20：供给日内波动（现实里骑手上下班，反而更糟）
+
+R20 让可用骑手数也日内波动（N(t)=round(n×s(t))，均值 1，可滞后；
+supply_a=0 与 R19 逐订单等价，复现审查强制检查）。结果：**供给波动
+（无论同相或滞后）系统性恶化 worst-case 的 B 风险**——high_peak
+（radial）3 seed：固定 36% → 同相 41%（+5pp）→ 滞后 30 分 50%
+（+14pp）；需求恒定时同样有害（+20pp）。[F]"骑手响应慢"假设得到
+支持：滞后让峰期在线只剩 1–2 个骑手 → B 链爆炸。三个结构维度合力：
+R18 的拓扑优势（radial 36%）被需求双峰（+13pp）与供给滞后（+14pp）
+推回 50% 以上——**结构差距三维度（拓扑/需求/供给）已补齐，现实
+结构叠加对"不转嫁 B 风险"不乐观**。
+
+```powershell
+python .20_supply_rhythm.py --self-check
+python .20_supply_rhythm.py --supply-a 2 --csv .20_results.csv > .20_results.json
+python .20_reproduction_review.py .20_supply_rhythm.py
+python .20_adversarial_sweep.py
+```
 
 ## R19：日内双峰需求（需求集中被拓扑调制）
 
@@ -64,10 +83,17 @@ rgg 63%→61%（持平）、grid 76%→76%（持平）；medium_peak（radial）
 两个未成立测试（单 seed a/σ 扫描轨迹混沌、峰位扰动无效）。
 
 ```powershell
-python .19_daily_demand.py --self-check
-python .19_daily_demand.py --peak-a 2 --csv .19_results.csv > .19_results.json
-python .19_reproduction_review.py .19_daily_demand.py
-python .19_adversarial_sweep.py
+python .
+19_daily_demand.py --self-check
+python .
+19_daily_demand.py --peak-a 2 --csv .
+19_results.csv > .
+19_results.json
+python .
+19_reproduction_review.py .
+19_daily_demand.py
+python .
+19_adversarial_sweep.py
 ```
 
 ## R18：真实街网拓扑（拓扑决定 B 风险基线）

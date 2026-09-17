@@ -592,3 +592,27 @@
 
 ### Required correction
 - 无需修正。供给日内波动与跨图稳健性列入后续。
+
+## Review of P-20260917-r20
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r20-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS（3 seed × 6 情景）。参数清单一致（含 SUPPLY_A_DEFAULT、
+  SUPPLY_SIGMA_DEFAULT、SUPPLY_LAG_DEFAULT）；**supply_a=0 == R19
+  逐订单等价**；其余等价链（均 supply_a=0）；供给形状独立重算
+  （均值守恒 + 峰期 > 谷期）；双峰 profile 重算；grid/radial 图
+  独立重算 + 基尼阶梯；池语义 + 取消语义；近距日志；行内节点坐标 =
+  图节点坐标；等餐/承诺/平台利润指标重算。
+- 对抗：需求×供给交互（需求恒定和双峰时供给波动都有害，+20pp）；
+  滞后扫描（15–30 分钟明显恶化、60 分钟混沌摆动）。
+
+### Decisive issues
+- 供给波动系统性恶化 B 风险（同相 +5pp、滞后 +14pp）；
+- [F] 骑手响应慢假设支持（滞后让峰期供给不足）；
+- 同相设计自我拆台（峰期 cap 浪费、谷期真减员）；
+- 三结构维度合力抵消 R18 拓扑优势；单图实例；供给形状 [S]。
+
+### Required correction
+- 无需修正。峰期临时增援与真实骑手面板列入后续。

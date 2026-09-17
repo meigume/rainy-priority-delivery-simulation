@@ -573,9 +573,12 @@ R18"拓扑压 B 风险"的 radial 优势被需求集中部分抵消——结构�
 def 时绑定的函数默认值）。
 **Method and evidence:** `r19_daily_demand.py`（SHA-256
 `ED0C8AA922D864D8BE4956266B4312E25E5986234EB62D290549A0B260B3FB63`，
-LF 规范化）；复现 `python .19_reproduction_review.py
-.19_daily_demand.py`（3 seed × 6 情景 PASS，peak_a=0==R17 +
-均值守恒 + 峰谷密度 + 图重算）；对抗 `python .19_adversarial_sweep.py`
+LF 规范化）；复现 `python .
+19_reproduction_review.py
+.
+19_daily_demand.py`（3 seed × 6 情景 PASS，peak_a=0==R17 +
+均值守恒 + 峰谷密度 + 图重算）；对抗 `python .
+19_adversarial_sweep.py`
 （a/σ 扫描 + 峰位扰动 + 拓扑交互）。
 **Observed results:** 6 情景 × {恒定,双峰} 主结果、对抗三部分齐备于
 r19_results.json、r19_adversarial_results.json/csv。
@@ -583,3 +586,30 @@ r19_results.json、r19_adversarial_results.json/csv。
 继承）；峰位/宽度为 [S] 映射。裁决 `ACCEPT-FEASIBLE`（限定句 +
 四条边界记录，`docs/r19-editorial-decision.md`）。
 **Depends on:** P-20260917-r18（真实街网拓扑）、P-20260917-r17（顾客耐心）
+
+## [P-20260917-r20] 供给日内波动（R20，优化阶段第十三版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 供给形状参数）
+**Claim:** 供给波动（无论同相或滞后）系统性恶化 worst-case 的 B
+风险——high_peak（radial，双峰需求）3 seed：固定 36/38/33（均值
+36）→ 同相 50/46/27（+5pp，2/3）→ 滞后 30 分 59/44/48（+14pp，
+3/3）；需求恒定时同样有害（fix 23% → lag30 43%，+20pp）——供给
+节奏本身有害，非双峰叠加效应；[F]"骑手响应慢"假设支持（滞后让峰
+期在线 1–2 个 → B 链爆炸）；同相设计自我拆台（峰期超额被全在线
+上限浪费）；三个结构维度合力把 R18 拓扑优势（radial 36%）推回
+50% 以上。supply_a=0 == R19 逐订单等价。
+**Method and evidence:** `r20_supply_rhythm.py`（SHA-256
+`7A50288E656277477CAA8F730AC0D136AD1F64CF1D7FDFB09B4B7A95663EA080`，
+LF 规范化）；复现 `python .20_reproduction_review.py
+.20_supply_rhythm.py`（3 seed × 6 情景 PASS，supply_a=0==R19 +
+供给形状重算 + 其余等价链）；对抗 `python .20_adversarial_sweep.py`
+（需求×供给交互 + 滞后扫描）。
+**Observed results:** 6 情景 × {固定,同相} 主结果、grid、对抗齐备于
+r20_results.json、r20_grid.csv、r20_adversarial_results.json/csv。
+**Analysis and limits:** 供给形状为 [S]（真实骑手面板无公开数据）；
+峰期临时增援未建模；单图实例（协议塌缩继承）。开发期修复：
+treatment run_world 调用漏传 supply 参数（缩进不匹配）——修复后
+重测，"零效果"结论作废。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条
+边界记录，`docs/r20-editorial-decision.md`）。
+**Depends on:** P-20260917-r19（日内双峰需求）、P-20260917-r18（真实街网拓扑）

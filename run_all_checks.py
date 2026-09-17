@@ -38,6 +38,7 @@ SELF_CHECKS = [
     "r19_daily_demand.py",
     "r20_supply_rhythm.py",
     "r21_surge_capacity.py",
+    "r22_rider_income.py",
 ]
 
 REVIEWS = [
@@ -65,6 +66,7 @@ REVIEWS = [
     ["r19_reproduction_review.py", "r19_daily_demand.py"],
     ["r20_reproduction_review.py", "r20_supply_rhythm.py"],
     ["r21_reproduction_review.py", "r21_surge_capacity.py"],
+    ["r22_reproduction_review.py", "r22_rider_income.py"],
 ]
 
 

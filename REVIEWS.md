@@ -640,3 +640,29 @@
 
 ### Required correction
 - 无需修正。增援成本入利润与跨图稳健性列入后续。
+
+## Review of P-20260917-r22
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r22-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS（3 seed × 6 情景）。参数清单一致（含 SPLIT_RATE_DEFAULT、
+  OPP_COST_DEFAULT）；**opp_cost=0 == R21 逐订单等价**；其余等价链
+  （temp_a=0==R20、supply_a=0==R19、peak_a=0==R17、timeout=0==R13、
+  elig=False==R15、P>=T==R16，均 opp_cost=0）；供给形状 + 双峰
+  profile 独立重算；grid/radial 图独立重算 + 基尼阶梯；池语义 +
+  取消语义；近距日志；行内节点坐标 = 图节点坐标；等餐/承诺/平台
+  利润指标重算。
+- 对抗：阈值位置（opp 0.4–1.0 × split，跨 3 seed 阈值在 0.8–1.0）；
+  增援交互（绑定区加临时骑手 B 风险照降、插入率仍 ~0–4%）；被拒
+  画像（预测提速 11.8 分钟）。
+
+### Decisive issues
+- 默认补偿下收入约束从不绑定（补偿结构本身够高）；
+- 收入拒绝是悬崖（opp 0.8–1.0，split=0.3 插入归零，无中间带）；
+- 增援救不了收入拒绝（行为约束与运力无关）；
+- 被收入拒绝的 C 是有价值候选（11.8 分钟）。
+
+### Required correction
+- 无需修正。真实骑手行为与参数校准列入后续。

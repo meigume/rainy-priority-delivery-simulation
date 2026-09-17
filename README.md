@@ -41,16 +41,34 @@ R15(T=0)==R13 等）、证据标签 [F]/[A]/[S]/[O] 永不悬浮、失败案例
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
 > R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网、
-> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力
+> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为
 > （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md` /
 > `docs/r13b-editorial-decision.md` / `docs/r14-editorial-decision.md` /
-> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md` / `docs/r19-editorial-decision.md` / `docs/r20-editorial-decision.md` / `docs/r21-editorial-decision.md`），
+> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md` / `docs/r19-editorial-decision.md` / `docs/r20-editorial-decision.md` / `docs/r21-editorial-decision.md` / `docs/r22-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R22：骑手接受行为（会为钱拒绝吗——默认不会，时薪 60 元以上全拒）
+
+R22 给骑手 A 加收入敏感接单意愿（接受当且仅当 优先费分成 + 绕行
+补偿 ≥ 机会成本 × 绕行分钟；opp_cost=0 与 R21 逐订单等价，复现
+审查强制检查）。结果：**默认补偿（时薪 ~24 元）下收入约束从不绑定**
+——A 永远愿意接；**收入拒绝是悬崖**——时薪 ~60 元（opp=1.0）时 A
+拒绝所有插单（split=0.3 时插入率 17%→0%，跨 3 seed，阈值在 0.8–1.0
+无中间带）；**增援救不了收入拒绝**（行为约束与运力无关）；被拒的 C
+预测提速 11.8 分钟（有价值候选被"钱不够"拦下）。第二层人本边界
+变成显式经济计算：当前 [S] 补偿恰好覆盖到 ~48 元/时。
+
+```powershell
+python .22_rider_income.py --self-check
+python .22_rider_income.py --opp-cost 0.4 --csv .22_results.csv > .22_results.json
+python .22_reproduction_review.py .22_rider_income.py
+python .22_adversarial_sweep.py
+```
 
 ## R21：峰期临时运力（救了 B，却杀了付费优先的生意）
 
@@ -64,10 +82,17 @@ temp_a=0 与 R20 逐订单等价，复现审查强制检查）。结果：**增�
 两面）。增援效果对窗口宽度稳健。
 
 ```powershell
-python .21_surge_capacity.py --self-check
-python .21_surge_capacity.py --temp-a 0.5 --csv .21_results.csv > .21_results.json
-python .21_reproduction_review.py .21_surge_capacity.py
-python .21_adversarial_sweep.py
+python .
+21_surge_capacity.py --self-check
+python .
+21_surge_capacity.py --temp-a 0.5 --csv .
+21_results.csv > .
+21_results.json
+python .
+21_reproduction_review.py .
+21_surge_capacity.py
+python .
+21_adversarial_sweep.py
 ```
 
 ## R20：供给日内波动（现实里骑手上下班，反而更糟）

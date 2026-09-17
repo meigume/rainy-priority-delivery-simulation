@@ -630,9 +630,12 @@ seed 稳健）；high_peak 平台亏损 -154 → -37；但插入率同步蒸发
 稳健。temp_a=0 == R20 逐订单等价。
 **Method and evidence:** `r21_surge_capacity.py`（SHA-256
 `5D4EE08799862112111D82DDD575C5EACD5061111B7BB06724A5224EEA7EB541`，
-LF 规范化）；复现 `python .21_reproduction_review.py
-.21_surge_capacity.py`（3 seed × 6 情景 PASS，temp_a=0==R20 +
-其余等价链）；对抗 `python .21_adversarial_sweep.py`（剂量-反应
+LF 规范化）；复现 `python .
+21_reproduction_review.py
+.
+21_surge_capacity.py`（3 seed × 6 情景 PASS，temp_a=0==R20 +
+其余等价链）；对抗 `python .
+21_adversarial_sweep.py`（剂量-反应
 + 窗口宽度）。
 **Observed results:** 6 情景 × {无增援,增援} 主结果、grid、对抗齐备于
 r21_results.json、r21_grid.csv、r21_adversarial_results.json/csv。
@@ -642,3 +645,28 @@ riders 生成漏加临时骑手——修复后重测，"零效果"结论作废�
 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
 `docs/r21-editorial-decision.md`）。
 **Depends on:** P-20260917-r20（供给日内波动，开放问题来源）
+
+## [P-20260917-r22] 骑手接受行为（R22，优化阶段第十五版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 分成/机会成本参数）
+**Claim:** 收入敏感拒绝在默认补偿（fee 5 元、绕行补偿 3 元/km、
+机会成本 0.4 元/分 ≈ 时薪 24 元）下从不绑定——A 的接受意愿不成为
+约束；收入拒绝是悬崖：opp_cost=1.0（时薪 ~60 元）时 A 拒绝 1–3 个
+插单、split=0.3 时插入率 17%→0%（跨 3 seed，阈值在 opp 0.8–1.0，
+无中间带）；增援救不了收入拒绝（绑定区加临时骑手 B 风险照降但插入
+率仍 ~0–4%，行为约束与运力无关）；被收入拒绝的 C 预测提速 11.8
+分钟（有价值候选被"钱不够"拦下）。opp_cost=0 == R21 逐订单等价。
+**Method and evidence:** `r22_rider_income.py`（SHA-256
+`9B2B453917CD6A110B85A7B67905987BBF9FB7B075321AD4FC649B9392018B24`，
+LF 规范化）；复现 `python .22_reproduction_review.py
+.22_rider_income.py`（3 seed × 6 情景 PASS，opp_cost=0==R21 +
+其余等价链）；对抗 `python .22_adversarial_sweep.py`（阈值位置
++ 增援交互 + 被拒画像）。
+**Observed results:** 6 情景 × {无收入,收入敏感} 主结果、grid、对抗
+齐备于 r22_results.json、r22_grid.csv、r22_adversarial_results.json/csv。
+**Analysis and limits:** OPP_COST/SPLIT_RATE 为 [S]；真实骑手行为
+（概率性接受/疲劳/平台信任）未建模；被拒 C 的绕行数据未记录；
+单图实例（协议塌缩继承）。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条
+边界记录，`docs/r22-editorial-decision.md`）。
+**Depends on:** P-20260917-r21（峰期临时运力）

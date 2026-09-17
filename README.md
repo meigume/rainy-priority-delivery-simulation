@@ -41,16 +41,35 @@ R15(T=0)==R13 等）、证据标签 [F]/[A]/[S]/[O] 永不悬浮、失败案例
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
 > R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网、
-> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心
+> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑
 > （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md` /
 > `docs/r13b-editorial-decision.md` / `docs/r14-editorial-decision.md` /
-> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md`），
+> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R18：真实街网拓扑（拓扑决定 B 风险基线）
+
+R18 给模拟加两个真实风格的路网：曼哈顿式网格（grid）和放射状
+（radial，中心枢纽 + 环线），接口不变只换"城市"（topo="rgg" 与
+R17 逐订单等价，复现审查强制检查）。结果：**拓扑直接决定 B 风险
+基线**——无取消下 high_peak 的 B 风险跨 3 seed：radial（强枢纽，
+基尼 0.827）**24–40%** vs rgg 68–80% vs grid（平滑）76–83%；
+radial 的 C 提速 +5.9~+16.7 分钟、平台亏损 -40~-164（rgg
+-360~-435）——**枢纽是"稳定器"不是"脆弱点"**，修正 R13-B 的
+潜在误读；方法学修正：判断枢纽用介数基尼（效率攻击区分不了强
+枢纽）；grid 最差（插入 0–4%、提速为负）。
+
+```powershell
+python .18_street_network.py --self-check
+python .18_street_network.py --topo radial --csv .18_results.csv > .18_results.json
+python .18_reproduction_review.py .18_street_network.py
+python .18_adversarial_sweep.py
+```
 
 ## R17：顾客耐心与取消（现实行为补丁）
 
@@ -64,10 +83,17 @@ C 提速 +36~+166 分钟、B 风险降、平台少亏），但这是用 80–97%
 最高的顾客在最需要优先的天气里走掉了。
 
 ```powershell
-python .17_customer_patience.py --self-check
-python .17_customer_patience.py --patience 4 --timeout 6 --csv .17_results.csv > .17_results.json
-python .17_reproduction_review.py .17_customer_patience.py
-python .17_adversarial_sweep.py
+python .
+17_customer_patience.py --self-check
+python .
+17_customer_patience.py --patience 4 --timeout 6 --csv .
+17_results.csv > .
+17_results.json
+python .
+17_reproduction_review.py .
+17_customer_patience.py
+python .
+17_adversarial_sweep.py
 ```
 
 ## R16：进池资格（两个药方都验证完了）

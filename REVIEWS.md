@@ -542,3 +542,28 @@
 ### Required correction
 - 无需修正。付费优先在平台利润（R12）与顾客留存（R17）两个独立
   维度被证据否决；剩余洞在协议层与数据层。
+
+## Review of P-20260917-r18
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r18-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS（3 seed × 6 情景）。参数清单一致（含 TOPO_MODES、
+  GRID_SIDE、GRID_JITTER、RADIAL_RINGS、RADIAL_SPOKE、
+  RADIAL_JITTER）；**topo="rgg" == R17 逐订单等价**；三条等价链
+  （timeout=0==R13、elig=False==R15、P>=T==R16，均 topo="rgg"）；
+  grid/radial 图独立重算（坐标集合、边数、radial 中心最高介数、
+  基尼阶梯 grid<rgg<radial）；池语义 + 取消语义；近距日志；行内
+  节点坐标 = 图节点坐标；等餐/承诺/平台利润指标重算。
+- 对抗：枢纽攻击统计（三拓扑基尼/效率攻击——发现效率指标区分不了
+  强枢纽）；无取消拓扑效应（radial B 风险优势跨 3 seed 成立）。
+
+### Decisive issues
+- 拓扑决定 B 风险基线（radial 24–40% vs rgg 68–80% vs grid 76–83%）；
+- 枢纽是稳定器（修正 R13-B"枢纽=脆弱"误读）；
+- 方法学修正：介数基尼才是枢纽判别器（效率攻击不能）；
+- 三拓扑各单图实例（协议塌缩继承）；网格/放射状为 [S] 合成图。
+
+### Required correction
+- 无需修正。跨图稳健性（R18B-ext）与真实城市数据列入后续。

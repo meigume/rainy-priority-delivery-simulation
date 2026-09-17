@@ -34,6 +34,7 @@ SELF_CHECKS = [
     "r15_event_reeval.py",
     "r16_pool_eligibility.py",
     "r17_customer_patience.py",
+    "r18_street_network.py",
 ]
 
 REVIEWS = [
@@ -57,6 +58,7 @@ REVIEWS = [
     ["r15_reproduction_review.py", "r15_event_reeval.py"],
     ["r16_reproduction_review.py", "r16_pool_eligibility.py"],
     ["r17_reproduction_review.py", "r17_customer_patience.py"],
+    ["r18_reproduction_review.py", "r18_street_network.py"],
 ]
 
 

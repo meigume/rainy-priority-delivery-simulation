@@ -512,9 +512,12 @@ high_peak 插入率 26.1%→4.3%）。三条等价链（timeout=0==R13、
 elig=False==R15、P>=T==R16）逐订单等价。
 **Method and evidence:** `r17_customer_patience.py`（SHA-256
 `F29F08BA681DAEB629F1F0D96C5EFF11FA641F58A7EBF88BB4828155F1B7E27D`，
-LF 规范化）；复现 `python .17_reproduction_review.py
-.17_customer_patience.py`（3 seed × 6 情景 PASS，三条等价链 +
-取消语义 + 指标重算）；对抗 `python .17_adversarial_sweep.py`
+LF 规范化）；复现 `python .
+17_reproduction_review.py
+.
+17_customer_patience.py`（3 seed × 6 情景 PASS，三条等价链 +
+取消语义 + 指标重算）；对抗 `python .
+17_adversarial_sweep.py`
 （多种子 × 耐心 + 极端 + 损失分解）。
 **Observed results:** 6 情景 P=4 主结果、PATIENCE 扫描 grid、对抗
 三部分齐备于 r17_results.json/csv、r17_grid.csv、
@@ -524,3 +527,30 @@ r17_adversarial_results.json/csv。
 裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
 `docs/r17-editorial-decision.md`）。
 **Depends on:** P-20260915-r16（进池资格）、P-20260915-r15（事件触发重估）
+
+## [P-20260917-r18] 真实街网拓扑（R18，优化阶段第十一版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 拓扑参数）
+**Claim:** 路网拓扑决定 B 风险基线——无取消（patience=∞）下
+high_peak 的 B 风险跨 3 seed：radial（强枢纽，介数基尼 0.827）
+24–40% vs rgg（弱-中，0.599）68–80% vs grid（平滑，0.371）
+76–83%；radial 的 C 提速 +5.9~+16.7 分钟、平台亏损 -40~-164
+（rgg -360~-435）——**枢纽是"稳定器"不是"脆弱点"**，修正 R13-B
+潜在误读；方法学修正：R13-B 的效率型枢纽指标（f50E 比率/gap）
+区分不了强枢纽（radial ratioE 0.866 ≈ rgg 0.898），介数基尼能
+干净区分（0.827 vs 0.599 vs 0.371）；grid 最差（high_peak 插入
+0–4%、提速负、B 风险最高）。topo="rgg" == R17 逐订单等价。
+**Method and evidence:** `r18_street_network.py`（SHA-256
+`1BCA03FF71C849D860FE01BDF52C4302B7F77752D082EC0FCAF34861FAF4C7DA`，
+LF 规范化）；复现 `python .18_reproduction_review.py
+.18_street_network.py`（3 seed × 6 情景 PASS，topo=rgg==R17 +
+图独立重算 + 基尼阶梯）；对抗 `python .18_adversarial_sweep.py`
+（枢纽攻击统计 + 无取消拓扑效应）。
+**Observed results:** 6 情景 × 3 拓扑主结果、grid、对抗齐备于
+r18_results.json、r18_grid.csv、r18_adversarial_results.json/csv。
+**Analysis and limits:** 三拓扑各一张实例图（协议塌缩继承），跨图
+稳健性需 R18B-ext；网格/放射状为 [S] 合成图；顾客留存死穴不受
+拓扑影响。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
+`docs/r18-editorial-decision.md`）。
+**Depends on:** P-20260917-r17（顾客耐心）、P-20260915-r13b（重读，枢纽指标）

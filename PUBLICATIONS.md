@@ -465,3 +465,32 @@ r15_adversarial_results.json/csv。
 T 混沌使最优超时不可调；低载进池资格需改进；B 风险未守住。裁决
 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，`docs/r15-editorial-decision.md`）。
 **Depends on:** P-20260915-r14（窗口，反例）、P-20260915-r13b（重读，协议观察 + 近距债）
+
+## [P-20260915-r16] 进池资格（R16，优化阶段第九版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 资格规则）
+**Claim:** 进池资格（仅非 no_candidate 的 C 进池；timeout=0==R13、
+elig=False==R15 逐订单等价）是中性偏弱规则——3 seed × 3 情景 ×
+T∈{4,6,8} 的 27 格点中 R16 净提速更优仅 9/27，无系统性收益；
+过滤小幅降低低载等待税但放弃 low_peak 中 50% 的 no_candidate
+救援机会（小样本：3 seed 共 4 例救 2 例）；**delta 微调被证伪**——
+delta ∈ {0.5,1.0} 跨 3 seed 逐项相同，低载首评预测提速均值为负
+（-7.7 分钟），松门槛够不到任何订单，R15"近失可救"解读修正为
+"近失只在等待后存在，即时评估下是远失"；high_peak 的 R15 救援
+对资格过滤同样脆弱（同 seed T=6：+11.0→+0.8）。
+**Method and evidence:** `r16_pool_eligibility.py`（SHA-256
+`48D3BF14C28E95F233A4E7B0B9C156E30C1FC16CF86B63750C80F3C7A4284405`，
+LF 规范化）；复现 `python .\r16_reproduction_review.py
+.\r16_pool_eligibility.py`（3 seed × 6 情景 PASS，timeout=0==R13 +
+elig=False==R15 + 资格语义 + 近距 + 指标重算）；对抗
+`python .\r16_adversarial_sweep.py`（R15 vs R16 27 格点 + delta
+跨 seed + no_candidate 被救率）。
+**Observed results:** 6 情景 T=6 主结果、T×delta grid、对抗三部分
+齐备于 r16_results.json/csv、r16_grid.csv、
+r16_adversarial_results.json/csv。
+**Analysis and limits:** 资格过滤在"no_candidate 常态化"世界未测
+（本域内 no_candidate 共 18 例）；单图实例（协议塌缩继承）；轨迹
+混沌使单 seed 数字不可外推。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条
+边界记录，`docs/r16-editorial-decision.md`）。
+**Depends on:** P-20260915-r15（事件触发重估，弱点来源）

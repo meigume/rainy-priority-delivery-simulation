@@ -32,6 +32,7 @@ SELF_CHECKS = [
     "r13b_network_criticality.py",
     "r14_insertion_window.py",
     "r15_event_reeval.py",
+    "r16_pool_eligibility.py",
 ]
 
 REVIEWS = [
@@ -53,6 +54,7 @@ REVIEWS = [
     ["r13b_reproduction_review.py"],
     ["r14_reproduction_review.py", "r14_insertion_window.py"],
     ["r15_reproduction_review.py", "r15_event_reeval.py"],
+    ["r16_reproduction_review.py", "r16_pool_eligibility.py"],
 ]
 
 

@@ -490,3 +490,29 @@
 ### Required correction
 - 无需修正。单图问题指向派生协议修复（范围决策）；低载进池资格与
   delta 政策扫描列入候选。
+
+## Review of P-20260915-r16
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r16-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS（3 seed × 6 情景）。参数清单一致（含
+  WAIT_TIMEOUT_DEFAULT、POOL_ELIGIBILITY_DEFAULT）；**timeout=0 ==
+  R13 逐订单等价**；**elig=False == R15 逐订单等价**（独立加载 r15
+  模块）；池语义 + 资格规则（wait_insert ⟹ entry_reason ≠
+  no_candidate；no_candidate 拒单的 C 无 entry_reason、未进池）；
+  近距日志；行内节点坐标 = 图节点坐标；等餐/承诺/平台利润指标重算。
+- 对抗：R15 vs R16 系统对比（27 格点，9/27 更优、无系统性收益、
+  seed 20260911 完全持平）；delta 跨 seed 确认（完全无效，逐项
+  相同）；no_candidate 被救率（low_peak 50% 小样本、其余 0%）。
+
+### Decisive issues
+- 进池资格无系统性收益（9/27），效果被轨迹混沌主导；
+- delta 微调被证伪（低载首评提速为负，-7.7 分钟均值）；
+- "近失"解读修正：即时评估下 c_saving 是远失，近失只在等待后出现；
+- high_peak 救援对规则改动脆弱（+11.0 → +0.8）。
+
+### Required correction
+- 无需修正。调度层旋钮已基本拧完；剩余洞在协议层（单图）与数据层
+  （真实参数）。

@@ -41,16 +41,34 @@ R15(T=0)==R13 等）、证据标签 [F]/[A]/[S]/[O] 永不悬浮、失败案例
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
 > R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网、
-> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估
+> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格
 > （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md` /
 > `docs/r13b-editorial-decision.md` / `docs/r14-editorial-decision.md` /
-> `docs/r15-editorial-decision.md`），
+> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R16：进池资格（两个药方都验证完了）
+
+R16 修 R15 的两个弱点：① 进池资格——只有"有候选但没过约束"的 C
+进池，no_candidate 当场放弃（timeout=0==R13、elig=False==R15 逐
+订单等价，复现审查强制检查）；② delta 微调扫描。结果：**资格过滤是
+中性偏弱规则**（27 格点中 9/27 更优、无系统性收益，放弃 low_peak
+的 no_candidate 救援机会 3 seed 共 4 例救 2 例）；**delta 微调被
+证伪**（跨 seed 逐项相同——低载首评预测提速均值为负 -7.7 分钟，松
+门槛够不到任何订单，"近失"只在等待后存在）；high_peak 的 R15 救援
+对资格过滤同样脆弱（T=6：+11.0→+0.8）。
+
+```powershell
+python .16_pool_eligibility.py --self-check
+python .16_pool_eligibility.py --timeout 6 --csv .16_results.csv > .16_results.json
+python .16_reproduction_review.py .16_pool_eligibility.py
+python .16_adversarial_sweep.py
+```
 
 ## R15：事件触发重估（等对时机）
 
@@ -115,9 +133,15 @@ R13 把欧氏直线升级为随机几何图路网：40 节点撒点、距离 < 1
 最短路径距离；商家/顾客/骑手落在节点上。图自检与独立重算通过。
 
 ```powershell
-python .13_road_network.py --self-check
-python .13_road_network.py --csv .13_results.csv > .13_results.json
-python .13_reproduction_review.py .13_road_network.py
+python .
+13_road_network.py --self-check
+python .
+13_road_network.py --csv .
+13_results.csv > .
+13_results.json
+python .
+13_reproduction_review.py .
+13_road_network.py
 ```
 
 核心结论：**路网下插单明显变难**——大多情景插单率归零（欧氏 6–14%

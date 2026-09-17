@@ -616,3 +616,27 @@
 
 ### Required correction
 - 无需修正。峰期临时增援与真实骑手面板列入后续。
+
+## Review of P-20260917-r21
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r21-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS（3 seed × 6 情景）。参数清单一致（含 TEMP_A_DEFAULT、
+  TEMP_WINDOW_DEFAULT）；**temp_a=0 == R20 逐订单等价**；其余等价链
+  （supply_a=0==R19、peak_a=0==R17、timeout=0==R13、elig=False==R15、
+  P>=T==R16，均 temp_a=0）；供给形状 + 双峰 profile 独立重算；
+  grid/radial 图独立重算 + 基尼阶梯；池语义 + 取消语义；近距日志；
+  行内节点坐标 = 图节点坐标；等餐/承诺/平台利润指标重算。
+- 对抗：剂量-反应（temp 0→1.0 跨三种供给模式 B 风险单调降、插入率
+  同步降）；窗口宽度（15/30/60 稳健）。
+
+### Decisive issues
+- 增援剂量-反应压 B 风险（36-50% → 6-13%，3/3 seed 稳健）；
+- 插入率同步蒸发——拥挤是付费优先价值的存在前提（救 B 杀价值）；
+- 平台亏损收窄但增援成本未计入利润；
+- 单图实例；临时骑手同质化假设。
+
+### Required correction
+- 无需修正。增援成本入利润与跨图稳健性列入后续。

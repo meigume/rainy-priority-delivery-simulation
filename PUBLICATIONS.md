@@ -601,9 +601,12 @@ r19_results.json、r19_adversarial_results.json/csv。
 50% 以上。supply_a=0 == R19 逐订单等价。
 **Method and evidence:** `r20_supply_rhythm.py`（SHA-256
 `7A50288E656277477CAA8F730AC0D136AD1F64CF1D7FDFB09B4B7A95663EA080`，
-LF 规范化）；复现 `python .20_reproduction_review.py
-.20_supply_rhythm.py`（3 seed × 6 情景 PASS，supply_a=0==R19 +
-供给形状重算 + 其余等价链）；对抗 `python .20_adversarial_sweep.py`
+LF 规范化）；复现 `python .
+20_reproduction_review.py
+.
+20_supply_rhythm.py`（3 seed × 6 情景 PASS，supply_a=0==R19 +
+供给形状重算 + 其余等价链）；对抗 `python .
+20_adversarial_sweep.py`
 （需求×供给交互 + 滞后扫描）。
 **Observed results:** 6 情景 × {固定,同相} 主结果、grid、对抗齐备于
 r20_results.json、r20_grid.csv、r20_adversarial_results.json/csv。
@@ -613,3 +616,29 @@ treatment run_world 调用漏传 supply 参数（缩进不匹配）——修复�
 重测，"零效果"结论作废。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条
 边界记录，`docs/r20-editorial-decision.md`）。
 **Depends on:** P-20260917-r19（日内双峰需求）、P-20260917-r18（真实街网拓扑）
+
+## [P-20260917-r21] 峰期临时运力（R21，优化阶段第十四版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 增援参数）
+**Claim:** 峰期临时增援把 worst-case 的 B 风险压到地板且剂量-反应——
+high_peak（radial，双峰需求）3 seed：固定供给 36% → temp=0.5 13%
+→ temp=1.0 7%；同相 41% → 14% → 7%；滞后 50% → 26% → 11%（3/3
+seed 稳健）；high_peak 平台亏损 -154 → -37；但插入率同步蒸发
+（28→7%）——增援消除拥挤，而拥挤是"付费优先"价值的存在前提
+（救 B 与救生意是同一硬币两面）；增援效果对窗口宽度（15/30/60）
+稳健。temp_a=0 == R20 逐订单等价。
+**Method and evidence:** `r21_surge_capacity.py`（SHA-256
+`5D4EE08799862112111D82DDD575C5EACD5061111B7BB06724A5224EEA7EB541`，
+LF 规范化）；复现 `python .21_reproduction_review.py
+.21_surge_capacity.py`（3 seed × 6 情景 PASS，temp_a=0==R20 +
+其余等价链）；对抗 `python .21_adversarial_sweep.py`（剂量-反应
++ 窗口宽度）。
+**Observed results:** 6 情景 × {无增援,增援} 主结果、grid、对抗齐备于
+r21_results.json、r21_grid.csv、r21_adversarial_results.json/csv。
+**Analysis and limits:** 临时骑手成本未计入利润（真实增援花钱）；
+增援同质化假设；单图实例（协议塌缩继承）。开发期修复：treatment
+riders 生成漏加临时骑手——修复后重测，"零效果"结论作废。裁决
+`ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
+`docs/r21-editorial-decision.md`）。
+**Depends on:** P-20260917-r20（供给日内波动，开放问题来源）

@@ -567,3 +567,28 @@
 
 ### Required correction
 - 无需修正。跨图稳健性（R18B-ext）与真实城市数据列入后续。
+
+## Review of P-20260917-r19
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r19-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS（3 seed × 6 情景）。参数清单一致（含 PEAK_A_DEFAULT、
+  PEAK_SIGMA_DEFAULT、PEAK_MU1、PEAK_MU2）；**peak_a=0 == R17
+  逐订单等价**；三条等价链（均 topo="rgg"、peak_a=0）；profile
+  独立重算（均值守恒 + 峰谷密度聚合 10 seed）；grid/radial 图独立
+  重算 + 基尼阶梯；池语义 + 取消语义；近距日志；行内节点坐标 = 图
+  节点坐标；等餐/承诺/平台利润指标重算。
+- 对抗：a/σ 扫描（单 seed 轨迹混沌，无单调信号）；峰位扰动（无效，
+  如实记录）；拓扑交互（radial 双峰抬 B 风险 3/3 +13pp、rgg/grid
+  持平）。
+
+### Decisive issues
+- 需求集中效应是拓扑调制的（radial +13pp、rgg/grid 持平）；
+- medium_peak 插入率 3/3 上升（峰期候选更多）；
+- 单 seed a/σ 扫描是轨迹混沌——单 seed 数字不可外推；
+- 峰位扰动测试无效（def 时绑定）；供给日内波动未建模。
+
+### Required correction
+- 无需修正。供给日内波动与跨图稳健性列入后续。

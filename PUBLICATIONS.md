@@ -543,9 +543,12 @@ high_peak 的 B 风险跨 3 seed：radial（强枢纽，介数基尼 0.827）
 0–4%、提速负、B 风险最高）。topo="rgg" == R17 逐订单等价。
 **Method and evidence:** `r18_street_network.py`（SHA-256
 `1BCA03FF71C849D860FE01BDF52C4302B7F77752D082EC0FCAF34861FAF4C7DA`，
-LF 规范化）；复现 `python .18_reproduction_review.py
-.18_street_network.py`（3 seed × 6 情景 PASS，topo=rgg==R17 +
-图独立重算 + 基尼阶梯）；对抗 `python .18_adversarial_sweep.py`
+LF 规范化）；复现 `python .
+18_reproduction_review.py
+.
+18_street_network.py`（3 seed × 6 情景 PASS，topo=rgg==R17 +
+图独立重算 + 基尼阶梯）；对抗 `python .
+18_adversarial_sweep.py`
 （枢纽攻击统计 + 无取消拓扑效应）。
 **Observed results:** 6 情景 × 3 拓扑主结果、grid、对抗齐备于
 r18_results.json、r18_grid.csv、r18_adversarial_results.json/csv。
@@ -554,3 +557,29 @@ r18_results.json、r18_grid.csv、r18_adversarial_results.json/csv。
 拓扑影响。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
 `docs/r18-editorial-decision.md`）。
 **Depends on:** P-20260917-r17（顾客耐心）、P-20260915-r13b（重读，枢纽指标）
+
+## [P-20260917-r19] 日内双峰需求（R19，优化阶段第十二版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 双峰参数）
+**Claim:** 需求集中的效应是拓扑调制的——high_peak 双峰 vs 恒定
+（3 seed）：radial 的 B 风险 23%→36%（3/3 上升，+13pp）、rgg
+63%→61%（持平）、grid 76%→76%（持平）；medium_peak（radial）
+插入率 3/3 上升（0/8/4 → 11/14/11%，峰期订单密 → 更多插入候选）；
+R18"拓扑压 B 风险"的 radial 优势被需求集中部分抵消——结构维度
+交互调制，非独立。非齐次泊松（thinning）+ 均值守恒
+（∫λ(t)dt/T=λ_base）；peak_a=0 == R17 逐订单等价。诚实记录两个
+未成立测试：单 seed a/σ 扫描轨迹混沌；峰位扰动无效（模块常量是
+def 时绑定的函数默认值）。
+**Method and evidence:** `r19_daily_demand.py`（SHA-256
+`ED0C8AA922D864D8BE4956266B4312E25E5986234EB62D290549A0B260B3FB63`，
+LF 规范化）；复现 `python .19_reproduction_review.py
+.19_daily_demand.py`（3 seed × 6 情景 PASS，peak_a=0==R17 +
+均值守恒 + 峰谷密度 + 图重算）；对抗 `python .19_adversarial_sweep.py`
+（a/σ 扫描 + 峰位扰动 + 拓扑交互）。
+**Observed results:** 6 情景 × {恒定,双峰} 主结果、对抗三部分齐备于
+r19_results.json、r19_adversarial_results.json/csv。
+**Analysis and limits:** 供给日内波动未建模；单图实例（协议塌缩
+继承）；峰位/宽度为 [S] 映射。裁决 `ACCEPT-FEASIBLE`（限定句 +
+四条边界记录，`docs/r19-editorial-decision.md`）。
+**Depends on:** P-20260917-r18（真实街网拓扑）、P-20260917-r17（顾客耐心）

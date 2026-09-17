@@ -41,16 +41,34 @@ R15(T=0)==R13 等）、证据标签 [F]/[A]/[S]/[O] 永不悬浮、失败案例
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
 > R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网、
-> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑
+> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求
 > （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md` /
 > `docs/r13b-editorial-decision.md` / `docs/r14-editorial-decision.md` /
-> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md`），
+> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md` / `docs/r19-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R19：日内双峰需求（需求集中被拓扑调制）
+
+R19 把恒定 λ 升级为非齐次泊松双峰（午/晚两峰，借 [F] 美团双峰结构；
+平均强度守恒、thinning 抽样，peak_a=0 与 R17 逐订单等价，复现审查
+强制检查）。结果：**需求集中的效应是拓扑调制的**——high_peak 双峰
+vs 恒定（3 seed）：radial 的 B 风险 23%→36%（3/3 上升，+13pp）、
+rgg 63%→61%（持平）、grid 76%→76%（持平）；medium_peak（radial）
+插入率 3/3 上升（峰期订单密 → 更多插入候选）。**R18"拓扑压 B 风险"
+的优势被需求集中部分抵消**——结构维度交互调制，非独立。诚实记录
+两个未成立测试（单 seed a/σ 扫描轨迹混沌、峰位扰动无效）。
+
+```powershell
+python .19_daily_demand.py --self-check
+python .19_daily_demand.py --peak-a 2 --csv .19_results.csv > .19_results.json
+python .19_reproduction_review.py .19_daily_demand.py
+python .19_adversarial_sweep.py
+```
 
 ## R18：真实街网拓扑（拓扑决定 B 风险基线）
 
@@ -65,10 +83,17 @@ radial 的 C 提速 +5.9~+16.7 分钟、平台亏损 -40~-164（rgg
 枢纽）；grid 最差（插入 0–4%、提速为负）。
 
 ```powershell
-python .18_street_network.py --self-check
-python .18_street_network.py --topo radial --csv .18_results.csv > .18_results.json
-python .18_reproduction_review.py .18_street_network.py
-python .18_adversarial_sweep.py
+python .
+18_street_network.py --self-check
+python .
+18_street_network.py --topo radial --csv .
+18_results.csv > .
+18_results.json
+python .
+18_reproduction_review.py .
+18_street_network.py
+python .
+18_adversarial_sweep.py
 ```
 
 ## R17：顾客耐心与取消（现实行为补丁）

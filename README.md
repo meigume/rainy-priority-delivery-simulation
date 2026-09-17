@@ -41,16 +41,34 @@ R15(T=0)==R13 等）、证据标签 [F]/[A]/[S]/[O] 永不悬浮、失败案例
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
 > R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网、
-> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格
+> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心
 > （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md` /
 > `docs/r13b-editorial-decision.md` / `docs/r14-editorial-decision.md` /
-> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md`），
+> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R17：顾客耐心与取消（现实行为补丁）
+
+R17 补上"现实里顾客不会干等"的行为差距：池中 C 等待超过 PATIENCE
+分钟就取消订单（timeout=0==R13、elig=False==R15、P>=T==R16 三条
+逐订单等价，复现审查强制检查）。结果：**取消率 70–97% 跨 3 seed
+稳定**——等待换提速在真实顾客行为下不成立；取消让系统变松（幸存
+C 提速 +36~+166 分钟、B 风险降、平台少亏），但这是用 80–97% 的
+付费顾客流失换来的；损失分解：off-peak 取消的是无望候选（预测
+提速为负）、high_peak 取消的是有价值候选（+52 分钟）——付费意愿
+最高的顾客在最需要优先的天气里走掉了。
+
+```powershell
+python .17_customer_patience.py --self-check
+python .17_customer_patience.py --patience 4 --timeout 6 --csv .17_results.csv > .17_results.json
+python .17_reproduction_review.py .17_customer_patience.py
+python .17_adversarial_sweep.py
+```
 
 ## R16：进池资格（两个药方都验证完了）
 
@@ -64,10 +82,17 @@ R16 修 R15 的两个弱点：① 进池资格——只有"有候选但没过约
 对资格过滤同样脆弱（T=6：+11.0→+0.8）。
 
 ```powershell
-python .16_pool_eligibility.py --self-check
-python .16_pool_eligibility.py --timeout 6 --csv .16_results.csv > .16_results.json
-python .16_reproduction_review.py .16_pool_eligibility.py
-python .16_adversarial_sweep.py
+python .
+16_pool_eligibility.py --self-check
+python .
+16_pool_eligibility.py --timeout 6 --csv .
+16_results.csv > .
+16_results.json
+python .
+16_reproduction_review.py .
+16_pool_eligibility.py
+python .
+16_adversarial_sweep.py
 ```
 
 ## R15：事件触发重估（等对时机）

@@ -373,7 +373,9 @@ fee=5 与 R11 逐订单一致。
 机制变化版本，无逐订单等价物（图自检 + 节点一致性代替）。
 **Method and evidence:** `r13_road_network.py`（SHA-256
 `4C4B0F81B28CDADA75515A3D6D9C3317459D5BC3E18A988B1778A94C9FE94243`）；
-复现 `python .13_reproduction_review.py .13_road_network.py`
+复现 `python .
+13_reproduction_review.py .
+13_road_network.py`
 （3 seed × 6 情景 PASS，图独立重算 + 节点一致性）；介数分层分析。
 **Observed results:** 6 情景插单率对照、离散化偏差记录、介数分层
 齐备于 r13_results.json。
@@ -494,3 +496,31 @@ r16_adversarial_results.json/csv。
 混沌使单 seed 数字不可外推。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条
 边界记录，`docs/r16-editorial-decision.md`）。
 **Depends on:** P-20260915-r15（事件触发重估，弱点来源）
+
+## [P-20260917-r17] 顾客耐心与取消（R17，优化阶段第十版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 耐心参数）
+**Claim:** 顾客会取消时，"等待税"变成显式订单流失——取消率 70–97%
+跨 3 seed 稳定（主结果 55.6–92.3%）；幸存 C 提速大幅上升
+（medium_peak +36.6、high_peak +36~+166 分钟）、B 风险下降
+（medium_peak 21% vs 无取消 37%）、平台利润少亏（-74 vs -120）
+——平台用顾客流失换系统宽松；损失分解：off-peak 取消的 C 预测
+提速为负（无望候选）、high_peak 取消的 C 预测提速 +52.3 分钟
+（有价值候选，真实损失）；P 极端方向一致（P=1 vs P=10：
+high_peak 插入率 26.1%→4.3%）。三条等价链（timeout=0==R13、
+elig=False==R15、P>=T==R16）逐订单等价。
+**Method and evidence:** `r17_customer_patience.py`（SHA-256
+`F29F08BA681DAEB629F1F0D96C5EFF11FA641F58A7EBF88BB4828155F1B7E27D`，
+LF 规范化）；复现 `python .17_reproduction_review.py
+.17_customer_patience.py`（3 seed × 6 情景 PASS，三条等价链 +
+取消语义 + 指标重算）；对抗 `python .17_adversarial_sweep.py`
+（多种子 × 耐心 + 极端 + 损失分解）。
+**Observed results:** 6 情景 P=4 主结果、PATIENCE 扫描 grid、对抗
+三部分齐备于 r17_results.json/csv、r17_grid.csv、
+r17_adversarial_results.json/csv。
+**Analysis and limits:** PATIENCE 为 [S]（真实耐心无公开数据）；
+取消后行为未建模；单图实例（协议塌缩继承）；幸存提速是偏选指标。
+裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
+`docs/r17-editorial-decision.md`）。
+**Depends on:** P-20260915-r16（进池资格）、P-20260915-r15（事件触发重估）

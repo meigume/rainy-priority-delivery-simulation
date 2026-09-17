@@ -33,6 +33,7 @@ SELF_CHECKS = [
     "r14_insertion_window.py",
     "r15_event_reeval.py",
     "r16_pool_eligibility.py",
+    "r17_customer_patience.py",
 ]
 
 REVIEWS = [
@@ -55,6 +56,7 @@ REVIEWS = [
     ["r14_reproduction_review.py", "r14_insertion_window.py"],
     ["r15_reproduction_review.py", "r15_event_reeval.py"],
     ["r16_reproduction_review.py", "r16_pool_eligibility.py"],
+    ["r17_reproduction_review.py", "r17_customer_patience.py"],
 ]
 
 

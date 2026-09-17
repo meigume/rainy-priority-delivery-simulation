@@ -516,3 +516,29 @@
 ### Required correction
 - 无需修正。调度层旋钮已基本拧完；剩余洞在协议层（单图）与数据层
   （真实参数）。
+
+## Review of P-20260917-r17
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r17-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS（3 seed × 6 情景）。参数清单一致（含
+  PATIENCE_DEFAULT）；三条等价链（timeout=0==R13、elig=False==R15
+  （patience=10 不生效）、P>=T==R16）逐订单等价；池语义 + 取消语义
+  （patience_at = arrival + P、取消 ⟹ 未插入/未指派/未送达、
+  n_c_cancelled 与行级一致、c_windowed_cancel_rate 一致）；近距
+  日志；行内节点坐标 = 图节点坐标；等餐/承诺/平台利润指标重算。
+- 对抗：多种子 × 耐心（取消率跨 seed 稳定 70–97%）；耐心极端
+  （P=1 vs P=10 方向一致）；取消损失分解（off-peak 无望候选 vs
+  high_peak +52 分钟有价值候选）。
+
+### Decisive issues
+- 取消率 70–97%（跨 seed 稳定）：等待换提速在真实顾客行为下不成立；
+- 幸存提速是偏选指标（只统计 10–30% 未取消 C）；
+- high_peak 流失的是预测提速 +52 分钟的有价值候选（真实损失）；
+- PATIENCE 为 [S]；单图实例；轨迹摆动（+36~+166）。
+
+### Required correction
+- 无需修正。付费优先在平台利润（R12）与顾客留存（R17）两个独立
+  维度被证据否决；剩余洞在协议层与数据层。

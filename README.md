@@ -31,6 +31,9 @@
 - 近距分析揭示：低载的瓶颈是"价值差 1 分钟"（近失，可救），高载的
   瓶颈是"风险必爆"（远失，不可救）。
 
+**版本归档**：每个版本的完整交付物（代码 + 结果 + 文档）按版本整理在
+`versions/<版本>/` 下（副本，工作区文件原位不动）——浏览版本请进归档目录。
+
 **研究纪律**：共同随机数对照、版本等价链（R14(W=0)==R13、
 R15(T=0)==R13 等）、证据标签 [F]/[A]/[S]/[O] 永不悬浮、失败案例
 全部保留。所有版本代码 + 结果 + 审查记录在此仓库，可逐条复现。
@@ -64,10 +67,17 @@ R22 给骑手 A 加收入敏感接单意愿（接受当且仅当 优先费分成
 变成显式经济计算：当前 [S] 补偿恰好覆盖到 ~48 元/时。
 
 ```powershell
-python .22_rider_income.py --self-check
-python .22_rider_income.py --opp-cost 0.4 --csv .22_results.csv > .22_results.json
-python .22_reproduction_review.py .22_rider_income.py
-python .22_adversarial_sweep.py
+python .
+22_rider_income.py --self-check
+python .
+22_rider_income.py --opp-cost 0.4 --csv .
+22_results.csv > .
+22_results.json
+python .
+22_reproduction_review.py .
+22_rider_income.py
+python .
+22_adversarial_sweep.py
 ```
 
 ## R21：峰期临时运力（救了 B，却杀了付费优先的生意）

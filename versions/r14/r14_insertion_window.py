@@ -1,0 +1,1099 @@
+"""R14 插入窗口：插单失败不立即放弃，等一个窗口再评估一次（市场厚度）。
+
+优化阶段第七版（见 docs/r14-editorial-decision.md 与 PUBLICATIONS.md）：
+
+- R13-B 拒绝分解显示：插单失败主因不是"没顺路"（no_candidate 9.4%），
+  而是 c_saving（提速不足 49%）与 b_risk（没余量 40%）。R14 借
+  "市场厚度"（Market Thickness, MSOM 2024 [F]）思想针对 c_saving：
+  C 到达时立即评估插入（同 R13）；失败后不立即放弃，进入等待池，
+  在 INSERT_WINDOW 分钟后再评估一次——窗口内世界变紧（更多订单在飞、
+  骑手更忙），C 的"正常送达"变慢 → 预测提速变大 → 部分 c_saving
+  订单转为可行。
+- 关键权衡（机制假设，[S]）：窗口让 C 的总时间增加等待 W（若最终
+  未插上）；插入率↑ 与 C 净提速（含等待成本）的关系是非平凡的——
+  可能存在最优 W；窗口也可能把失败结构从 c_saving 换成 b_risk
+  （世界更紧时 B 风险约束更难过）。
+- 等价物：INSERT_WINDOW=0 时 C 只评估一次（不等待）→ 与 R13
+  逐订单等价（复现审查强制检查）。
+- 其余全部继承 R13（路网、定价、合单、备餐、弹性、动态 ETA、负担、
+  拒绝权）。派生流协议未改（R13-B 协议观察：_derived 不拼 seed，
+  跨 seed 塌缩；本版继承该行为，修复属范围决策）。
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import heapq
+import importlib.util
+import json
+import math
+import random
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+
+L = 8.0
+V0 = 0.4
+TAIL_A = 0.55
+TAIL_B = 0.45
+SLACK = 10.0
+N_RIDERS = 12
+T_HORIZON = 240.0
+P_PRIORITY = 0.20
+M_DEFAULT = 100
+A_DETOUR_CAP_DEFAULT = 20.0  # [S] A 拒绝插单的期望绕行时间阈值（分钟）
+ETA_MODES = ("frozen", "dynamic")  # [S] frozen = R6 现状；dynamic = 承诺随链重估
+PREP_MAX_DEFAULT = 5.0  # [S] 备餐时间上限（分钟）；0 = 无备餐（= R8）
+DEMAND_RAIN_DEFAULT = 0.5  # [S] 需求弹性：λ_eff = λ × (1 + demand_rain × severity)
+SUPPLY_RAIN_DEFAULT = 0.3  # [S] 供给弹性：N_eff = max(1, round(N × (1 - supply_rain × severity)))
+NC_MAX_DEFAULT = 2  # [S] 合单上限：A 同时携带的 C 数（1 = 单次插单，= R10）
+FEE_REF = 5.0                # [S] 基准优先费（元）：fee=FEE_REF 时 p=0.20（= R11）
+PRIORITY_FEE_DEFAULT = 5.0   # [S] 默认优先费（元）
+DEMAND_ELASTICITY_DEFAULT = 1.0  # [S] 需求弹性 e：p = 0.20 × (FEE_REF/fee)^e
+DETOUR_FEE = 3.0             # [S] 插单绕行补偿（元/km，平台付，继承 R7）
+B_COMP = 10.0                # [S] B 迟到补偿（元，平台付，继承 R7）
+N_NODES = 40                 # [S] 路网节点数
+EDGE_R = 1.6                 # [S] 随机几何图连边阈值（km）
+INSERT_WINDOW_DEFAULT = 4.0  # [S] 插入窗口（分钟）：插单失败后等待重估；0 = R13
+
+_G: RoadNetwork | None = None   # 全局路网（run_scenario 生成）
+
+
+def gdist(u: int, v: int) -> float:
+    """图最短路径距离（R13）。"""
+    assert _G is not None, "路网未初始化"
+    return _G.D[u][v]
+
+
+@dataclass(frozen=True)
+class Scenario:
+    rain: str
+    rain_severity: float
+    peak: bool
+
+    @property
+    def name(self) -> str:
+        return f"{self.rain}_{'peak' if self.peak else 'offpeak'}"
+
+    @property
+    def lam(self) -> float:
+        return 0.4 if self.peak else 0.2
+
+
+SCENARIOS = (
+    Scenario("low", 0.05, False), Scenario("low", 0.05, True),
+    Scenario("medium", 0.35, False), Scenario("medium", 0.35, True),
+    Scenario("high", 0.70, False), Scenario("high", 0.70, True),
+)
+
+
+@dataclass(frozen=True)
+class Point:
+    x: float
+    y: float
+
+    def dist(self, other: "Point") -> float:
+        return math.hypot(self.x - other.x, self.y - other.y)
+
+
+@dataclass(frozen=True)
+class RoadNetwork:
+    """随机几何图路网：节点、加权边、全对最短路 D、介数中心性。"""
+    nodes: list          # list[Point] 节点坐标
+    edges: list          # list[(u, v, length)] 无向加权边
+    D: list              # list[list[float]] 全对最短路径长度
+    betweenness: list    # list[float] 节点介数中心性
+
+
+def _dijkstra(n: int, adj: list, src: int) -> list:
+    dist = [math.inf] * n
+    dist[src] = 0.0
+    visited = [False] * n
+    for _ in range(n):
+        u = -1
+        best = math.inf
+        for i in range(n):
+            if not visited[i] and dist[i] < best:
+                best, u = dist[i], i
+        if u < 0:
+            break
+        visited[u] = True
+        for v, w in adj[u]:
+            nd = dist[u] + w
+            if nd < dist[v]:
+                dist[v] = nd
+    return dist
+
+
+def generate_road_network(seed: int, n_nodes: int = N_NODES,
+                          edge_r: float = EDGE_R) -> RoadNetwork:
+    """随机几何图（RGG）：节点均匀撒点，距离 < edge_r 连边（边权 = 欧氏长度）。
+    取最大连通分量以保证可达；介数中心性用无权最短路径的简单实现。"""
+    rng = random.Random(seed)
+    nodes = [Point(rng.uniform(0, L), rng.uniform(0, L)) for _ in range(n_nodes)]
+    edges = []
+    for u in range(n_nodes):
+        for v in range(u + 1, n_nodes):
+            d = nodes[u].dist(nodes[v])
+            if d < edge_r:
+                edges.append((u, v, d))
+    adj = [[] for _ in range(n_nodes)]
+    for u, v, w in edges:
+        adj[u].append((v, w))
+        adj[v].append((u, w))
+    # 最大连通分量
+    seen = [False] * n_nodes
+    comps = []
+    for i in range(n_nodes):
+        if seen[i]:
+            continue
+        stack, comp = [i], []
+        seen[i] = True
+        while stack:
+            x = stack.pop()
+            comp.append(x)
+            for y, _w in adj[x]:
+                if not seen[y]:
+                    seen[y] = True
+                    stack.append(y)
+        comps.append(comp)
+    main = max(comps, key=len)
+    idx = {old: new for new, old in enumerate(main)}
+    nodes = [nodes[i] for i in main]
+    edges = [(idx[u], idx[v], w) for u, v, w in edges if u in idx and v in idx]
+    n = len(nodes)
+    adj = [[] for _ in range(n)]
+    for u, v, w in edges:
+        adj[u].append((v, w))
+        adj[v].append((u, w))
+    D = [_dijkstra(n, adj, i) for i in range(n)]
+    # 介数中心性（无权最短路径，简单 Brandes）
+    bet = [0.0] * n
+    for s in range(n):
+        order = []
+        dist = [-1] * n
+        prev = [[] for _ in range(n)]
+        sigma = [0.0] * n
+        dist[s] = 0
+        sigma[s] = 1.0
+        queue = [s]
+        for x in queue:
+            order.append(x)
+            for y, _w in adj[x]:
+                if dist[y] < 0:
+                    dist[y] = dist[x] + 1
+                    queue.append(y)
+                if dist[y] == dist[x] + 1:
+                    sigma[y] += sigma[x]
+                    prev[y].append(x)
+        delta = [0.0] * n
+        for x in reversed(order):
+            for p in prev[x]:
+                delta[p] += sigma[p] / sigma[x] * (1 + delta[x])
+            if x != s:
+                bet[x] += delta[x]
+    bet = [b / 2.0 for b in bet]
+    return RoadNetwork(nodes, edges, D, bet)
+
+
+@dataclass
+class Order:
+    order_id: int
+    kind: str
+    arrival: float
+    merchant: Point
+    customer: Point
+    u_pickup: float
+    u_deliver: float
+    u_extra: float
+    merchant_node: int = -1   # 商家所在节点（R13）
+    customer_node: int = -1   # 顾客所在节点（R13）
+    eta: float = math.inf
+    eta0: float = math.inf        # 初始承诺（派单时设定，动态模式下不再更新）
+    prep_time: float = 0.0       # [S] 备餐分钟（订单派生流；实际 = u * PREP_MAX）
+    t_ready: float = math.inf   # 餐可取时刻 = arrival + prep_time
+    wait_min: float = 0.0       # 骑手在商家的等餐分钟（实际）
+    insert_n_carried_before: int = 0  # 合单（R11）：插入时 A 已携带的 C 数
+    deferrals: int = 0           # 承诺被推迟的次数（动态模式）
+    defer_min: float = 0.0       # 承诺被推迟的总分钟（动态模式）
+    assigned_at: float = math.inf
+    rider: int = -1
+    pickup_done: float = math.inf
+    delivered_at: float = math.inf
+    inserted: bool = False
+    reject_reason: str | None = None
+    insert_risk_hat: float | None = None
+    insert_saving_pred: float | None = None
+    insert_incr_pred: float | None = None
+    insert_a_x: float | None = None
+    insert_a_y: float | None = None
+    insert_b_order_id: int | None = None
+    insert_detour_km: float | None = None      # A 的绕行增量（A->CM + CM->CC）
+    insert_detour_min: float | None = None     # A 的期望绕行分钟
+    insert_b_delay_min: float | None = None    # 被插 B 的期望推迟分钟
+    wait_insert: bool = False          # R14：进过插入等待池
+    window_eval_at: float = math.inf   # R14：窗口重估时刻（= arrival + W）
+    insert_attempts: int = 0           # R14：插入评估次数（1=立即；2=窗口后）
+    legs: list = field(default_factory=list)   # [{kind,start,duration,km}]
+
+
+@dataclass
+class Leg:
+    kind: str
+    order: Order
+    end_pos: Point
+    duration: float
+    km: float
+    end_node: int = -1     # 终点节点（R13）
+
+
+@dataclass
+class Rider:
+    rider_id: int
+    pos: Point
+    pos_node: int = -1        # 当前所在节点（R13）
+    cur_u: int = -1           # 进行中边的起点节点（R13）
+    cur_v: int = -1           # 进行中边的终点节点（R13）
+    legs: list[Leg] = field(default_factory=list)
+    seg_start_time: float = 0.0
+    seg_start_pos: Point | None = None
+    seg_duration: float = 0.0
+    km_total: float = 0.0        # 累计里程（完成段）
+    min_busy: float = 0.0        # 累计工作分钟
+    n_insertions: int = 0        # 被插单次数
+    insert_extra_km: float = 0.0     # 插单绕行累计 km
+    insert_extra_min: float = 0.0    # 插单绕行累计期望分钟
+    n_refusals: int = 0              # 拒绝插单提议次数
+    waiting_order: 'Order | None' = None   # 等餐中（R9：骑手在商家等餐）
+    n_carried_c: int = 0               # 合单中（R11）：已接入且未送完的 C 数
+    wait_start: float = 0.0             # 等餐开始时刻
+
+
+def _mult(severity: float, u: float) -> float:
+    return 1.0 + severity * (TAIL_A + TAIL_B * u)
+
+
+def _e_mult(severity: float) -> float:
+    return 1.0 + severity * (TAIL_A + TAIL_B * 0.5)
+
+
+def _percentile(values: list[float], p: float) -> float:
+    if not values:
+        return 0.0
+    values = sorted(values)
+    position = (len(values) - 1) * p
+    lower, upper = math.floor(position), math.ceil(position)
+    if lower == upper:
+        return values[lower]
+    weight = position - lower
+    return values[lower] * (1 - weight) + values[upper] * weight
+
+
+def _derived(seed: int, *parts: object) -> random.Random:
+    key = ":".join(str(p) for p in parts)
+    digest = hashlib.sha256(key.encode("utf-8")).digest()
+    return random.Random(int.from_bytes(digest[:8], "little"))
+
+
+def generate_orders(scenario: Scenario, seed: int, horizon: float = T_HORIZON,
+                    p_priority: float = P_PRIORITY,
+                    lam: float | None = None,
+                    priority_fee: float | None = None,
+                    elasticity: float = DEMAND_ELASTICITY_DEFAULT) -> list[Order]:
+    """泊松订单流；priority_fee 非 None 时 p_priority 由需求曲线内生：
+    p = 基准 × (FEE_REF / fee)^elasticity（fee=FEE_REF 时 = 基准）。"""
+    if priority_fee is not None and priority_fee > 0:
+        p_priority = p_priority * (FEE_REF / priority_fee) ** elasticity
+    """泊松订单流；lam 为 None 时用情景默认（R10：可传弹性后的有效值）。"""
+    if not 0 < p_priority < 1:
+        raise ValueError("p_priority must be in (0,1)")
+    rng = random.Random(seed)
+    orders: list[Order] = []
+    order_id = 0
+    t = 0.0
+    while True:
+        t += rng.expovariate(lam if lam is not None else scenario.lam)
+        if t >= horizon:
+            break
+        kind = "C" if rng.random() < p_priority else "B"
+        m_node = rng.randrange(len(_G.nodes))
+        c_node = rng.randrange(len(_G.nodes))
+        merchant = _G.nodes[m_node]
+        customer = _G.nodes[c_node]
+        leg_rng = _derived(seed, "legs", order_id)
+        prep_rng = _derived(seed, "prep", order_id)
+        orders.append(Order(order_id, kind, t, merchant, customer,
+                            leg_rng.random(), leg_rng.random(), leg_rng.random()))
+        orders[-1].merchant_node = m_node
+        orders[-1].customer_node = c_node
+        orders[-1].prep_time = prep_rng.random()  # u ∈ [0,1)；实际备餐 = u * PREP_MAX
+        order_id += 1
+    return orders
+
+
+def generate_riders(n_riders: int, seed: int) -> list[Rider]:
+    rng = random.Random(seed)
+    riders = []
+    for i in range(n_riders):
+        node = rng.randrange(len(_G.nodes))
+        riders.append(Rider(i, _G.nodes[node]))
+        riders[-1].pos_node = node
+    return riders
+
+
+def _fingerprint(orders: list[Order], scenario: Scenario, seed: int) -> str:
+    payload = [
+        f"{o.order_id}:{o.kind}:{o.arrival:.6f}:{o.merchant.x:.6f}:{o.merchant.y:.6f}:"
+        f"{o.customer.x:.6f}:{o.customer.y:.6f}:{o.u_pickup:.6f}:{o.u_deliver:.6f}:{o.u_extra:.6f}"
+        for o in orders]
+    return hashlib.sha256(
+        (f"{scenario.name}:{seed}:" + ";".join(payload)).encode("utf-8")).hexdigest()
+
+
+def _est_remaining(rider: Rider, now: float, em: float) -> float:
+    if not rider.legs:
+        return 0.0
+    frac = 0.0
+    if rider.seg_duration > 0:
+        frac = max(0.0, min(1.0, (now - rider.seg_start_time) / rider.seg_duration))
+    remaining = (1.0 - frac) * rider.legs[0].duration
+    prev_node = rider.legs[0].end_node
+    for leg in rider.legs[1:]:
+        remaining += gdist(prev_node, leg.end_node) / V0 * em
+        prev_node = leg.end_node
+    return remaining
+
+
+def _est_delivery(rider: Rider, order: Order, now: float, em: float) -> float:
+    if rider.legs:
+        chain_end = now + _est_remaining(rider, now, em)
+        end_node = rider.legs[-1].end_node
+    else:
+        chain_end = now
+        end_node = rider.pos_node
+    return (chain_end
+            + gdist(end_node, order.merchant_node) / V0 * em
+            + gdist(order.merchant_node, order.customer_node) / V0 * em)
+
+
+def _assign(order: Order, riders: list[Rider], now: float, em: float) -> int:
+    return min(range(len(riders)), key=lambda i: _est_delivery(riders[i], order, now, em))
+
+
+def _current_pos(rider: Rider, now: float) -> Point:
+    if not rider.legs or rider.seg_start_pos is None:
+        return rider.pos
+    leg = rider.legs[0]
+    frac = 0.0
+    if rider.seg_duration > 0:
+        frac = max(0.0, min(1.0, (now - rider.seg_start_time) / rider.seg_duration))
+    sx, sy = rider.seg_start_pos.x, rider.seg_start_pos.y
+    return Point(sx + (leg.end_pos.x - sx) * frac, sy + (leg.end_pos.y - sy) * frac)
+
+
+def _reestimate(riders: list[Rider], now: float, em: float) -> tuple[int, float]:
+    """动态 ETA：按期望时间线重估所有骑手链上未完成 B 的承诺。
+
+    返回 (deferrals, defer_min)：本次重估产生的承诺推迟统计
+    （仅统计 B 订单：新 ETA 比旧 ETA 晚则记一次推迟与推迟分钟）。
+    """
+    deferrals = defer_min = 0
+    for rider in riders:
+        if not rider.legs:
+            continue
+        t = now
+        prev = rider.legs[0].end_pos
+        if rider.seg_start_pos is not None and rider.seg_duration > 0:
+            frac = max(0.0, min(1.0, (now - rider.seg_start_time) / rider.seg_duration))
+            t += (1.0 - frac) * rider.legs[0].duration
+            prev = rider.legs[0].end_pos
+        else:
+            t += rider.legs[0].duration
+        if rider.legs[0].kind in ("pickup", "ins_cm") and rider.legs[0].order.t_ready > t:
+            t = rider.legs[0].order.t_ready  # 等餐（R9）
+        prev_node = rider.legs[0].end_node
+        for leg in rider.legs[1:]:
+            t += gdist(prev_node, leg.end_node) / V0 * em
+            prev_node = leg.end_node
+            if leg.kind in ("pickup", "ins_cm") and leg.order.t_ready > t:
+                t = leg.order.t_ready  # 等餐（R9）
+            if leg.kind in ("deliver", "ins_b") and leg.order.kind == "B" \
+                    and leg.order.delivered_at >= 1e12:
+                new_eta = t
+                if new_eta > leg.order.eta + 1e-9:
+                    leg.order.deferrals += 1
+                    leg.order.defer_min += new_eta - leg.order.eta
+                    deferrals += 1
+                    defer_min += new_eta - leg.order.eta
+                leg.order.eta = new_eta
+    return deferrals, defer_min
+
+
+def _insert_pred(seed: int, order_id: int, rider_id: int, m: int,
+                   n_extra: int = 1) -> list[list[float]]:
+    """预测流：每组 (2 + n_extra) 个乘数 = C 取送段(am, mc) + 下游每段 1 个。
+    NC=1 时 n_extra=1（B 段）→ 与 R10 的 3 乘数协议一致。"""
+    rng = _derived(seed, "insert", order_id, rider_id)
+    return [[rng.random() for _ in range(2 + n_extra)] for _ in range(m)]
+
+
+def _est_prefix(rider: Rider, now: float, em: float, bi: int) -> float:
+    """期望到 legs[bi-1].end_pos 的时间（bi>=1；legs[0] 用实际进度，中间段用期望）。"""
+    t = 0.0
+    if rider.seg_start_pos is not None and rider.seg_duration > 0:
+        frac = max(0.0, min(1.0, (now - rider.seg_start_time) / rider.seg_duration))
+        t += (1.0 - frac) * rider.legs[0].duration
+        prev_node = rider.legs[0].end_node
+    else:
+        t += rider.legs[0].duration
+        prev_node = rider.legs[0].end_node
+    for leg in rider.legs[1:bi]:
+        t += gdist(prev_node, leg.end_node) / V0 * em
+        prev_node = leg.end_node
+    return t
+
+
+def order_customer_node_of(rider: Rider, bi: int) -> int:
+    """插入 C2 后 B 段的起点节点（= C2 顾客节点）。"""
+    return rider.legs[bi].order.customer_node
+
+
+def _downstream_to_b(rider: Rider, bi: int, from_node: int, em: float) -> float:
+    """从 from_node 到 B 顾客节点的期望时间（只含 B 段）。
+
+    插入 C2 后 B 段重算：起点变为 C2 顾客节点；B 先送完。
+    """
+    return gdist(order_customer_node_of(rider, bi), rider.legs[bi].end_node) / V0 * em
+
+
+def _evaluate_insert(seed: int, order: Order, rider: Rider, riders: list[Rider],
+                     now: float, scenario: Scenario, slack: float, delta: float,
+                     alpha: float, m: int, em: float) -> tuple:
+    """候选 A 的合单评估：返回 (risk_hat, saving_pred, incr_pred,
+    detour_km, detour_min_pred, b_delay_pred, c_insert_pred, n_carried_before)。
+
+    插入位置：链中第一个 B 段（deliver/ins_b）之前；若 B 段在 0 位则
+    替换当前段（中断 B 送餐，R8 语义）；否则在链中间插入（不中断
+    进行中段）。MC 只对新 C 的取送段抽样，下游（B 段重算 + 后续）用期望。
+    FIFO 保证先接入的 C 不受后来合单影响（稀释为零，代价由 B 与 A 承担）。
+    """
+    bi = -1
+    for i, leg in enumerate(rider.legs):
+        if leg.kind in ("deliver", "ins_b") and leg.order.kind == "B":
+            bi = i
+            break
+    if bi < 0:
+        return (1.0, -1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0)
+    cm_node = order.merchant_node
+    cc_node = order.customer_node
+    b_node = rider.legs[bi].end_node
+    if bi == 0:
+        # A 在边 (cur_u, cur_v) 上：到 CM 取 min(已走+D[u][CM], 剩余+D[v][CM])
+        seg_len = rider.seg_duration if rider.seg_duration > 0 else rider.legs[0].duration
+        frac = 0.0
+        if rider.seg_duration > 0:
+            frac = max(0.0, min(1.0, (now - rider.seg_start_time) / rider.seg_duration))
+        gone = frac * seg_len
+        remain = (1.0 - frac) * seg_len
+        km_am = min(gone + gdist(rider.cur_u, cm_node),
+                    remain + gdist(rider.cur_v, cm_node))
+        t_prefix = 0.0
+    else:
+        km_am = gdist(rider.legs[bi - 1].end_node, cm_node)
+        t_prefix = _est_prefix(rider, now, em, bi)
+    km_mc = gdist(cm_node, cc_node)
+    b_eta = rider.legs[bi].order.eta
+    risk_sum = 0.0
+    for draws in _insert_pred(seed, order.order_id, rider.rider_id, m, 1):
+        u_am, u_mc, u_ab = draws[0], draws[1], draws[2]
+        t_am = km_am / V0 * _mult(scenario.rain_severity, u_am)
+        t_mc = km_mc / V0 * _mult(scenario.rain_severity, u_mc)
+        t_ab = gdist(cc_node, b_node) / V0 * _mult(scenario.rain_severity, u_ab)
+        start_mc = max(now + t_prefix + t_am, order.t_ready)
+        t_b = start_mc + t_mc + t_ab
+        risk_sum += 1.0 if t_b > b_eta + slack else 0.0
+    risk_hat = risk_sum / m
+    e_am = km_am / V0 * em
+    e_mc = km_mc / V0 * em
+    start_mc_e = max(now + t_prefix + e_am, order.t_ready)
+    c_insert = start_mc_e + e_mc
+    b_after = start_mc_e + e_mc + _downstream_to_b(rider, bi, cc_node, em)
+    b_before = now + _est_remaining(rider, now, em)
+    c_normal = min(_est_delivery(r, order, now, em) for r in riders)
+    detour_km = km_am + km_mc
+    detour_min = e_am + e_mc
+    n_carried = sum(1 for leg in rider.legs if leg.kind in ("ins_cm", "ins_cc"))
+    return (risk_hat, c_normal - c_insert,
+            (b_after + c_insert) - (b_before + c_normal),
+            detour_km, detour_min, b_after - b_before, c_insert, n_carried)
+
+
+def _insert_order(order: Order, rider: Rider, now: float, scenario: Scenario,
+                  detour_km: float, detour_min: float, b_delay: float) -> None:
+    """执行合单：把 C 的取送段插入链中 B 段之前；B 段重算（起点变为 C 顾客）。"""
+    s = scenario.rain_severity
+    bi = -1
+    for i, leg in enumerate(rider.legs):
+        if leg.kind in ("deliver", "ins_b") and leg.order.kind == "B":
+            bi = i
+            break
+    assert bi >= 0, "插入位置必须存在 B 段"
+    cm_node = order.merchant_node
+    cc_node = order.customer_node
+    if bi == 0:
+        seg_len = rider.seg_duration if rider.seg_duration > 0 else rider.legs[0].duration
+        frac = 0.0
+        if rider.seg_duration > 0:
+            frac = max(0.0, min(1.0, (now - rider.seg_start_time) / rider.seg_duration))
+        gone = frac * seg_len
+        remain = (1.0 - frac) * seg_len
+        km_am = min(gone + gdist(rider.cur_u, cm_node),
+                    remain + gdist(rider.cur_v, cm_node))
+        a_pos = _current_pos(rider, now)
+        origin = a_pos
+    else:
+        km_am = gdist(rider.legs[bi - 1].end_node, cm_node)
+        origin = rider.legs[bi - 1].end_pos
+    b_order = rider.legs[bi].order
+    km_mc = gdist(cm_node, cc_node)
+    km_ccb = gdist(cc_node, b_order.customer_node)
+    leg_cm = Leg("ins_cm", order, order.merchant,
+                 km_am / V0 * _mult(s, order.u_extra),
+                 km_am)
+    leg_cm.end_node = cm_node
+    leg_cc = Leg("ins_cc", order, order.customer,
+                 km_mc / V0 * _mult(s, order.u_deliver),
+                 km_mc)
+    leg_cc.end_node = cc_node
+    # B 段重算：起点变为 C 顾客节点（乘数用 B 的送餐乘数）
+    rider.legs[bi] = Leg("ins_b", b_order, b_order.customer,
+                         km_ccb / V0 * _mult(s, b_order.u_deliver),
+                         km_ccb)
+    rider.legs[bi].end_node = b_order.customer_node
+    rider.legs.insert(bi, leg_cc)
+    rider.legs.insert(bi, leg_cm)
+    if bi == 0:
+        rider.seg_start_time = now
+        rider.seg_start_pos = Point(origin.x, origin.y)
+        rider.seg_duration = rider.legs[0].duration
+    rider.n_insertions += 1
+    rider.n_carried_c += 1
+    rider.insert_extra_km += detour_km
+    rider.insert_extra_min += detour_min
+    order.inserted = True
+    order.rider = rider.rider_id
+    order.assigned_at = now
+    order.insert_b_order_id = b_order.order_id
+    order.insert_detour_km = detour_km
+    order.insert_detour_min = detour_min
+    order.insert_b_delay_min = b_delay
+
+
+def run_world(orders: list[Order], riders_init: list[Rider], scenario: Scenario, seed: int, *,
+              insertion: bool, slack: float, delta: float, alpha: float, m: int,
+              detour_cap: float, eta_mode: str = "frozen",
+              prep_max: float = PREP_MAX_DEFAULT,
+              nc_max: int = NC_MAX_DEFAULT,
+              insert_window: float = 0.0) -> tuple[list[Order], list[Rider]]:
+    """跑一个世界；A_DETOUR_CAP=inf 时无拒绝；eta_mode="frozen" 时承诺
+    冻结（与 R6 等价），"dynamic" 时骑手链变化即重估 B 承诺。
+    insert_window>0 时（R14）：C 插入失败后进等待池，窗口结束再评估
+    一次；INSERT_WINDOW=0 时与 R13 逐订单等价。
+    返回 (orders, riders)——骑手对象携带负担统计。"""
+    em = _e_mult(scenario.rain_severity)
+    riders = [Rider(r.rider_id, Point(r.pos.x, r.pos.y)) for r in riders_init]
+    for r, ri in zip(riders, riders_init):
+        r.pos_node = ri.pos_node
+    for o in orders:
+        o.prep_time = o.prep_time * prep_max  # u -> 实际备餐分钟
+        o.t_ready = o.arrival + o.prep_time
+        o.wait_min = 0.0
+    events: list[tuple[float, int, int]] = []
+    wakes: list[tuple[float, int, Order]] = []   # R14：插入等待池
+    seq = 0
+
+    def push(rider: Rider, at: float) -> None:
+        nonlocal seq
+        heapq.heappush(events, (at, seq, rider.rider_id))
+        seq += 1
+
+    def launch(rider: Rider, at: float) -> None:
+        rider.seg_start_time = at
+        rider.seg_start_pos = Point(rider.pos.x, rider.pos.y)
+        rider.seg_duration = rider.legs[0].duration
+        rider.cur_u = rider.pos_node
+        rider.cur_v = rider.legs[0].end_node
+        push(rider, at + rider.seg_duration)
+
+    def try_insert(order: Order, now: float) -> None:
+        """插入候选评估/接受/拒绝（R13 C 分支原样抽出；可能被调用两次）。"""
+        if order.rider >= 0:
+            return
+        order.insert_attempts += 1
+        candidates = [r for r in riders
+                      if r.seg_start_pos is not None and r.legs
+                      and r.n_carried_c < nc_max
+                      and (
+                          # 正在送 B（R10 语义：NC=1 时唯一候选类型）
+                          (r.legs[0].kind in ("deliver", "ins_b")
+                           and r.legs[0].order.kind == "B")
+                          or
+                          # 合单：正在送已接入的 C，且 B 仍在链上（NC>1 才可能）
+                          (r.legs[0].kind == "ins_cc"
+                           and any(lg.kind in ("deliver", "ins_b")
+                                   and lg.order.kind == "B" for lg in r.legs))
+                      )]
+        evals = []
+        for r in candidates:
+            out = _evaluate_insert(seed, order, r, riders, now, scenario,
+                                   slack, delta, alpha, m, em)
+            risk_hat, saving_pred, incr_pred = out[0], out[1], out[2]
+            if risk_hat <= alpha and saving_pred >= delta - 1e-12:
+                evals.append((incr_pred, r.rider_id, r, out))
+        # 平台按预测增量排序询问；A 在期望绕行超阈值时拒绝
+        accepted = None
+        for _, _, r, out in sorted(evals, key=lambda e: (e[0], e[1])):
+            detour_min = out[4]
+            if detour_min > detour_cap:
+                riders[r.rider_id].n_refusals += 1
+                continue
+            accepted = (r, out)
+            break
+        if accepted is not None:
+            r, out = accepted
+            _insert_order(order, r, now, scenario, out[3], out[4], out[5])
+            order.insert_risk_hat = out[0]
+            order.insert_saving_pred = out[1]
+            order.insert_incr_pred = out[2]
+            order.insert_n_carried_before = out[7]
+            order.insert_a_x = _current_pos(r, now).x
+            order.insert_a_y = _current_pos(r, now).y
+            push(r, now + r.seg_duration)
+            if eta_mode == "dynamic":
+                _reestimate(riders, now, em)
+        elif evals:
+            # 有合格候选但全部被 A 拒绝
+            order.reject_reason = "rider_refused"
+        elif candidates:
+            # 无合格候选：约束失败（原因口径与 R4 一致）
+            outs = [_evaluate_insert(seed, order, r, riders, now, scenario,
+                                     slack, delta, alpha, m, em) for r in candidates]
+            if all(o[1] < delta - 1e-12 for o in outs):
+                order.reject_reason = "c_saving"
+            elif all(o[0] > alpha for o in outs):
+                order.reject_reason = "b_risk"
+            else:
+                order.reject_reason = "mixed"
+        else:
+            order.reject_reason = "no_candidate"
+
+    def assign_order(order: Order, now: float) -> None:
+        """正常指派（R13 指派块原样抽出）。"""
+        rid = _assign(order, riders, now, em)
+        order.rider = rid
+        order.assigned_at = now
+        rider = riders[rid]
+        order.eta = _est_delivery(rider, order, now, em)
+        order.eta0 = order.eta
+        s = scenario.rain_severity
+        km_pickup = gdist(rider.pos_node, order.merchant_node)
+        km_deliver = gdist(order.merchant_node, order.customer_node)
+        leg_p = Leg("pickup", order, order.merchant,
+                    km_pickup / V0 * _mult(s, order.u_pickup),
+                    km_pickup)
+        leg_p.end_node = order.merchant_node
+        leg_d = Leg("deliver", order, order.customer,
+                    km_deliver / V0 * _mult(s, order.u_deliver),
+                    km_deliver)
+        leg_d.end_node = order.customer_node
+        rider.legs.append(leg_p)
+        rider.legs.append(leg_d)
+        if rider.seg_start_pos is None and len(rider.legs) == 2:
+            launch(rider, now)
+        if eta_mode == "dynamic":
+            _reestimate(riders, now, em)
+
+    def finalize_leg(rider: Rider, at: float) -> None:
+        leg = rider.legs.pop(0)
+        rider.pos = leg.end_pos
+        rider.pos_node = leg.end_node
+        rider.km_total += leg.km
+        rider.min_busy += leg.duration
+        o = leg.order
+        o.legs.append({"kind": leg.kind, "start": rider.seg_start_time,
+                       "duration": leg.duration, "km": leg.km})
+        if leg.kind in ("pickup", "ins_cm"):
+            if o.t_ready > at + 1e-9:
+                # 等餐（R9）：骑手在商家等待，餐好事件触发取餐完成
+                rider.waiting_order = o
+                rider.wait_start = at
+                rider.seg_start_pos = None
+                rider.seg_duration = 0.0
+                push(rider, o.t_ready)
+                return
+            o.pickup_done = at
+        if leg.kind in ("deliver", "ins_cc", "ins_b"):
+            o.delivered_at = at
+        if leg.kind == "ins_cc":
+            rider.n_carried_c = max(0, rider.n_carried_c - 1)
+        rider.seg_start_pos = None
+        rider.seg_duration = 0.0
+        if rider.legs:
+            launch(rider, at)
+
+    order_idx = 0
+    now = 0.0
+    while order_idx < len(orders) or events or wakes:
+        next_arrival = orders[order_idx].arrival if order_idx < len(orders) else math.inf
+        next_done = events[0][0] if events else math.inf
+        next_wake = wakes[0][0] if wakes else math.inf
+        if next_arrival <= next_done and next_arrival <= next_wake:
+            now = next_arrival
+            order = orders[order_idx]
+            order_idx += 1
+            if insertion and order.kind == "C":
+                try_insert(order, now)
+                if order.rider < 0 and insert_window > 0:
+                    # R14：进等待池，窗口后重估；未插成前不指派
+                    order.wait_insert = True
+                    order.window_eval_at = now + insert_window
+                    heapq.heappush(wakes, (now + insert_window, seq, order))
+                    seq += 1
+                    continue
+            if order.rider < 0:
+                assign_order(order, now)
+            continue
+        if next_wake <= next_done:
+            # R14：等待池唤醒，重估插入；仍失败则正常指派
+            now = next_wake
+            _, _, w_order = heapq.heappop(wakes)
+            if insertion and w_order.kind == "C" and w_order.rider < 0 \
+                    and w_order.wait_insert:
+                try_insert(w_order, now)
+                if w_order.rider < 0:
+                    assign_order(w_order, now)
+            continue
+        now = next_done
+        _, _, rider_id = heapq.heappop(events)
+        rider = riders[rider_id]
+        if rider.waiting_order is not None:
+            # 等餐完成（R9）：餐已好，取餐完成
+            o = rider.waiting_order
+            rider.waiting_order = None
+            o.wait_min = now - rider.wait_start
+            o.pickup_done = now
+            rider.seg_start_pos = None
+            rider.seg_duration = 0.0
+            if rider.legs:
+                launch(rider, now)
+            continue
+        if not rider.legs or rider.seg_start_pos is None:
+            continue
+        if abs(rider.seg_start_time + rider.seg_duration - now) > 1e-6:
+            continue
+        finalize_leg(rider, now)
+    return orders, riders
+
+
+def _summary(orders: list[Order], slack: float) -> dict:
+    b_orders = [o for o in orders if o.kind == "B" and o.delivered_at < math.inf]
+    b_all = [o for o in orders if o.kind == "B"]
+    c_all = [o for o in orders if o.kind == "C"]
+    durations = [o.delivered_at - o.arrival for o in orders if o.delivered_at < math.inf]
+    return {
+        "n_orders": len(orders), "n_b": len(b_orders), "n_c": len(c_all),
+        "b_risk": (sum(1 for o in b_orders if o.delivered_at > o.eta + slack) / len(b_orders)
+                   if b_orders else 0.0),
+        "b_eta0_risk": (sum(1 for o in b_orders if o.delivered_at > o.eta0 + slack) / len(b_orders)
+                        if b_orders else 0.0),
+        "promise_deferral_mean": (sum(o.deferrals for o in b_all) / len(b_all) if b_all else 0.0),
+        "promise_defer_min_mean": (sum(o.defer_min for o in b_all) / len(b_all) if b_all else 0.0),
+        "wait_mean": (sum(o.wait_min for o in orders if o.delivered_at < math.inf)
+                      / sum(1 for o in orders if o.delivered_at < math.inf) if orders else 0.0),
+        "sys_total_mean": sum(durations) / len(durations) if durations else 0.0,
+        "sys_total_p95": _percentile(durations, 0.95) if durations else 0.0,
+        "sys_total_p99": _percentile(durations, 0.99) if durations else 0.0,
+        "n_inserted": sum(1 for o in c_all if o.inserted),
+        "n_refused": sum(1 for o in c_all if o.reject_reason == "rider_refused"),
+        "n_c_windowed": sum(1 for o in c_all if o.wait_insert),
+        "c_windowed_insert_rate": (sum(1 for o in c_all if o.wait_insert and o.inserted)
+                                   / sum(1 for o in c_all if o.wait_insert)
+                                   if any(o.wait_insert for o in c_all) else 0.0),
+    }
+
+
+def _rider_summary(riders: list[Rider]) -> dict:
+    km = [r.km_total for r in riders]
+    busy = [r.min_busy for r in riders]
+    extra_km = [r.insert_extra_km for r in riders if r.n_insertions > 0]
+    extra_min = [r.insert_extra_min for r in riders if r.n_insertions > 0]
+    return {
+        "rider_km_mean": sum(km) / len(km) if km else 0.0,
+        "rider_km_p95": _percentile(km, 0.95),
+        "rider_min_mean": sum(busy) / len(busy) if busy else 0.0,
+        "rider_min_p95": _percentile(busy, 0.95),
+        "n_inserted_riders": len(extra_km),
+        "insert_extra_km_p50": _percentile(extra_km, 0.50),
+        "insert_extra_km_p95": _percentile(extra_km, 0.95),
+        "insert_extra_min_p50": _percentile(extra_min, 0.50),
+        "insert_extra_min_p95": _percentile(extra_min, 0.95),
+        "n_refusals_total": sum(r.n_refusals for r in riders),
+    }
+
+
+def run_scenario(*, scenario: Scenario = SCENARIOS[0], seed: int = 20260909,
+                 n_riders: int = N_RIDERS, slack: float = SLACK, delta: float = 1.0,
+                 alpha: float = 0.10, m: int = M_DEFAULT,
+                 detour_cap: float = A_DETOUR_CAP_DEFAULT,
+                 eta_mode: str = "dynamic",
+                 prep_max: float = PREP_MAX_DEFAULT,
+                 demand_rain: float = DEMAND_RAIN_DEFAULT,
+                 supply_rain: float = SUPPLY_RAIN_DEFAULT,
+                 nc_max: int = NC_MAX_DEFAULT,
+                 priority_fee: float = PRIORITY_FEE_DEFAULT,
+                 elasticity: float = DEMAND_ELASTICITY_DEFAULT,
+                 insert_window: float = INSERT_WINDOW_DEFAULT) -> dict:
+    if slack <= 0 or delta < 0 or not 0 <= alpha <= 1 or m < 2 or detour_cap <= 0:
+        raise ValueError("参数越界")
+    if eta_mode not in ETA_MODES:
+        raise ValueError(f"eta_mode must be in {ETA_MODES}")
+    if demand_rain <= -1 or supply_rain < 0 or supply_rain >= 1:
+        raise ValueError("demand_rain > -1, 0 <= supply_rain < 1")
+    if insert_window < 0:
+        raise ValueError("insert_window >= 0")
+    global _G
+    _G = generate_road_network(_derived(seed, "roadnet").randrange(0, 1 << 30))
+    sev = scenario.rain_severity
+    lam_eff = scenario.lam * (1.0 + demand_rain * sev)
+    n_eff = max(1, round(n_riders * (1.0 - supply_rain * sev)))
+    orders_b = generate_orders(scenario, seed, lam=lam_eff,
+                                priority_fee=priority_fee, elasticity=elasticity)
+    orders_t = generate_orders(scenario, seed, lam=lam_eff,
+                                priority_fee=priority_fee, elasticity=elasticity)
+    riders = generate_riders(n_eff, seed)
+    baseline, _ = run_world(orders_b, riders, scenario, seed,
+                            insertion=False, slack=slack, delta=delta, alpha=alpha, m=m,
+                            detour_cap=detour_cap, eta_mode=eta_mode, prep_max=prep_max,
+                            nc_max=nc_max, insert_window=insert_window)
+    riders_t = generate_riders(n_eff, seed)
+    treatment, riders_t = run_world(orders_t, riders_t, scenario, seed,
+                                    insertion=True, slack=slack, delta=delta, alpha=alpha, m=m,
+                                    detour_cap=detour_cap, eta_mode=eta_mode, prep_max=prep_max,
+                                    nc_max=nc_max, insert_window=insert_window)
+    b_by_id = {o.order_id: o for o in baseline}
+    rows = []
+    for o in treatment:
+        bo = b_by_id[o.order_id]
+        rows.append({
+            "order_id": o.order_id, "kind": o.kind, "arrival": o.arrival,
+            "merchant_x": o.merchant.x, "merchant_y": o.merchant.y,
+            "customer_x": o.customer.x, "customer_y": o.customer.y,
+            "merchant_node": o.merchant_node, "customer_node": o.customer_node,
+            "eta": o.eta, "eta0": o.eta0,
+            "deferrals": o.deferrals, "defer_min": o.defer_min,
+            "prep_time": o.prep_time, "t_ready": o.t_ready, "wait_min": o.wait_min,
+            "rider": o.rider, "assigned_at": o.assigned_at,
+            "pickup_done": o.pickup_done, "delivered_at": o.delivered_at,
+            "inserted": o.inserted, "reject_reason": o.reject_reason,
+            "wait_insert": o.wait_insert, "window_eval_at": o.window_eval_at,
+            "insert_attempts": o.insert_attempts,
+            "insert_risk_hat": o.insert_risk_hat,
+            "insert_saving_pred": o.insert_saving_pred,
+            "insert_incr_pred": o.insert_incr_pred,
+            "insert_a_x": o.insert_a_x,
+            "insert_a_y": o.insert_a_y,
+            "insert_detour_km": o.insert_detour_km,
+            "insert_detour_min": o.insert_detour_min,
+            "insert_n_carried_before": o.insert_n_carried_before,
+            "insert_b_delay_min": o.insert_b_delay_min,
+            "insert_b_order_id": o.insert_b_order_id,
+            "baseline_delivered": bo.delivered_at,
+            "legs": o.legs,
+        })
+    sb, st = _summary(baseline, slack), _summary(treatment, slack)
+    c_speedups = [rows[i]["baseline_delivered"] - rows[i]["delivered_at"]
+                  for i, o in enumerate(treatment) if o.kind == "C" and o.delivered_at < math.inf
+                  and rows[i]["baseline_delivered"] < math.inf]
+    inserted_orders = [o for o in treatment if o.kind == "C" and o.inserted]
+    unfulfilled = sum(1 for o in inserted_orders
+                      if b_by_id[o.order_id].delivered_at - o.delivered_at < delta) / len(inserted_orders) \
+        if inserted_orders else 0.0
+    summary = {
+        "scenario": scenario.name, "seed": seed, "n_riders": n_riders,
+        "slack": slack, "delta": delta, "alpha": alpha, "m": m, "detour_cap": detour_cap,
+        "eta_mode": eta_mode, "prep_max": prep_max, "insert_window": insert_window,
+        "lambda": scenario.lam, "lam_eff": lam_eff, "n_eff": n_eff,
+        "demand_rain": demand_rain, "supply_rain": supply_rain,
+        "nc_max": nc_max,
+        "priority_fee": priority_fee,
+        "graph_n_nodes": len(_G.nodes), "graph_n_edges": len(_G.edges),
+        "graph_avg_degree": 2.0 * len(_G.edges) / len(_G.nodes) if _G.nodes else 0.0,
+        "graph_betweenness": _G.betweenness,
+        "elasticity": elasticity,
+        "baseline": sb, "treatment": st,
+        "insertion_rate": st["n_inserted"] / st["n_c"] if st["n_c"] else 0.0,
+        "refusal_rate": st["n_refused"] / st["n_c"] if st["n_c"] else 0.0,
+        "b_eta0_risk_treat": st["b_eta0_risk"],
+        "promise_deferral_mean": st["promise_deferral_mean"],
+        "promise_defer_min_mean": st["promise_defer_min_mean"],
+        "c_speedup_mean": sum(c_speedups) / len(c_speedups) if c_speedups else 0.0,
+        "c_unfulfilled_rate": unfulfilled,
+        "sys_total_delta": st["sys_total_mean"] - sb["sys_total_mean"],
+        "b_risk_delta": st["b_risk"] - sb["b_risk"],
+        "platform_profit": (
+            priority_fee * sum(1 for o in treatment if o.kind == "C" and o.inserted)
+            - DETOUR_FEE * sum(o.insert_detour_km for o in treatment
+                               if o.kind == "C" and o.inserted and o.insert_detour_km)
+            - B_COMP * sum(1 for o in treatment
+                           if o.kind == "B" and o.delivered_at < 1e12
+                           and o.delivered_at > o.eta + slack)
+        ),
+        "n_applied": sum(1 for o in treatment if o.kind == "C"),
+        "rider": _rider_summary(riders_t),
+    }
+    return {
+        "model_spec_id": "r14-insertion-window-1.0",
+        "scenario": scenario.name, "seed": seed, "n_riders": n_riders,
+        "draw_fingerprint": _fingerprint(orders_b, scenario, seed),
+        "orders": rows,
+        "summary": summary,
+    }
+
+
+def simulate_all(**kwargs: object) -> dict[str, object]:
+    return {
+        "metadata": {
+            "model": "system flow + burden + refusal + dynamic ETA + prep + elasticity + batching + pricing + road network + insertion window",
+            "common_random_numbers": "order-level (same as R4)",
+            "insertion_window": "C 插入失败后等待 INSERT_WINDOW 分钟重估一次（0 = R13）",
+            "metrics": {
+                "B": "delivered_at > ETA + SLACK",
+                "C": "speedup = baseline_delivered - treatment_delivered",
+                "A": "km_total, min_busy, insert_extra_km/min (recorded burden)",
+                "refusal": "A refuses insertion when expected detour > detour_cap",
+            },
+            "r4": "same world with detour_cap=inf (must match exactly)",
+        },
+        "results": [run_scenario(scenario=scenario, **kwargs) for scenario in SCENARIOS],
+    }
+
+
+def _write_csv(path: str, results: list[dict]) -> None:
+    output = Path(path)
+    with NamedTemporaryFile("w", newline="", encoding="utf-8", dir=output.parent,
+                            prefix=".r6-sim-", suffix=".tmp", delete=False) as handle:
+        temporary = Path(handle.name)
+        writer = csv.DictWriter(handle, fieldnames=[k for k in results[0]["orders"][0] if k != "legs"])
+        writer.writeheader()
+        for result in results:
+            for row in result["orders"]:
+                writer.writerow({k: v for k, v in row.items() if k != "legs"})
+    temporary.replace(output)
+
+
+def _self_check() -> None:
+    # 图自检：连通、D 对称、D[u][u]=0、欧氏下界、三角不等式抽查
+    g = generate_road_network(_derived(7, "roadnet").randrange(0, 1 << 30))
+    n = len(g.nodes)
+    assert n >= 10, f"路网节点过少: {n}"
+    for u in range(n):
+        assert g.D[u][u] == 0.0
+        for v in range(n):
+            assert abs(g.D[u][v] - g.D[v][u]) < 1e-9, "D 不对称"
+            assert g.D[u][v] < math.inf, "路网不连通"
+            if u != v:
+                # 图距离 >= 欧氏（三角不等式）
+                assert g.D[u][v] >= g.nodes[u].dist(g.nodes[v]) - 1e-9, "图距离小于欧氏"
+    for u in range(n):
+        for v in range(n):
+            for w in range(n):
+                if g.D[u][v] > g.D[u][w] + g.D[w][v] + 1e-6:
+                    raise AssertionError("三角不等式被违反")
+    # 机制：跑一个小世界，基本结构正确 + 窗口语义（默认 W=4）
+    global _G
+    _G = generate_road_network(_derived(7, "roadnet").randrange(0, 1 << 30))
+    r = run_scenario(scenario=SCENARIOS[2], seed=7, n_riders=8, m=30, detour_cap=1e18,
+                     eta_mode="dynamic", prep_max=0.0, demand_rain=0.0, supply_rain=0.0,
+                     nc_max=1, priority_fee=5.0, elasticity=1.0, insert_window=4.0)
+    sm = r["summary"]
+    assert sm["graph_n_nodes"] == len(_G.nodes)
+    assert abs(sm["insert_window"] - 4.0) < 1e-12
+    for row in r["orders"]:
+        if row["delivered_at"] < 1e12:
+            assert row["delivered_at"] >= row["arrival"] - 1e-9
+        if row["kind"] == "C":
+            assert row["insert_attempts"] in (1, 2), "评估次数越界"
+            if row["wait_insert"]:
+                assert row["insert_attempts"] == 2, "等待池订单必须评估两次"
+                assert abs(row["window_eval_at"] - (row["arrival"] + 4.0)) < 1e-6, \
+                    "窗口重估时刻不符"
+                assert abs(row["assigned_at"] - row["window_eval_at"]) < 1e-6, \
+                    "等待池订单应在窗口时刻指派/插入"
+    # W=0 == R13 逐订单等价（交叉验证）
+    spec = importlib.util.spec_from_file_location("r13_road_network", "r13_road_network.py")
+    m13 = importlib.util.module_from_spec(spec)
+    sys.modules["r13_road_network"] = m13
+    spec.loader.exec_module(m13)
+    common = dict(n_riders=8, m=30, detour_cap=1e18, eta_mode="dynamic",
+                  prep_max=0.0, demand_rain=0.0, supply_rain=0.0,
+                  nc_max=1, priority_fee=5.0, elasticity=1.0)
+    for scenario in (SCENARIOS[0], SCENARIOS[5]):
+        a = m13.run_scenario(scenario=scenario, seed=7, **common)
+        b = run_scenario(scenario=scenario, seed=7, insert_window=0.0, **common)
+        for key in ("insertion_rate", "b_eta0_risk_treat",
+                    "c_speedup_mean", "platform_profit", "sys_total_delta"):
+            assert abs(a["summary"][key] - b["summary"][key]) < 1e-9, f"W=0 等价破坏: {key}"
+        assert a["summary"]["treatment"]["n_inserted"] == b["summary"]["treatment"]["n_inserted"]
+        for ra, rb in zip(a["orders"], b["orders"]):
+            for key in ("delivered_at", "eta", "eta0", "rider", "reject_reason", "inserted"):
+                assert ra[key] == rb[key], f"W=0 行级不等价: {scenario.name} {ra['order_id']} {key}"
+    print("self-check: ok (R14 insertion window; W=0 == R13, window semantics ok)")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--riders", type=int, default=N_RIDERS)
+    parser.add_argument("--seed", type=int, default=20260909)
+    parser.add_argument("--slack", type=float, default=SLACK)
+    parser.add_argument("--delta", type=float, default=1.0)
+    parser.add_argument("--alpha", type=float, default=0.10)
+    parser.add_argument("--m", type=int, default=M_DEFAULT)
+    parser.add_argument("--cap", type=float, default=A_DETOUR_CAP_DEFAULT)
+    parser.add_argument("--eta-mode", type=str, default="dynamic", choices=ETA_MODES)
+    parser.add_argument("--prep-max", type=float, default=PREP_MAX_DEFAULT)
+    parser.add_argument("--demand-rain", type=float, default=DEMAND_RAIN_DEFAULT)
+    parser.add_argument("--supply-rain", type=float, default=SUPPLY_RAIN_DEFAULT)
+    parser.add_argument("--nc-max", type=int, default=NC_MAX_DEFAULT)
+    parser.add_argument("--fee", type=float, default=PRIORITY_FEE_DEFAULT)
+    parser.add_argument("--elasticity", type=float, default=DEMAND_ELASTICITY_DEFAULT)
+    parser.add_argument("--window", type=float, default=INSERT_WINDOW_DEFAULT)
+    parser.add_argument("--csv", metavar="PATH")
+    parser.add_argument("--self-check", action="store_true")
+    args = parser.parse_args()
+    if args.self_check:
+        _self_check()
+        return
+    output = simulate_all(n_riders=args.riders, seed=args.seed, slack=args.slack,
+                          delta=args.delta, alpha=args.alpha, m=args.m, detour_cap=args.cap,
+                          eta_mode=args.eta_mode, prep_max=args.prep_max,
+                          demand_rain=args.demand_rain, supply_rain=args.supply_rain,
+                          nc_max=args.nc_max,
+                          priority_fee=args.fee, elasticity=args.elasticity,
+                          insert_window=args.window)
+    if args.csv:
+        _write_csv(args.csv, output["results"])
+    print(json.dumps(output, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    import importlib.util as _iu
+    import sys as _sys
+    _spec = _iu.spec_from_file_location("r11_batching", "r11_batching.py")
+    _m = _iu.module_from_spec(_spec)
+    _sys.modules["r11_batching"] = _m
+    _spec.loader.exec_module(_m)
+    main()

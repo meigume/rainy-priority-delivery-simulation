@@ -1,0 +1,115 @@
+{
+  "rows": [
+    {
+      "topo": "rgg",
+      "gini_mean": 0.5993917816347722,
+      "gini_min": 0.5993917816347722,
+      "gini_max": 0.5993917816347722,
+      "f50E_t_mean": 0.23143860434191177,
+      "f50E_r_mean": 0.25785442959156135,
+      "ratioE_mean": 0.8975552784123509,
+      "gapE0.2_mean": 0.007329108479747715
+    },
+    {
+      "topo": "grid",
+      "gini_mean": 0.3711294010059442,
+      "gini_min": 0.3711294010059442,
+      "gini_max": 0.3711294010059442,
+      "f50E_t_mean": 0.24400827696460548,
+      "f50E_r_mean": 0.19487151340512743,
+      "ratioE_mean": 1.2521495456204794,
+      "gapE0.2_mean": -0.01810670051571356
+    },
+    {
+      "topo": "radial",
+      "gini_mean": 0.8271186440677966,
+      "gini_min": 0.8271186440677967,
+      "gini_max": 0.8271186440677967,
+      "f50E_t_mean": 0.2227302362426472,
+      "f50E_r_mean": 0.25720970472220483,
+      "ratioE_mean": 0.8659480266625375,
+      "gapE0.2_mean": 0.03306009196203549
+    },
+    {
+      "scenario": "high_peak_nocancel",
+      "seed": 20260909,
+      "topo": "rgg",
+      "insertion_rate": 0.2608695652173913,
+      "c_speedup_mean": 0.7557008994919451,
+      "b_eta0_risk_treat": 0.6810344827586207,
+      "platform_profit": -360.8964970244717
+    },
+    {
+      "scenario": "high_peak_nocancel",
+      "seed": 20260910,
+      "topo": "rgg",
+      "insertion_rate": 0.1,
+      "c_speedup_mean": 5.330871207360102,
+      "b_eta0_risk_treat": 0.801980198019802,
+      "platform_profit": -391.9798201834864
+    },
+    {
+      "scenario": "high_peak_nocancel",
+      "seed": 20260911,
+      "topo": "rgg",
+      "insertion_rate": 0.17857142857142858,
+      "c_speedup_mean": 4.380233351615796,
+      "b_eta0_risk_treat": 0.7941176470588235,
+      "platform_profit": -435.2177473067108
+    },
+    {
+      "scenario": "high_peak_nocancel",
+      "seed": 20260909,
+      "topo": "grid",
+      "insertion_rate": 0.038461538461538464,
+      "c_speedup_mean": -27.50448601417383,
+      "b_eta0_risk_treat": 0.7608695652173914,
+      "platform_profit": -438.45994443431096
+    },
+    {
+      "scenario": "high_peak_nocancel",
+      "seed": 20260910,
+      "topo": "grid",
+      "insertion_rate": 0.0,
+      "c_speedup_mean": -16.853426625643216,
+      "b_eta0_risk_treat": 0.8264462809917356,
+      "platform_profit": -630.0
+    },
+    {
+      "scenario": "high_peak_nocancel",
+      "seed": 20260911,
+      "topo": "grid",
+      "insertion_rate": 0.0,
+      "c_speedup_mean": -10.805640607939631,
+      "b_eta0_risk_treat": 0.7835051546391752,
+      "platform_profit": -500.0
+    },
+    {
+      "scenario": "high_peak_nocancel",
+      "seed": 20260909,
+      "topo": "radial",
+      "insertion_rate": 0.22580645161290322,
+      "c_speedup_mean": 16.729762100134778,
+      "b_eta0_risk_treat": 0.4,
+      "platform_profit": -102.55351640607567
+    },
+    {
+      "scenario": "high_peak_nocancel",
+      "seed": 20260910,
+      "topo": "radial",
+      "insertion_rate": 0.17857142857142858,
+      "c_speedup_mean": 5.869016937652458,
+      "b_eta0_risk_treat": 0.3942307692307692,
+      "platform_profit": -163.78969417576263
+    },
+    {
+      "scenario": "high_peak_nocancel",
+      "seed": 20260911,
+      "topo": "radial",
+      "insertion_rate": 0.11538461538461539,
+      "c_speedup_mean": -2.763999510944809,
+      "b_eta0_risk_treat": 0.24444444444444444,
+      "platform_profit": -40.45882548903524
+    }
+  ]
+}

@@ -44,16 +44,34 @@ R15(T=0)==R13 等）、证据标签 [F]/[A]/[S]/[O] 永不悬浮、失败案例
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为、R23 匹配时机规则）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
 > R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网、
-> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为
+> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为、R23 匹配时机规则
 > （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md` /
 > `docs/r13b-editorial-decision.md` / `docs/r14-editorial-decision.md` /
-> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md` / `docs/r19-editorial-decision.md` / `docs/r20-editorial-decision.md` / `docs/r21-editorial-decision.md` / `docs/r22-editorial-decision.md`），
+> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md` / `docs/r19-editorial-decision.md` / `docs/r20-editorial-decision.md` / `docs/r21-editorial-decision.md` / `docs/r22-editorial-decision.md` / `docs/r23-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+
+## R23：匹配时机规则（自适应停止是"用性能换稳定"，还输了）
+
+R23 借"何时匹配"代价平衡思想，把固定超时换成自适应停止（saving 不再
+增长即停；stop_eps=inf 与 R22 逐订单等价，复现审查强制检查）。
+结果：**自适应停止是近视的**——high_peak（radial）插入率 17.2% →
+3.4%、B 风险 19.4% → 38.7%、提速 +19.1 → -2.7 分钟（眼前无改善≠
+未来无机会，世界非平稳）；**R15 的 T 混沌其实已被 R17 的顾客耐心
+自然压平**（有耐心时固定 T 的 T=4/6/8 全同）——R23 修的是一个已
+不存在的病，还带来了新伤。匹配时机的正确方向是前瞻性等待（预测
+未来候选），而非眼前边际。
+
+```powershell
+python .23_matching_timing.py --self-check
+python .23_matching_timing.py --stop-eps 0 --csv .23_results.csv > .23_results.json
+python .23_reproduction_review.py .23_matching_timing.py
+python .23_adversarial_sweep.py
+```
 
 ## R22：骑手接受行为（会为钱拒绝吗——默认不会，时薪 60 元以上全拒）
 

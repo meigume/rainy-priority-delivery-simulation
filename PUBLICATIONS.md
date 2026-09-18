@@ -659,9 +659,12 @@ riders 生成漏加临时骑手——修复后重测，"零效果"结论作废�
 分钟（有价值候选被"钱不够"拦下）。opp_cost=0 == R21 逐订单等价。
 **Method and evidence:** `r22_rider_income.py`（SHA-256
 `9B2B453917CD6A110B85A7B67905987BBF9FB7B075321AD4FC649B9392018B24`，
-LF 规范化）；复现 `python .22_reproduction_review.py
-.22_rider_income.py`（3 seed × 6 情景 PASS，opp_cost=0==R21 +
-其余等价链）；对抗 `python .22_adversarial_sweep.py`（阈值位置
+LF 规范化）；复现 `python .
+22_reproduction_review.py
+.
+22_rider_income.py`（3 seed × 6 情景 PASS，opp_cost=0==R21 +
+其余等价链）；对抗 `python .
+22_adversarial_sweep.py`（阈值位置
 + 增援交互 + 被拒画像）。
 **Observed results:** 6 情景 × {无收入,收入敏感} 主结果、grid、对抗
 齐备于 r22_results.json、r22_grid.csv、r22_adversarial_results.json/csv。
@@ -670,3 +673,31 @@ LF 规范化）；复现 `python .22_reproduction_review.py
 单图实例（协议塌缩继承）。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条
 边界记录，`docs/r22-editorial-decision.md`）。
 **Depends on:** P-20260917-r21（峰期临时运力）
+
+## [P-20260917-r23] 匹配时机规则（R23，优化阶段第十六版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 停止阈值）
+**Claim:** 自适应停止（saving 不再增长即停）是"近视"——high_peak
+（radial）插入率 17.2% → 3.4%、B 风险 19.4% → 38.7%、C 提速
++19.1 → -2.7 分钟（stop_eps 越激进越差，跨 3 seed）；**R15 的 T
+混沌在有耐心（patience=4）下已被 R17 自然压平**（固定 T 的 T=4/6/8
+结果全同）——自适应停止修的是一个已不存在的病；无耐心下自适应
+确实压缩跨 T 方差（44/35/35 vs 28/37/40）但以插入率 3–7%、B 风险
+整体更高为代价（用性能换稳定且更差）；自适应在 ~1.5 分钟放弃
+（vs patience 4），丢掉未来插入期权。stop_eps=inf == R22 逐订单
+等价。
+**Method and evidence:** `r23_matching_timing.py`（SHA-256
+`EC7A93379FCE30902226571A50235D67F61A85541CEE68520577B4AAB6F6EBBE`，
+LF 规范化）；复现 `python .23_reproduction_review.py
+.23_matching_timing.py`（3 seed × 6 情景 PASS，stop_eps=inf==R22
++ 其余等价链）；对抗 `python .23_adversarial_sweep.py`（stop_eps
+扫描 + 混沌双检验 + 停止时点）。
+**Observed results:** 6 情景 × {固定,自适应} 主结果、对抗齐备于
+r23_results.json、r23_adversarial_results.json/csv。
+**Analysis and limits:** STOP_EPS 为 [S]；前瞻性等待（预测未来骑手
+释放）未实现；单图实例（协议塌缩继承）。开发期修复：stop_eps=inf
+"off 哨兵"语义 bug（`x<inf` 恒真）——改为显式检查。裁决
+`ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
+`docs/r23-editorial-decision.md`）。
+**Depends on:** P-20260917-r22（骑手接受行为）、P-20260917-r15（事件触发重估，混沌来源）

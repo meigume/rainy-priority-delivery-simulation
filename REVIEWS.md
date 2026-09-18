@@ -666,3 +666,28 @@
 
 ### Required correction
 - 无需修正。真实骑手行为与参数校准列入后续。
+
+## Review of P-20260917-r23
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r23-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS（3 seed × 6 情景）。参数清单一致（含 STOP_EPS_DEFAULT）；
+  **stop_eps=inf == R22 逐订单等价**；其余等价链（opp_cost=0==R21、
+  temp_a=0==R20、supply_a=0==R19、peak_a=0==R17、timeout=0==R13、
+  elig=False==R15、P>=T==R16，均 stop_eps=inf）；池语义（未插入最迟
+  超时指派，自适应可提前）+ 取消语义；近距日志；行内节点坐标 = 图
+  节点坐标；等餐/承诺/平台利润指标重算。
+- 对抗：stop_eps 扫描（越激进越差）；混沌双检验（有耐心固定 T 跨 T
+  全同、无耐心自适应压方差但更差）；停止时点（自适应 ~1.5 分钟
+  放弃）。
+
+### Decisive issues
+- 自适应停止近视（眼前无改善≠未来无机会，世界非平稳）；
+- R15 混沌已被 R17 patience 自然压平——R23 修的是已不存在的病；
+- 无耐心时用性能换稳定且更差；
+- 前瞻性等待（预测未来候选）未实现。
+
+### Required correction
+- 无需修正。前瞻性等待与预测器列入后续。

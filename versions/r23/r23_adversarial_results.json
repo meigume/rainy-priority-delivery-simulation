@@ -1,0 +1,544 @@
+{
+  "rows": [
+    {
+      "seed": 20260909,
+      "T": 6.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.034482758620689655,
+      "b_eta0_risk_treat": 0.3870967741935484,
+      "c_speedup_mean": -2.714853111329101,
+      "wait_mean": 1.5073308532251077
+    },
+    {
+      "seed": 20260910,
+      "T": 6.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.03333333333333333,
+      "b_eta0_risk_treat": 0.375,
+      "c_speedup_mean": -1.586144880577134,
+      "wait_mean": 1.6016279330814656
+    },
+    {
+      "seed": 20260911,
+      "T": 6.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.2,
+      "b_eta0_risk_treat": 0.19811320754716982,
+      "c_speedup_mean": 2.220946910792658,
+      "wait_mean": 1.2596045944229328
+    },
+    {
+      "seed": 20260909,
+      "T": 6.0,
+      "stop_eps": 0.5,
+      "patience": 4.0,
+      "insertion_rate": 0.034482758620689655,
+      "b_eta0_risk_treat": 0.3870967741935484,
+      "c_speedup_mean": -1.6787050514084187,
+      "wait_mean": 1.3528265998870233
+    },
+    {
+      "seed": 20260910,
+      "T": 6.0,
+      "stop_eps": 0.5,
+      "patience": 4.0,
+      "insertion_rate": 0.1,
+      "b_eta0_risk_treat": 0.29464285714285715,
+      "c_speedup_mean": 0.38482791567516117,
+      "wait_mean": 1.4589299923724173
+    },
+    {
+      "seed": 20260911,
+      "T": 6.0,
+      "stop_eps": 0.5,
+      "patience": 4.0,
+      "insertion_rate": 0.2,
+      "b_eta0_risk_treat": 0.19811320754716982,
+      "c_speedup_mean": 2.220946910792658,
+      "wait_mean": 1.2596045944229328
+    },
+    {
+      "seed": 20260909,
+      "T": 6.0,
+      "stop_eps": 1.0,
+      "patience": 4.0,
+      "insertion_rate": 0.034482758620689655,
+      "b_eta0_risk_treat": 0.3870967741935484,
+      "c_speedup_mean": -3.2533960020045956,
+      "wait_mean": 1.300892479440792
+    },
+    {
+      "seed": 20260910,
+      "T": 6.0,
+      "stop_eps": 1.0,
+      "patience": 4.0,
+      "insertion_rate": 0.06666666666666667,
+      "b_eta0_risk_treat": 0.26785714285714285,
+      "c_speedup_mean": 2.891732187884563,
+      "wait_mean": 1.232620918051305
+    },
+    {
+      "seed": 20260911,
+      "T": 6.0,
+      "stop_eps": 1.0,
+      "patience": 4.0,
+      "insertion_rate": 0.16,
+      "b_eta0_risk_treat": 0.19811320754716982,
+      "c_speedup_mean": 1.460005957005296,
+      "wait_mean": 1.3212046957731598
+    },
+    {
+      "seed": 20260909,
+      "T": 6.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.1724137931034483,
+      "b_eta0_risk_treat": 0.1935483870967742,
+      "c_speedup_mean": 19.11672130788687,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260910,
+      "T": 6.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.1,
+      "b_eta0_risk_treat": 0.16071428571428573,
+      "c_speedup_mean": 14.372408133370998,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260911,
+      "T": 6.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.08,
+      "b_eta0_risk_treat": 0.08490566037735849,
+      "c_speedup_mean": 13.546527221536628,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260909,
+      "T": 4.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.1724137931034483,
+      "b_eta0_risk_treat": 0.1935483870967742,
+      "c_speedup_mean": 19.11672130788687,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260910,
+      "T": 4.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.1,
+      "b_eta0_risk_treat": 0.16071428571428573,
+      "c_speedup_mean": 14.372408133370998,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260911,
+      "T": 4.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.08,
+      "b_eta0_risk_treat": 0.08490566037735849,
+      "c_speedup_mean": 13.546527221536628,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260909,
+      "T": 6.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.1724137931034483,
+      "b_eta0_risk_treat": 0.1935483870967742,
+      "c_speedup_mean": 19.11672130788687,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260910,
+      "T": 6.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.1,
+      "b_eta0_risk_treat": 0.16071428571428573,
+      "c_speedup_mean": 14.372408133370998,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260911,
+      "T": 6.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.08,
+      "b_eta0_risk_treat": 0.08490566037735849,
+      "c_speedup_mean": 13.546527221536628,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260909,
+      "T": 8.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.1724137931034483,
+      "b_eta0_risk_treat": 0.1935483870967742,
+      "c_speedup_mean": 19.11672130788687,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260910,
+      "T": 8.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.1,
+      "b_eta0_risk_treat": 0.16071428571428573,
+      "c_speedup_mean": 14.372408133370998,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260911,
+      "T": 8.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.08,
+      "b_eta0_risk_treat": 0.08490566037735849,
+      "c_speedup_mean": 13.546527221536628,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260909,
+      "T": 4.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.034482758620689655,
+      "b_eta0_risk_treat": 0.3870967741935484,
+      "c_speedup_mean": -2.714853111329101,
+      "wait_mean": 1.5073308532251077
+    },
+    {
+      "seed": 20260910,
+      "T": 4.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.03333333333333333,
+      "b_eta0_risk_treat": 0.375,
+      "c_speedup_mean": -1.586144880577134,
+      "wait_mean": 1.6016279330814656
+    },
+    {
+      "seed": 20260911,
+      "T": 4.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.2,
+      "b_eta0_risk_treat": 0.19811320754716982,
+      "c_speedup_mean": 2.220946910792658,
+      "wait_mean": 1.2596045944229328
+    },
+    {
+      "seed": 20260909,
+      "T": 6.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.034482758620689655,
+      "b_eta0_risk_treat": 0.3870967741935484,
+      "c_speedup_mean": -2.714853111329101,
+      "wait_mean": 1.5073308532251077
+    },
+    {
+      "seed": 20260910,
+      "T": 6.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.03333333333333333,
+      "b_eta0_risk_treat": 0.375,
+      "c_speedup_mean": -1.586144880577134,
+      "wait_mean": 1.6016279330814656
+    },
+    {
+      "seed": 20260911,
+      "T": 6.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.2,
+      "b_eta0_risk_treat": 0.19811320754716982,
+      "c_speedup_mean": 2.220946910792658,
+      "wait_mean": 1.2596045944229328
+    },
+    {
+      "seed": 20260909,
+      "T": 8.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.034482758620689655,
+      "b_eta0_risk_treat": 0.3870967741935484,
+      "c_speedup_mean": -2.714853111329101,
+      "wait_mean": 1.5073308532251077
+    },
+    {
+      "seed": 20260910,
+      "T": 8.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.03333333333333333,
+      "b_eta0_risk_treat": 0.375,
+      "c_speedup_mean": -1.586144880577134,
+      "wait_mean": 1.6016279330814656
+    },
+    {
+      "seed": 20260911,
+      "T": 8.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.2,
+      "b_eta0_risk_treat": 0.19811320754716982,
+      "c_speedup_mean": 2.220946910792658,
+      "wait_mean": 1.2596045944229328
+    },
+    {
+      "seed": 20260909,
+      "T": 4.0,
+      "stop_eps": Infinity,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.10344827586206896,
+      "b_eta0_risk_treat": 0.28225806451612906,
+      "c_speedup_mean": -7.309892721622598,
+      "wait_mean": 4.0
+    },
+    {
+      "seed": 20260910,
+      "T": 4.0,
+      "stop_eps": Infinity,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.1,
+      "b_eta0_risk_treat": 0.26785714285714285,
+      "c_speedup_mean": -2.001846819572501,
+      "wait_mean": 4.0
+    },
+    {
+      "seed": 20260911,
+      "T": 4.0,
+      "stop_eps": Infinity,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.12,
+      "b_eta0_risk_treat": 0.18867924528301888,
+      "c_speedup_mean": -1.3290792271258962,
+      "wait_mean": 3.999999999999999
+    },
+    {
+      "seed": 20260909,
+      "T": 6.0,
+      "stop_eps": Infinity,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.1724137931034483,
+      "b_eta0_risk_treat": 0.3709677419354839,
+      "c_speedup_mean": -8.98841562401679,
+      "wait_mean": 6.0
+    },
+    {
+      "seed": 20260910,
+      "T": 6.0,
+      "stop_eps": Infinity,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.13333333333333333,
+      "b_eta0_risk_treat": 0.36607142857142855,
+      "c_speedup_mean": -1.2836481201376564,
+      "wait_mean": 6.0
+    },
+    {
+      "seed": 20260911,
+      "T": 6.0,
+      "stop_eps": Infinity,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.16,
+      "b_eta0_risk_treat": 0.18867924528301888,
+      "c_speedup_mean": -1.7207033724500505,
+      "wait_mean": 5.999999999999999
+    },
+    {
+      "seed": 20260909,
+      "T": 8.0,
+      "stop_eps": Infinity,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.27586206896551724,
+      "b_eta0_risk_treat": 0.3951612903225806,
+      "c_speedup_mean": -5.625066819668263,
+      "wait_mean": 8.0
+    },
+    {
+      "seed": 20260910,
+      "T": 8.0,
+      "stop_eps": Infinity,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.16666666666666666,
+      "b_eta0_risk_treat": 0.23214285714285715,
+      "c_speedup_mean": 3.716929083170504,
+      "wait_mean": 8.0
+    },
+    {
+      "seed": 20260911,
+      "T": 8.0,
+      "stop_eps": Infinity,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.24,
+      "b_eta0_risk_treat": 0.1509433962264151,
+      "c_speedup_mean": -2.3047280476567473,
+      "wait_mean": 8.0
+    },
+    {
+      "seed": 20260909,
+      "T": 4.0,
+      "stop_eps": 0.0,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.034482758620689655,
+      "b_eta0_risk_treat": 0.43548387096774194,
+      "c_speedup_mean": -8.16928637124276,
+      "wait_mean": 1.5131895826471602
+    },
+    {
+      "seed": 20260910,
+      "T": 4.0,
+      "stop_eps": 0.0,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.03333333333333333,
+      "b_eta0_risk_treat": 0.375,
+      "c_speedup_mean": -1.586144880577134,
+      "wait_mean": 1.6016279330814656
+    },
+    {
+      "seed": 20260911,
+      "T": 4.0,
+      "stop_eps": 0.0,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.2,
+      "b_eta0_risk_treat": 0.19811320754716982,
+      "c_speedup_mean": 2.220946910792658,
+      "wait_mean": 1.2596045944229328
+    },
+    {
+      "seed": 20260909,
+      "T": 6.0,
+      "stop_eps": 0.0,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.06896551724137931,
+      "b_eta0_risk_treat": 0.3467741935483871,
+      "c_speedup_mean": -9.12883760753226,
+      "wait_mean": 1.7130023341505234
+    },
+    {
+      "seed": 20260910,
+      "T": 6.0,
+      "stop_eps": 0.0,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.03333333333333333,
+      "b_eta0_risk_treat": 0.375,
+      "c_speedup_mean": -1.586144880577134,
+      "wait_mean": 1.6016279330814656
+    },
+    {
+      "seed": 20260911,
+      "T": 6.0,
+      "stop_eps": 0.0,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.2,
+      "b_eta0_risk_treat": 0.19811320754716982,
+      "c_speedup_mean": 2.220946910792658,
+      "wait_mean": 1.2596045944229328
+    },
+    {
+      "seed": 20260909,
+      "T": 8.0,
+      "stop_eps": 0.0,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.06896551724137931,
+      "b_eta0_risk_treat": 0.3467741935483871,
+      "c_speedup_mean": -9.12883760753226,
+      "wait_mean": 1.7130023341505234
+    },
+    {
+      "seed": 20260910,
+      "T": 8.0,
+      "stop_eps": 0.0,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.03333333333333333,
+      "b_eta0_risk_treat": 0.375,
+      "c_speedup_mean": -1.586144880577134,
+      "wait_mean": 1.6016279330814656
+    },
+    {
+      "seed": 20260911,
+      "T": 8.0,
+      "stop_eps": 0.0,
+      "patience": 1000000000.0,
+      "insertion_rate": 0.2,
+      "b_eta0_risk_treat": 0.19811320754716982,
+      "c_speedup_mean": 2.220946910792658,
+      "wait_mean": 1.2596045944229328
+    },
+    {
+      "seed": 20260909,
+      "T": 6.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.1724137931034483,
+      "b_eta0_risk_treat": 0.1935483870967742,
+      "c_speedup_mean": 19.11672130788687,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260910,
+      "T": 6.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.1,
+      "b_eta0_risk_treat": 0.16071428571428573,
+      "c_speedup_mean": 14.372408133370998,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260911,
+      "T": 6.0,
+      "stop_eps": Infinity,
+      "patience": 4.0,
+      "insertion_rate": 0.08,
+      "b_eta0_risk_treat": 0.08490566037735849,
+      "c_speedup_mean": 13.546527221536628,
+      "wait_mean": null
+    },
+    {
+      "seed": 20260909,
+      "T": 6.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.034482758620689655,
+      "b_eta0_risk_treat": 0.3870967741935484,
+      "c_speedup_mean": -2.714853111329101,
+      "wait_mean": 1.5073308532251077
+    },
+    {
+      "seed": 20260910,
+      "T": 6.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.03333333333333333,
+      "b_eta0_risk_treat": 0.375,
+      "c_speedup_mean": -1.586144880577134,
+      "wait_mean": 1.6016279330814656
+    },
+    {
+      "seed": 20260911,
+      "T": 6.0,
+      "stop_eps": 0.0,
+      "patience": 4.0,
+      "insertion_rate": 0.2,
+      "b_eta0_risk_treat": 0.19811320754716982,
+      "c_speedup_mean": 2.220946910792658,
+      "wait_mean": 1.2596045944229328
+    }
+  ]
+}

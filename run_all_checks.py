@@ -41,6 +41,7 @@ SELF_CHECKS = [
     "r22_rider_income.py",
     "r23_matching_timing.py",
     "r18b_ext.py",
+    "r24_forward_waiting.py",
 ]
 
 REVIEWS = [
@@ -71,6 +72,7 @@ REVIEWS = [
     ["r22_reproduction_review.py", "r22_rider_income.py"],
     ["r23_reproduction_review.py", "r23_matching_timing.py"],
     ["r18b_ext_reproduction_review.py"],
+    ["r24_reproduction_review.py"],
 ]
 
 

@@ -722,3 +722,30 @@
 ### Required correction
 - 无需修正。协议塌缩（R13-B）继承：本版本补测跨图，不修复派生协议；
   真实城市（混合拓扑）未测，列入后续。
+
+## Review of P-20260923-r24
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 三条边界记录，`docs/r24-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS。**等价锚点** predictor_enabled=False vs R23(stop_eps=0)
+  （3 seed × 6 情景逐订单等价：delivered_at/eta/eta0/rider/reject_reason/
+  inserted/wait_insert/insert_attempts/assigned_at/cancelled + 7 个
+  summary 指标）；**lookahead=0 == predictor=False**（无预测视野 =
+  无预测器）；**预测器语义**（关闭时 fw 指标恒 0；开启时在池中 C 上
+  累加且不越界）；**数据完整**（6 情景，CSV 行数一致）。
+- 对抗：fore_lookahead 扫描（0/2/4/6/12：正视野全降 B 风险、剂量
+  非单调）；PRED_NEIGHBOR_KM 扫描（1/2/3 km：邻域越小越精准）；3-seed
+  稳定性（B 风险 0.153/0.018/0.029 全低 / C 提速 +5.95/-0.90/-4.03
+  仅 1/3 正）；低载代价（low_offpeak 取消 6 vs 2、提速 -1.12 vs +0.35）。
+
+### Decisive issues
+- 前瞻性等待稳健降低 B 风险（high_peak -11.3pp，跨 3 seed、跨
+  lookahead、跨邻域）——缓解而非转嫁，R23 方向在 B 风险维度被验证；
+- C 提速转正是单 seed 现象（3-seed 仅 1 正）——不能作为稳健结论；
+- 低载世界预测器有害（未兑现 100%、取消增多）——需负载感知开关。
+
+### Required correction
+- 无需修正。提速 seed 敏感与低载代价如实记录；"负载感知预测器"
+  （低载关闭）列入 R25 候选。

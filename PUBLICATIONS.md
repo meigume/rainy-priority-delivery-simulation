@@ -729,3 +729,32 @@ r18b_ext_results.json/csv、r18b_ext_adversarial_results.json。
 `ACCEPT-FEASIBLE`（限定句 + 两条边界记录，
 `docs/r18b-ext-editorial-decision.md`）。
 **Depends on:** P-20260917-r18（真实街网拓扑，R18B-ext 是其跨图补测）
+
+## [P-20260923-r24] 前瞻性等待（R24，优化阶段第十七版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 预测器参数）
+**Claim:** **前瞻性等待稳健降低 B 风险**——high_peak 下 B 风险
+38.7% → 27.4%（-11.3pp），跨 3 seed 全部低于关闭基线（0.153/0.018/
+0.029 vs 0.387），对所有 fore_lookahead（2/4/6/12）与邻域半径
+（1/2/3 km）成立（缓解而非转嫁）；**但 C 提速转正是单 seed 现象**
+（主 seed +16.1 分钟 vs 关闭 -2.7，3-seed 稳定性为 +5.95/-0.90/
+-4.03，仅 1/3 正）；**低载代价确认**（low_offpeak 未兑现 100%、
+取消 6 vs 2、提速 -1.12 vs +0.35）。R23 的"匹配时机应前瞻"方向
+得到**部分支持**（B 风险维度）。
+**Method and evidence:** `r24_forward_waiting.py`（SHA-256
+`630F20EB811E64E2CA5ECF5F43CEB7599B8379EC237DBA898CE705668C3A1E55`，
+LF 规范化）；等价锚点 predictor_enabled=False == R23(stop_eps=0)（3
+seed × 6 情景逐订单）+ lookahead=0 == 关闭；复现 `python
+.\r24_reproduction_review.py`（等价锚点 + lookahead=0 + 预测器语义 +
+数据完整）；对抗 `python .\r24_adversarial_sweep.py`（lookahead 扫描
++ 邻域扫描 + 3-seed 稳定 + 低载代价）。
+**Observed results:** 6 情景 ON/OFF 主结果 + 对抗齐备于
+r24_results.json/csv、r24_results_nopred.json（= R23 基线）、
+r24_adversarial_results.json。
+**Analysis and limits:** 预测器参数 [S]；radial 单图实例（协议塌缩
+继承）；提速正效应 seed 敏感，只能写"B 风险稳健下降"不能写"提升
+提速"。开发期修复：predictor_enabled 漏传给 treatment 世界（等价
+锚点自检抓住）。裁决 `ACCEPT-FEASIBLE`（限定句 + 三条边界记录，
+`docs/r24-editorial-decision.md`）。
+**Depends on:** P-20260917-r23（匹配时机规则，R24 是其前瞻扩展）

@@ -775,3 +775,31 @@
 ### Required correction
 - 无需修正。负载指标是"在途/在线"静态代理；更细粒度负载或需求前瞻
   预测器列入 R26 候选。
+
+## Review of P-20260923-r26
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r26-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS。**锚点 A** pred_min_load=inf 且 load_lookahead=0 vs
+  R24(False) vs R23(stop_eps=0)（3 seed × 6 情景逐订单）；**锚点 B**
+  pred_min_load=0 vs R24(True)（3 seed × 6 情景逐订单）；**锚点 C**
+  load_lookahead=0 vs R25（3 seed × 6 情景逐订单）；**投影量纲**
+  （la=0 退化 = 在途/在线；la>0 计入窗口新增）；**数据完整**（6 情景，
+  CSV 一致）；**主结果可复算**（大世界 high_offpeak 需求前瞻生效且
+  提速转正）。
+- 对抗：lookahead 扫描（小世界 high_offpeak 几乎无效，la=12 略变）；
+  3-seed 稳定性（-1.84/+0.37/-1.60，不全正）；阈值敏感性（thr=1.5
+  正 vs thr=1.0 负）；全情景差异面（小世界 high_peak 有代价、
+  low_peak/medium_peak 正向）。
+
+### Decisive issues
+- 需求前瞻在大世界 high_offpeak 有明确收益（提速转正、B 风险降、
+  平台利润归零）——验证"预测未来负载"在特定配置下有价值；
+- 效果配置敏感：小世界不稳健、高载有代价——不能作为普遍结论；
+- 低谷边缘小代价（白等 1 次）如实记录。
+
+### Required correction
+- 无需修正。需求前瞻收益配置敏感如实记录；后续需大世界跨 seed 钉稳
+  或换数据驱动预测器。

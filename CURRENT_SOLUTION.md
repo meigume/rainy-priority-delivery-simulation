@@ -1,8 +1,8 @@
 # Current best solution
 
 **Updated:** 2026-09-15
-**Status:** supported（合成域内，统计钉稳；R0–R7 + R8–R13 + R13-B 重读 + R14 窗口 + R15 事件重估 + R16 进池资格 + R17 顾客耐心 + R18 真实街网拓扑 + R19 日内双峰需求 + R20 供给日内波动 + R21 峰期临时运力 + R22 骑手接受行为 + R23 匹配时机规则 + R18B-ext 跨图稳健性 + R24 前瞻性等待 + R25 负载感知预测器）
-**Reason:** previous_improved（R24 → R25：负载感知精确修掉低载代价；R18B-ext 跨图稳健确认）
+**Status:** supported（合成域内，统计钉稳；R0–R7 + R8–R13 + R13-B 重读 + R14 窗口 + R15 事件重估 + R16 进池资格 + R17 顾客耐心 + R18 真实街网拓扑 + R19 日内双峰需求 + R20 供给日内波动 + R21 峰期临时运力 + R22 骑手接受行为 + R23 匹配时机规则 + R18B-ext 跨图稳健性 + R24 前瞻性等待 + R25 负载感知预测器 + R26 需求前瞻负载预测）
+**Reason:** previous_improved（R25 → R26：需求前瞻大世界 high_offpeak 收益；R18B-ext 跨图稳健确认）
 
 ## Answer
 
@@ -78,6 +78,7 @@ R16(T=0)==R13、R16(elig=False)==R15、R17(P>=T)==R16、R18(topo=rgg)==R17、R19
 
 ## Supporting publications
 
+- [P-20260923-r26] — 需求前瞻负载预测（大世界 high_offpeak 收益；配置敏感，当前支撑）
 - [P-20260923-r25] — 负载感知预测器（低载代价消除；高载收益保留，当前支撑）
 - [P-20260923-r24] — 前瞻性等待（B 风险稳健下降；提速 seed 敏感，当前支撑）
 - [P-20260923-r18b-ext] — 跨图稳健性（R18 拓扑结论跨图确认，当前支撑）
@@ -124,7 +125,7 @@ R16(T=0)==R13、R16(elig=False)==R15、R17(P>=T)==R16、R18(topo=rgg)==R17、R19
 ## Change note
 
 V1（`REVISE-UNDETERMINED`）→ V2 → R0 → R1 → R2 → R3 → R4 → V5 → V4
-→ R6 → R7 → R8 → R9 → R10 → R11 → R12 → R13 → R13-B → R14 → R15 → R16 → R17 → R18 → R19 → R20 → R21 → R22 → R23 → R18B-ext → R24 → R25
+→ R6 → R7 → R8 → R9 → R10 → R11 → R12 → R13 → R13-B → R14 → R15 → R16 → R17 → R18 → R19 → R20 → R21 → R22 → R23 → R18B-ext → R24 → R25 → R26
 （除 V1 外均 `ACCEPT-FEASIBLE` 限定句）：R13 路网入模（插单更难）；
 R13-B 重读（拒绝分解：提速价值 + B 余量；协议塌缩记录；近距债）；
 R14 固定窗口失灵（等待税）；R15 事件触发重估第一次在 worst-case

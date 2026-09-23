@@ -43,6 +43,7 @@ SELF_CHECKS = [
     "r18b_ext.py",
     "r24_forward_waiting.py",
     "r25_load_aware.py",
+    "r26_future_load.py",
 ]
 
 REVIEWS = [
@@ -75,6 +76,7 @@ REVIEWS = [
     ["r18b_ext_reproduction_review.py"],
     ["r24_reproduction_review.py"],
     ["r25_reproduction_review.py"],
+    ["r26_reproduction_review.py"],
 ]
 
 

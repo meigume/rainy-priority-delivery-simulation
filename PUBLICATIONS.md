@@ -786,3 +786,31 @@ csv、r25_results_inf.json（= R23 基线）、r25_adversarial_results.json。
 `ACCEPT-FEASIBLE`（限定句 + 三条边界记录，
 `docs/r25-editorial-decision.md`）。
 **Depends on:** P-20260923-r24（前瞻性等待，R25 是其负载感知修正）
+
+## [P-20260923-r26] 需求前瞻负载预测（R26，优化阶段第十九版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 前瞻视野/阈值）
+**Claim:** **需求前瞻在大世界配置的 high_offpeak 带来明确收益**——
+提速 -0.56 → +0.86（+1.42 分钟，从负转正）、B 风险 0.098 → 0.078
+（-1.96pp）、平台利润 -10 → 0（不再亏损）、系统总时长 -0.30 →
+-0.97（高需求非峰时当前负载未达阈值但 λ 即将上升，需求前瞻提前开
+预测器）；**但效果配置敏感**——小世界下 high_offpeak 提速跨
+lookahead 几乎不变（全 -1.84）、3-seed 不全正，且 high_peak 有代价
+（提速Δ=-4.24、B 风险Δ=+0.059）；**低谷边缘小代价**（大世界
+low_peak/medium_offpeak 各多白等 1 次）；**高载不变**。
+**Method and evidence:** `r26_future_load.py`（SHA-256
+`11E0D04CBABF063170EBE8C9345B50954FFD8B1707C6B07FEA272D263636D71C`，
+LF 规范化）；三环等价锚点 la=0==R25、min_load=0==R24(True)、
+min_load=inf 且 la=0==R24(False)==R23（3 seed × 6 情景逐订单）；复现
+`python .\r26_reproduction_review.py`（三锚点 + 投影量纲 + 数据完整 +
+主结果可复算）；对抗 `python .\r26_adversarial_sweep.py`（lookahead
+扫描 + 3-seed 稳定 + 阈值敏感 + 全情景差异面）。
+**Observed results:** 6 情景 la6/la0 对比齐备于 r26_results.json/csv、
+r26_results_la0.json（== R25 基线）、r26_adversarial_results.json。
+**Analysis and limits:** 前瞻视野/阈值/投影 [S]；radial 单图实例
+（协议塌缩继承）；**收益配置敏感**——只能写"特定配置下有效"。开发期
+修正：投影量纲流量→存量（初版 λ/online 量纲差数量级、不生效）。
+裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
+`docs/r26-editorial-decision.md`）。
+**Depends on:** P-20260923-r25（负载感知预测器，R26 是其需求前瞻扩展）

@@ -758,3 +758,31 @@ r24_adversarial_results.json。
 锚点自检抓住）。裁决 `ACCEPT-FEASIBLE`（限定句 + 三条边界记录，
 `docs/r24-editorial-decision.md`）。
 **Depends on:** P-20260917-r23（匹配时机规则，R24 是其前瞻扩展）
+
+## [P-20260923-r25] 负载感知预测器（R25，优化阶段第十八版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 负载阈值）
+**Claim:** **负载感知精确修掉 R24 的低载代价**——low_offpeak/
+low_peak/medium_offpeak 的 R25 与 R23 基线逐值相同（未兑现
+100%→0、fw_waited 0、提速恢复），低载世界不再白等；**高载收益完整
+保留**——high_peak 的 R25 与 R24 逐值相同（提速 +16.11、B 风险
+0.274、插入 17.2%），跨情景 B 风险稳健下降（3-seed 0.094/0.035/
+0.029 全低于 R23 基线 0.387）；**阈值 1.0 是甜点**（0.5 太低、1.5/2.0
+伤高载）。提速正效应仍 seed 敏感（继承 R24，仅 1/3 正）。
+**Method and evidence:** `r25_load_aware.py`（SHA-256
+`EF7163BC8F35F99083BC8C6154397CF3B985C77B4E96BB0C8A29755AC785F72A`，
+LF 规范化）；等价锚点 pred_min_load=0 == R24(True) 与 pred_min_load=inf
+== R24(False) == R23(stop_eps=0)（3 seed × 6 情景逐订单）；复现
+`python .\r25_reproduction_review.py`（两条锚点 + 负载语义 + 数据
+完整 + 主结果可复算）；对抗 `python .\r25_adversarial_sweep.py`
+（阈值扫描 + 3-seed 稳定 + medium_peak 阈值对比）。
+**Observed results:** 6 情景 R25/R24/R23 对比齐备于 r25_results.json/
+csv、r25_results_inf.json（= R23 基线）、r25_adversarial_results.json。
+**Analysis and limits:** 负载阈值 [S]；radial 单图实例（协议塌缩继承）；
+提速 seed 敏感（继承 R24）——只能写"B 风险稳健下降 + 低载代价消除"。
+开发期修复：负载判定逻辑最初 `if pred_min_load < inf 才检查`（inf
+时跳过 → 预测器恒开），改 `pred_on = load >= pred_min_load`。裁决
+`ACCEPT-FEASIBLE`（限定句 + 三条边界记录，
+`docs/r25-editorial-decision.md`）。
+**Depends on:** P-20260923-r24（前瞻性等待，R25 是其负载感知修正）

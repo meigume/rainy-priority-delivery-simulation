@@ -44,14 +44,14 @@ R15(T=0)==R13 等）、证据标签 [F]/[A]/[S]/[O] 永不悬浮、失败案例
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为、R23 匹配时机规则、R18B-ext 跨图稳健性、R24 前瞻性等待）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为、R23 匹配时机规则、R18B-ext 跨图稳健性、R24 前瞻性等待、R25 负载感知预测器）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
 > R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网、
-> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为、R23 匹配时机规则、R18B-ext 跨图稳健性、R24 前瞻性等待
+> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为、R23 匹配时机规则、R18B-ext 跨图稳健性、R24 前瞻性等待、R25 负载感知预测器
 > （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md` /
 > `docs/r13b-editorial-decision.md` / `docs/r14-editorial-decision.md` /
-> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md` / `docs/r19-editorial-decision.md` / `docs/r20-editorial-decision.md` / `docs/r21-editorial-decision.md` / `docs/r22-editorial-decision.md` / `docs/r23-editorial-decision.md` / `docs/r18b-ext-editorial-decision.md` / `docs/r24-editorial-decision.md`），
+> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md` / `docs/r19-editorial-decision.md` / `docs/r20-editorial-decision.md` / `docs/r21-editorial-decision.md` / `docs/r22-editorial-decision.md` / `docs/r23-editorial-decision.md` / `docs/r18b-ext-editorial-decision.md` / `docs/r24-editorial-decision.md` / `docs/r25-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
 
@@ -94,6 +94,28 @@ python r24_forward_waiting.py --csv r24_results.csv --json r24_results.json
 python r24_forward_waiting.py --no-predictor --json r24_results_nopred.json
 python r24_reproduction_review.py
 python r24_adversarial_sweep.py
+```
+
+## R25：负载感知预测器（低载关闭——修 R24 的低载代价）
+
+R24 前瞻性等待的低载代价：低载世界没骑手可等，预测器却让 C 白等
+（low_offpeak 未兑现 100%、取消 6 vs 2）。R25 加**负载感知**：预测器
+触发前先查当前负载 `load = 在途订单数/在线骑手数`，`load >=
+PRED_MIN_LOAD`（默认 1.0）才开启预测器，低载关闭（走 R23 及时放弃；
+pred_min_load=0 == R24 恒开、pred_min_load=inf == R24(False) == R23
+逐订单等价，复现审查强制检查）。结果：**低载代价精确消除**（low_
+offpeak/low_peak/medium_offpeak 的 R25 与 R23 基线逐值相同——未兑现
+100%→0、无白等、提速恢复）；**高载收益完整保留**（high_peak 的 R25
+与 R24 逐值相同——提速 +16.11、B 风险 0.274、插入 17.2%）；**阈值
+1.0 是甜点**（0.5 太低仍白等、1.5/2.0 伤高载）。提速正效应仍 seed
+敏感（继承 R24）。
+
+```powershell
+python r25_load_aware.py --self-check
+python r25_load_aware.py --csv r25_results.csv --json r25_results.json
+python r25_load_aware.py --pred-min-load 999999 --json r25_results_inf.json
+python r25_reproduction_review.py
+python r25_adversarial_sweep.py
 ```
 
 ## R22：骑手接受行为（会为钱拒绝吗——默认不会，时薪 60 元以上全拒）

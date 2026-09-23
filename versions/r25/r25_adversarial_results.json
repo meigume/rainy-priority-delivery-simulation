@@ -1,0 +1,162 @@
+{
+  "model_spec_id": "r25-load-aware-predictor-1.0 (adversarial)",
+  "threshold_scan": [
+    {
+      "pred_min_load": 0.0,
+      "low_offpeak": {
+        "c_speedup_mean": -1.1248856594427394,
+        "b_eta0_risk_treat": 0.019230769230769232,
+        "insertion_rate": 0.0,
+        "c_unfulfilled_rate": 0.0,
+        "n_fw_waited": 4
+      },
+      "medium_peak": {
+        "c_speedup_mean": 0.4109893146035972,
+        "b_eta0_risk_treat": 0.03529411764705882,
+        "insertion_rate": 0.09090909090909091,
+        "c_unfulfilled_rate": 0.5,
+        "n_fw_waited": 13
+      },
+      "high_peak": {
+        "c_speedup_mean": 5.947380455874388,
+        "b_eta0_risk_treat": 0.15294117647058825,
+        "insertion_rate": 0.0,
+        "c_unfulfilled_rate": 0.0,
+        "n_fw_waited": 14
+      }
+    },
+    {
+      "pred_min_load": 0.5,
+      "low_offpeak": {
+        "c_speedup_mean": 2.2914470977854293,
+        "b_eta0_risk_treat": 0.0,
+        "insertion_rate": 0.0,
+        "c_unfulfilled_rate": 0.0,
+        "n_fw_waited": 3
+      },
+      "medium_peak": {
+        "c_speedup_mean": 1.1736831814632012,
+        "b_eta0_risk_treat": 0.03529411764705882,
+        "insertion_rate": 0.09090909090909091,
+        "c_unfulfilled_rate": 0.5,
+        "n_fw_waited": 12
+      },
+      "high_peak": {
+        "c_speedup_mean": 5.947380455874388,
+        "b_eta0_risk_treat": 0.15294117647058825,
+        "insertion_rate": 0.0,
+        "c_unfulfilled_rate": 0.0,
+        "n_fw_waited": 14
+      }
+    },
+    {
+      "pred_min_load": 1.0,
+      "low_offpeak": {
+        "c_speedup_mean": 0.05114608040755897,
+        "b_eta0_risk_treat": 0.0,
+        "insertion_rate": 0.0,
+        "c_unfulfilled_rate": 0.0,
+        "n_fw_waited": 1
+      },
+      "medium_peak": {
+        "c_speedup_mean": -2.181486967023565,
+        "b_eta0_risk_treat": 0.047058823529411764,
+        "insertion_rate": 0.045454545454545456,
+        "c_unfulfilled_rate": 0.0,
+        "n_fw_waited": 8
+      },
+      "high_peak": {
+        "c_speedup_mean": 10.182638827267533,
+        "b_eta0_risk_treat": 0.09411764705882353,
+        "insertion_rate": 0.0,
+        "c_unfulfilled_rate": 0.0,
+        "n_fw_waited": 11
+      }
+    },
+    {
+      "pred_min_load": 1.5,
+      "low_offpeak": {
+        "c_speedup_mean": 0.34946842849899157,
+        "b_eta0_risk_treat": 0.0,
+        "insertion_rate": 0.0,
+        "c_unfulfilled_rate": 0.0,
+        "n_fw_waited": 0
+      },
+      "medium_peak": {
+        "c_speedup_mean": -4.107730634379818,
+        "b_eta0_risk_treat": 0.058823529411764705,
+        "insertion_rate": 0.045454545454545456,
+        "c_unfulfilled_rate": 0.0,
+        "n_fw_waited": 5
+      },
+      "high_peak": {
+        "c_speedup_mean": -0.46364977458891493,
+        "b_eta0_risk_treat": 0.2235294117647059,
+        "insertion_rate": 0.045454545454545456,
+        "c_unfulfilled_rate": 0.0,
+        "n_fw_waited": 7
+      }
+    },
+    {
+      "pred_min_load": 2.0,
+      "low_offpeak": {
+        "c_speedup_mean": 0.34946842849899157,
+        "b_eta0_risk_treat": 0.0,
+        "insertion_rate": 0.0,
+        "c_unfulfilled_rate": 0.0,
+        "n_fw_waited": 0
+      },
+      "medium_peak": {
+        "c_speedup_mean": -0.29960454291024924,
+        "b_eta0_risk_treat": 0.11764705882352941,
+        "insertion_rate": 0.09090909090909091,
+        "c_unfulfilled_rate": 0.5,
+        "n_fw_waited": 1
+      },
+      "high_peak": {
+        "c_speedup_mean": 1.5262776904073578,
+        "b_eta0_risk_treat": 0.2235294117647059,
+        "insertion_rate": 0.045454545454545456,
+        "c_unfulfilled_rate": 0.0,
+        "n_fw_waited": 4
+      }
+    }
+  ],
+  "seed_stability": {
+    "by_seed": {
+      "20260909": {
+        "c_speedup_mean": 10.182638827267533,
+        "b_eta0_risk_treat": 0.09411764705882353,
+        "n_fw_waited": 11
+      },
+      "20260910": {
+        "c_speedup_mean": -1.417944101958677,
+        "b_eta0_risk_treat": 0.03508771929824561,
+        "n_fw_waited": 1
+      },
+      "20260911": {
+        "c_speedup_mean": -4.243406962607888,
+        "b_eta0_risk_treat": 0.02857142857142857,
+        "n_fw_waited": 5
+      }
+    },
+    "speedup_median": -1.417944101958677,
+    "speedup_all_positive": false,
+    "risk_median": 0.03508771929824561,
+    "risk_all_below_r23": true
+  },
+  "medium_peak_threshold": {
+    "1.0": {
+      "c_speedup_mean": -2.181486967023565,
+      "b_eta0_risk_treat": 0.047058823529411764,
+      "insertion_rate": 0.045454545454545456,
+      "n_fw_waited": 8
+    },
+    "2.0": {
+      "c_speedup_mean": -0.29960454291024924,
+      "b_eta0_risk_treat": 0.11764705882352941,
+      "insertion_rate": 0.09090909090909091,
+      "n_fw_waited": 1
+    }
+  }
+}

@@ -749,3 +749,29 @@
 ### Required correction
 - 无需修正。提速 seed 敏感与低载代价如实记录；"负载感知预测器"
   （低载关闭）列入 R25 候选。
+
+## Review of P-20260923-r25
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 三条边界记录，`docs/r25-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS。**等价锚点 A** pred_min_load=inf vs R24(False) vs
+  R23(stop_eps=0)（3 seed × 6 情景逐订单等价）；**等价锚点 B**
+  pred_min_load=0 vs R24(True)（3 seed × 6 情景逐订单）；**负载指标
+  语义**（online=0→inf；2 骑手各 1 腿→1.0）；**数据完整**（6 情景，
+  CSV 一致）；**主结果可复算**（low_offpeak 未兑现 0/fw 0；high_peak
+  与 R24 逐值一致）。
+- 对抗：阈值扫描（0/0.5/1.0/1.5/2.0：1.0 甜点，1.5/2.0 伤高载）；
+  3-seed 稳定性（B 风险 0.094/0.035/0.029 全低于 R23 基线 0.387 /
+  提速仅 1/3 正）；medium_peak 阈值对比（1.0 vs 2.0）。
+
+### Decisive issues
+- 负载感知精确修掉 R24 低载代价（未兑现 100%→0、恢复 R23）而保留
+  高载收益（与 R24 逐值一致）——"低载关、高载开"语义验证成立；
+- B 风险稳健下降（3-seed 全低于 R23 基线）继承 R24；
+- 提速正效应仍 seed 敏感（继承 R24，R25 不改变，如实记录）。
+
+### Required correction
+- 无需修正。负载指标是"在途/在线"静态代理；更细粒度负载或需求前瞻
+  预测器列入 R26 候选。

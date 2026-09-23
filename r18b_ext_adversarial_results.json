@@ -1,0 +1,81 @@
+{
+  "model_spec_id": "r18b-ext-cross-graph-robustness-1.0 (adversarial)",
+  "subsample_robustness": [
+    {
+      "n_graphs": 8,
+      "radial_lt_rgg": 8,
+      "radial_lt_rgg_rate": 1.0,
+      "radial_lt_grid": 8,
+      "radial_lt_grid_rate": 1.0,
+      "grid_worst": 5,
+      "grid_worst_rate": 0.625
+    },
+    {
+      "n_graphs": 16,
+      "radial_lt_rgg": 16,
+      "radial_lt_rgg_rate": 1.0,
+      "radial_lt_grid": 16,
+      "radial_lt_grid_rate": 1.0,
+      "grid_worst": 11,
+      "grid_worst_rate": 0.6875
+    },
+    {
+      "n_graphs": 24,
+      "radial_lt_rgg": 23,
+      "radial_lt_rgg_rate": 0.9583333333333334,
+      "radial_lt_grid": 24,
+      "radial_lt_grid_rate": 1.0,
+      "grid_worst": 19,
+      "grid_worst_rate": 0.7916666666666666
+    }
+  ],
+  "pairwise_margin": {
+    "n_pairs": 24,
+    "margin_median": 0.38833992094861663,
+    "margin_min": -0.0792490118577075,
+    "margin_p25": 0.2928508384819064,
+    "margin_p75": 0.4335807050092765,
+    "margin_max": 0.5333333333333332,
+    "n_positive_margin": 23
+  },
+  "counterexamples": {
+    "counterexamples": [
+      20260016
+    ],
+    "graph_20260016": {
+      "rgg_nodes": 18,
+      "rgg_edges": 30,
+      "radial_nodes": 25,
+      "radial_edges": 64,
+      "rgg_risk": 0.29347826086956524,
+      "radial_risk": 0.37272727272727274
+    }
+  },
+  "medium_peak": {
+    "scenario": "medium_peak",
+    "n_pairs": 24,
+    "radial_lt_rgg": 21,
+    "radial_lt_rgg_rate": 0.875,
+    "radial_lt_grid": 24,
+    "radial_lt_grid_rate": 1.0,
+    "per_topo_median": {
+      "rgg": 0.28312084257206205,
+      "grid": 0.42592592592592593,
+      "radial": 0.0761904761904762
+    }
+  },
+  "metric_variant_eta": {
+    "scenario": "high_peak",
+    "metric": "b_risk_eta_treat (行级重算)",
+    "n_graphs": 12,
+    "radial_lt_rgg": 12,
+    "radial_lt_rgg_rate": 1.0,
+    "radial_lt_grid": 12,
+    "radial_lt_grid_rate": 1.0,
+    "per_topo_median": {
+      "rgg": 0.32235621521335805,
+      "grid": 0.34239130434782605,
+      "radial": 0.01818181818181818
+    }
+  }
+}

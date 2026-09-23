@@ -701,3 +701,31 @@ r23_results.json、r23_adversarial_results.json/csv。
 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
 `docs/r23-editorial-decision.md`）。
 **Depends on:** P-20260917-r22（骑手接受行为）、P-20260917-r15（事件触发重估，混沌来源）
+
+## [P-20260923-r18b-ext] 跨图稳健性（R18B-ext，R18 补测）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成路网域 × 24 图实例）
+**Claim:** **R18 的跨图结论稳健成立**——high_peak 下 radial 的 B 风险
+在 23/24 图（96%）低于 rgg、24/24 图（100%）低于 grid；grid 在
+19/24 图（79%）为最高；平台利润三拓扑全部 24 图全负（median：
+radial -35.7 vs rgg -288 vs grid -320）。稳健性经子样本（8/16/24 图
+100%/100%/96%）、口径变体（eta 行级重算 12/12）、次级情景
+（medium_peak 21/24、24/24）、反例图定位（唯一反例 20260016 为
+rgg 最优 × radial 最差极端组合）多重检验。"枢纽是稳定器、radial
+压 B 风险、grid 最差"从单图现象升级为跨图稳健结论。
+**Method and evidence:** `r18b_ext.py`（SHA-256
+`B02F2A76442CA1DB0693B1B22BD58F85639573CFA1921935A96AEC328F8544B9`，
+LF 规范化）；图注入 `r18._G = generate_street_network(topo,
+graph_seed)`，等价锚点 rgg/1047512493 == R18 主运行（3 seed × 6
+情景逐订单）；复现 `python .\r18b_ext_reproduction_review.py`
+（等价锚点 + 汇总可复算 + 图注入换图 + 数据完整 + 稳健率可复算）；
+对抗 `python .\r18b_ext_adversarial_sweep.py`（子样本/领先幅度/
+反例图/medium_peak/eta 口径变体）。
+**Observed results:** 3 拓扑 × 24 图 × 6 情景 = 432 行，齐备于
+r18b_ext_results.json/csv、r18b_ext_adversarial_results.json。
+**Analysis and limits:** 图 seed [S]；结论限合成路网域内各图实例；
+协议塌缩（R13-B）继承——本版本补测跨图，不修复派生协议。裁决
+`ACCEPT-FEASIBLE`（限定句 + 两条边界记录，
+`docs/r18b-ext-editorial-decision.md`）。
+**Depends on:** P-20260917-r18（真实街网拓扑，R18B-ext 是其跨图补测）

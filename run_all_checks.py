@@ -40,6 +40,7 @@ SELF_CHECKS = [
     "r21_surge_capacity.py",
     "r22_rider_income.py",
     "r23_matching_timing.py",
+    "r18b_ext.py",
 ]
 
 REVIEWS = [
@@ -69,6 +70,7 @@ REVIEWS = [
     ["r21_reproduction_review.py", "r21_surge_capacity.py"],
     ["r22_reproduction_review.py", "r22_rider_income.py"],
     ["r23_reproduction_review.py", "r23_matching_timing.py"],
+    ["r18b_ext_reproduction_review.py"],
 ]
 
 

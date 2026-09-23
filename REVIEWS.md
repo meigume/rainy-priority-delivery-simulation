@@ -691,3 +691,34 @@
 
 ### Required correction
 - 无需修正。前瞻性等待与预测器列入后续。
+
+## Review of P-20260923-r18b-ext
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 两条边界记录，`docs/r18b-ext-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS。**等价锚点** rgg/1047512493 vs R18 主运行（3 seed × 6
+  情景逐订单等价：delivered_at/eta/eta0/rider/reject_reason/inserted/
+  wait_insert/insert_attempts/assigned_at/cancelled + 7 个 summary
+  指标）；**跨图汇总可复算**（per_graph → median/p25/p75/range/sign
+  与交付一致）；**图注入换图**（前 4 图 seed 生成不同图签名）；
+  **数据完整**（3 拓扑 × 24 图 × 6 情景，CSV 433 行一致）；
+  **稳健率可复算**（radial<rgg 23/24、radial<grid 24/24、grid 最高
+  19/24）。
+- 对抗：子样本稳健性（8/16/24 图 100%/100%/96%、100%/100%/100%）；
+  逐图领先幅度（radial 相对 rgg 的 B 风险差 median 0.388，23/24 正向）；
+  反例图定位（graph_seed=20260016 = rgg 最低 × radial 最高极端组合）；
+  medium_peak（radial<rgg 21/24、radial<grid 24/24）；eta 口径变体
+  （独立重跑 + 行级重算，12/12、12/12）。
+
+### Decisive issues
+- R18 的跨图结论（radial 压 B 风险、grid 最差、枢纽是稳定器）
+  经受住了 24 图 × 3 拓扑 × 6 情景扫描，从单图现象升级为跨图稳健；
+- 平台利润三拓扑全负（24/24 图）——"付费优先不赚钱"跨图稳健；
+- 边界如实记录：grid 最高率 79% 而非 100%、rgg 有 1/24 反例图、
+  C 提速符号混合（部分图负提速）。
+
+### Required correction
+- 无需修正。协议塌缩（R13-B）继承：本版本补测跨图，不修复派生协议；
+  真实城市（混合拓扑）未测，列入后续。

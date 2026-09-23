@@ -78,6 +78,7 @@ R16(T=0)==R13、R16(elig=False)==R15、R17(P>=T)==R16、R18(topo=rgg)==R17、R19
 
 ## Supporting publications
 
+- [P-20260923-report-r0-r27] — 综合研究报告（R0–R27 证据链综述，`docs/RESEARCH_REPORT.md`）
 - [P-20260923-r27] — 剩余时间加权负载（medium_peak 收益；3-seed 敏感，当前支撑）
 - [P-20260923-r26] — 需求前瞻负载预测（大世界 high_offpeak 收益；配置敏感，当前支撑）
 - [P-20260923-r25] — 负载感知预测器（低载代价消除；高载收益保留，当前支撑）

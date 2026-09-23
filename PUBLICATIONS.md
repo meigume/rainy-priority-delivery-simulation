@@ -843,3 +843,22 @@ csv、r27_results_count.json（== R26 基线）、r27_adversarial_results.json�
 裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
 `docs/r27-editorial-decision.md`）。
 **Depends on:** P-20260923-r26（需求前瞻负载预测，R27 是其负载权重改进）
+
+## [P-20260923-report-r0-r27] 综合研究报告（R0–R27 合成）
+
+**Status:** reviewed（综合卡片，`docs/RESEARCH_REPORT.md`）
+**Claim type:** synthesis（合成域内证据链的综合叙述）
+**Claim:** 合成域内雨天付费优先被两个独立维度证据否决——平台结构性
+不赚钱（R12：全部 fee/弹性扫描下利润几乎处处为负，根因补偿结构失衡）
+与高价值顾客在最需要时流失（R17：取消率 70–97% 跨 seed 稳定，high_
+peak 取消的 C 预测提速 +52.3 分钟）；现实结构（R18-R22：路网/拓扑/
+需求/供给/骑手）系统性让机制更难而非更易；匹配时机线（R23-R27）唯一
+可稳健声明的是前瞻等待降低 B 风险（R24：high_peak -11.3pp 跨 3 seed；
+R25 修掉低载代价；R26/R27 配置/seed 敏感），提速收益始终 seed 敏感。
+28 版本链的价值在把"不可行"钉成可复现、可审查、可交接的证据。
+**Method and evidence:** 综合 `docs/RESEARCH_REPORT.md`（L1 卡片，
+导航至 28 份 `docs/<ver>-editorial-decision.md` + `versions/<ver>/`）；
+全部结论 [O] 带证据标签；全量验证 `run_all_checks.py`（62 项）应全绿。
+**Analysis and limits:** 全部 [S] 参数 + [O] 观察；单图实例（协议塌缩
+继承）；禁止 causal，不构成真实平台主张。
+**Depends on:** P-20260923-r27（最新版本）+ P-20260923-r18b-ext（跨图稳健）等全部 P-* 条目

@@ -54,6 +54,9 @@ R15(T=0)==R13 等）、证据标签 [F]/[A]/[S]/[O] 永不悬浮、失败案例
 > `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md` / `docs/r19-editorial-decision.md` / `docs/r20-editorial-decision.md` / `docs/r21-editorial-decision.md` / `docs/r22-editorial-decision.md` / `docs/r23-editorial-decision.md` / `docs/r18b-ext-editorial-decision.md` / `docs/r24-editorial-decision.md` / `docs/r25-editorial-decision.md` / `docs/r26-editorial-decision.md` / `docs/r27-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
+>
+> **综合研究报告**：R0–R27 完整证据链的叙述性综述见
+> `docs/RESEARCH_REPORT.md`（L1 综合卡片，导航至各版本裁决与归档）。
 
 ## R23：匹配时机规则（自适应停止是"用性能换稳定"，还输了）
 

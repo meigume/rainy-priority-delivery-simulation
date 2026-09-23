@@ -803,3 +803,33 @@
 ### Required correction
 - 无需修正。需求前瞻收益配置敏感如实记录；后续需大世界跨 seed 钉稳
   或换数据驱动预测器。
+
+## Review of P-20260923-r27
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r27-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS。**锚点 A** pred_min_load=inf 且 load_lookahead=0 vs
+  R24(False) vs R23（3 seed × 6 情景逐订单）；**锚点 B** pred_min_load=0
+  vs R24(True)（3 seed × 6 情景逐订单）；**锚点 C** weight_mode="count"
+  且 load_lookahead=0 vs R25（3 seed × 6 情景逐订单）；**负载指标**
+  （count=在途/在线；time=剩余时间/在线；两模式不同）；**数据完整**
+  （6 情景，CSV 一致）；**主结果可复算**（time 与 count 有差异；
+  medium_peak 改善）。
+- 对抗：全情景差异面（medium_peak Δ=+2.93、low_offpeak Δ=+2.24、
+  low_peak Δ=-0.86）；3-seed 稳定性（medium_peak deltas=[+2.93,-1.64,
+  +1.9] 不全优；high_offpeak 无稳定改善）；阈值敏感性（time 跨阈值
+  优于 count）；前瞻交互（time 与需求前瞻叠加不抵消）。
+
+### Decisive issues
+- 剩余时间加权负载在 medium_peak/low_offpeak 有真实收益（跨阈值/
+  跨前瞻稳健）；
+- 3-seed 下提速 1/3 变差、high_offpeak/low_peak 有代价——负载度量
+  是情景依赖的权衡；
+- 确认 R23-R27 系统模式：B 风险维度稳健、提速维度 seed 敏感（负载
+  度量改进都没能打破）。
+
+### Required correction
+- 无需修正。提速 seed 敏感如实记录；后续需跨 seed 钉稳或换数据驱动
+  预测器。

@@ -1,0 +1,199 @@
+{
+  "model_spec_id": "r27-time-weighted-load-1.0 (adversarial)",
+  "full_diff": {
+    "low_offpeak": {
+      "speedup_time": 2.2914470977854293,
+      "speedup_count": 0.05114608040755897,
+      "speedup_delta": 2.2403010173778704,
+      "risk_time": 0.0,
+      "risk_count": 0.0,
+      "risk_delta": 0.0,
+      "fw_waited_time": 3,
+      "fw_waited_count": 1,
+      "profit_delta": 0.0
+    },
+    "low_peak": {
+      "speedup_time": -0.734977055735613,
+      "speedup_count": 0.12137494027851513,
+      "speedup_delta": -0.8563519960141281,
+      "risk_time": 0.03529411764705882,
+      "risk_count": 0.023529411764705882,
+      "risk_delta": 0.011764705882352941,
+      "fw_waited_time": 10,
+      "fw_waited_count": 10,
+      "profit_delta": -2.0886181569648956
+    },
+    "medium_offpeak": {
+      "speedup_time": -1.6086826732741173,
+      "speedup_count": -1.8360265721387161,
+      "speedup_delta": 0.22734389886459883,
+      "risk_time": 0.019230769230769232,
+      "risk_count": 0.019230769230769232,
+      "risk_delta": 0.0,
+      "fw_waited_time": 3,
+      "fw_waited_count": 2,
+      "profit_delta": 0.0
+    },
+    "medium_peak": {
+      "speedup_time": 1.1736831814632012,
+      "speedup_count": -1.7560827492372653,
+      "speedup_delta": 2.9297659307004666,
+      "risk_time": 0.03529411764705882,
+      "risk_count": 0.058823529411764705,
+      "risk_delta": -0.023529411764705882,
+      "fw_waited_time": 12,
+      "fw_waited_count": 10,
+      "profit_delta": -20.495352610201515
+    },
+    "high_offpeak": {
+      "speedup_time": 0.0,
+      "speedup_count": -0.07168066937117601,
+      "speedup_delta": 0.07168066937117601,
+      "risk_time": 0.038461538461538464,
+      "risk_count": 0.038461538461538464,
+      "risk_delta": 0.0,
+      "fw_waited_time": 3,
+      "fw_waited_count": 1,
+      "profit_delta": 0.0
+    },
+    "high_peak": {
+      "speedup_time": 5.947380455874388,
+      "speedup_count": 5.947380455874388,
+      "speedup_delta": 0.0,
+      "risk_time": 0.15294117647058825,
+      "risk_count": 0.15294117647058825,
+      "risk_delta": 0.0,
+      "fw_waited_time": 14,
+      "fw_waited_count": 14,
+      "profit_delta": 0.0
+    }
+  },
+  "seed_stability": {
+    "medium_peak": {
+      "20260909": {
+        "speedup_time": 1.1736831814632012,
+        "speedup_count": -1.7560827492372653,
+        "delta": 2.9297659307004666,
+        "risk_time": 0.03529411764705882,
+        "risk_count": 0.058823529411764705
+      },
+      "20260910": {
+        "speedup_time": -0.6199021771591728,
+        "speedup_count": 1.017277582729635,
+        "delta": -1.6371797598888078,
+        "risk_time": 0.07017543859649122,
+        "risk_count": 0.07017543859649122
+      },
+      "20260911": {
+        "speedup_time": 3.0668541694743077,
+        "speedup_count": 1.1706558961247524,
+        "delta": 1.8961982733495553,
+        "risk_time": 0.014285714285714285,
+        "risk_count": 0.02857142857142857
+      },
+      "_summary": {
+        "time_median": 1.1736831814632012,
+        "count_median": 1.017277582729635,
+        "time_all_better": false,
+        "deltas": [
+          2.9297659307004666,
+          -1.6371797598888078,
+          1.8961982733495553
+        ]
+      }
+    },
+    "high_offpeak": {
+      "20260909": {
+        "speedup_time": -1.6086826732741173,
+        "speedup_count": -1.8360265721387161,
+        "delta": 0.22734389886459883,
+        "risk_time": 0.019230769230769232,
+        "risk_count": 0.019230769230769232
+      },
+      "20260910": {
+        "speedup_time": 0.07164875036008311,
+        "speedup_count": 0.37016164020346487,
+        "delta": -0.29851288984338176,
+        "risk_time": 0.04878048780487805,
+        "risk_count": 0.024390243902439025
+      },
+      "20260911": {
+        "speedup_time": -3.334013267164277,
+        "speedup_count": -1.5997049555933955,
+        "delta": -1.7343083115708815,
+        "risk_time": 0.022222222222222223,
+        "risk_count": 0.022222222222222223
+      },
+      "_summary": {
+        "time_median": -1.6086826732741173,
+        "count_median": -1.5997049555933955,
+        "time_all_better": false,
+        "deltas": [
+          0.22734389886459883,
+          -0.29851288984338176,
+          -1.7343083115708815
+        ]
+      }
+    }
+  },
+  "threshold_scan": [
+    {
+      "pred_min_load": 0.5,
+      "speedup_time": 0.4109893146035972,
+      "speedup_count": 0.4109893146035972,
+      "delta": 0.0,
+      "fw_time": 13,
+      "fw_count": 13
+    },
+    {
+      "pred_min_load": 1.0,
+      "speedup_time": 1.1736831814632012,
+      "speedup_count": -1.7560827492372653,
+      "delta": 2.9297659307004666,
+      "fw_time": 12,
+      "fw_count": 10
+    },
+    {
+      "pred_min_load": 1.5,
+      "speedup_time": -1.9623860987275037,
+      "speedup_count": -3.1166412444348826,
+      "delta": 1.1542551457073789,
+      "fw_time": 12,
+      "fw_count": 6
+    }
+  ],
+  "lookahead_interaction": [
+    {
+      "load_lookahead": 0.0,
+      "speedup_time": 1.1736831814632012,
+      "speedup_count": -2.181486967023565,
+      "delta": 3.355170148486766,
+      "fw_time": 12,
+      "fw_count": 8
+    },
+    {
+      "load_lookahead": 3.0,
+      "speedup_time": 1.1736831814632012,
+      "speedup_count": -1.7560827492372653,
+      "delta": 2.9297659307004666,
+      "fw_time": 12,
+      "fw_count": 10
+    },
+    {
+      "load_lookahead": 6.0,
+      "speedup_time": 1.1736831814632012,
+      "speedup_count": -1.7560827492372653,
+      "delta": 2.9297659307004666,
+      "fw_time": 12,
+      "fw_count": 10
+    },
+    {
+      "load_lookahead": 12.0,
+      "speedup_time": 1.1736831814632012,
+      "speedup_count": -2.93997772106909,
+      "delta": 4.113660902532291,
+      "fw_time": 12,
+      "fw_count": 10
+    }
+  ]
+}

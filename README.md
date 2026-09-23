@@ -44,14 +44,14 @@ R15(T=0)==R13 等）、证据标签 [F]/[A]/[S]/[O] 永不悬浮、失败案例
 > **历史版本**。其裁决 `REVISE-UNDETERMINED` 保持为历史记录（见
 > `docs/v1-editorial-decision.md`）；V1 的代码与结果未改动，但其候选点不构成
 > 空间插单可行性证据。**研究蓝图 R0–R7 已全部完成，优化阶段进行中
-> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为、R23 匹配时机规则、R18B-ext 跨图稳健性、R24 前瞻性等待、R25 负载感知预测器、R26 需求前瞻负载预测）**：R0 确定性几何、R1 随机路况、R2 平台
+> （R8 动态 ETA、R9 备餐时间、R10 需求/供给弹性、R11 合单、R12 定价、R13 路网、R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为、R23 匹配时机规则、R18B-ext 跨图稳健性、R24 前瞻性等待、R25 负载感知预测器、R26 需求前瞻负载预测、R27 剩余时间加权负载）**：R0 确定性几何、R1 随机路况、R2 平台
 > 选择、R3 MC 预测、R4 空间系统流、V5 可行域边界图、V4 统计钉稳、
 > R6 骑手负担与拒绝权、R7 报酬与制度、R8 动态 ETA、R9 备餐时间、
 > R10 需求/供给弹性、R11 合单机制、R12 价格内生化、R13 路网、
-> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为、R23 匹配时机规则、R18B-ext 跨图稳健性、R24 前瞻性等待、R25 负载感知预测器、R26 需求前瞻负载预测
+> R13-B 路网临界性重读、R14 插入窗口、R15 事件触发重估、R16 进池资格、R17 顾客耐心、R18 真实街网拓扑、R19 日内双峰需求、R20 供给日内波动、R21 峰期临时运力、R22 骑手接受行为、R23 匹配时机规则、R18B-ext 跨图稳健性、R24 前瞻性等待、R25 负载感知预测器、R26 需求前瞻负载预测、R27 剩余时间加权负载
 > （裁决均 `ACCEPT-FEASIBLE` 限定句，`docs/r13-editorial-decision.md` /
 > `docs/r13b-editorial-decision.md` / `docs/r14-editorial-decision.md` /
-> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md` / `docs/r19-editorial-decision.md` / `docs/r20-editorial-decision.md` / `docs/r21-editorial-decision.md` / `docs/r22-editorial-decision.md` / `docs/r23-editorial-decision.md` / `docs/r18b-ext-editorial-decision.md` / `docs/r24-editorial-decision.md` / `docs/r25-editorial-decision.md` / `docs/r26-editorial-decision.md`），
+> `docs/r15-editorial-decision.md` / `docs/r16-editorial-decision.md` / `docs/r17-editorial-decision.md` / `docs/r18-editorial-decision.md` / `docs/r19-editorial-decision.md` / `docs/r20-editorial-decision.md` / `docs/r21-editorial-decision.md` / `docs/r22-editorial-decision.md` / `docs/r23-editorial-decision.md` / `docs/r18b-ext-editorial-decision.md` / `docs/r24-editorial-decision.md` / `docs/r25-editorial-decision.md` / `docs/r26-editorial-decision.md` / `docs/r27-editorial-decision.md`），
 > 外加 V2 随机 + 选择的空间单元（`docs/v2-editorial-decision.md`）。
 > 研究登记表：`PUBLICATIONS.md` / `REVIEWS.md` / `CURRENT_SOLUTION.md`。
 
@@ -137,6 +137,30 @@ python r26_future_load.py --csv r26_results.csv --json r26_results.json
 python r26_future_load.py --load-lookahead 0 --json r26_results_la0.json
 python r26_reproduction_review.py
 python r26_adversarial_sweep.py
+```
+
+## R27：剩余时间加权负载（负载从"数订单"改为"算剩余时间"）
+
+R25/R26 的负载是"在途订单数/在线骑手"——把每个在途订单当一样重。
+但两个骑手：一个刚出发（剩余时间长）、一个马上送完（剩余时间短），
+在途数相同、真实忙碌度完全不同。R27 把负载改为**按骑手剩余时间
+加权**：`load = Σ(在线骑手 legs 剩余配送时间) / 在线骑手`（weight_
+mode="time"；"count" 退化为在途/在线 == R25/R26 原样，weight_mode=
+"count" 且 load_lookahead=0 == R25 逐订单等价，复现审查强制检查）。
+结果：**medium_peak/low_offpeak 有真实收益**（大世界 medium_peak
+提速 +0.79 → +1.74、B 风险 0.024 → 0.012；low_offpeak 提速 -1.78 →
+-1.01）——time 负载区分"刚出发 vs 马上送完"的骑手，预测器开关更准；
+**跨阈值/跨前瞻稳健**（对抗下 medium_peak 的 time 优势在所有阈值与
+前瞻成立）；**但 3-seed 下提速 1/3 变差、high_offpeak/low_peak 有
+代价**（high_offpeak 抵消 R26 需求前瞻收益、low_peak 变差）。确认
+R23-R27 系统模式：**B 风险维度稳健、提速维度 seed 敏感**。
+
+```powershell
+python r27_time_weighted.py --self-check
+python r27_time_weighted.py --csv r27_results.csv --json r27_results.json
+python r27_time_weighted.py --weight-mode count --json r27_results_count.json
+python r27_reproduction_review.py
+python r27_adversarial_sweep.py
 ```
 
 ## R22：骑手接受行为（会为钱拒绝吗——默认不会，时薪 60 元以上全拒）

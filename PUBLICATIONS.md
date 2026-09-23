@@ -814,3 +814,32 @@ r26_results_la0.json（== R25 基线）、r26_adversarial_results.json。
 裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
 `docs/r26-editorial-decision.md`）。
 **Depends on:** P-20260923-r25（负载感知预测器，R26 是其需求前瞻扩展）
+
+## [P-20260923-r27] 剩余时间加权负载（R27，优化阶段第二十版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 权重模式）
+**Claim:** **剩余时间加权负载在 medium_peak/low_offpeak 有真实收益**
+——大世界 medium_peak 提速 +0.79 → +1.74（+0.95）、B 风险 0.024 →
+0.012（-1.2pp）、系统总时长 -0.34 → -1.28；low_offpeak 提速 -1.78 →
+-1.01（+0.77）——time 负载区分"刚出发 vs 马上送完"的骑手，预测器
+开关更准；**跨阈值/跨前瞻稳健**（对抗小世界下 medium_peak 的 time
+优势在所有阈值 0.5/1.0/1.5 与所有前瞻 0/3/6/12 成立）；**但 3-seed
+下提速 1/3 变差、high_offpeak/low_peak 有代价**（medium_peak deltas=
+[+2.93,-1.64,+1.9]；high_offpeak 提速 +0.86 → -1.37 抵消 R26 需求前瞻
+收益；low_peak -1.10 → -2.05）——负载度量是情景依赖的权衡。
+**Method and evidence:** `r27_time_weighted.py`（SHA-256
+`65C2B503F24B0B2D110222B5DE5B851ED98A170FCA46719DAB46506418FCF89D`，
+LF 规范化）；等价锚点 weight_mode="count" 且 load_lookahead=0 ==
+R25、min_load=0==R24(True)、min_load=inf 且 la=0==R24(False)==R23（3
+seed × 6 情景逐订单）；复现 `python .\r27_reproduction_review.py`
+（三锚点 + 负载指标 + 数据完整 + 主结果可复算）；对抗 `python
+.\r27_adversarial_sweep.py`（全情景差异面 + 3-seed 稳定 + 阈值敏感 +
+前瞻交互）。
+**Observed results:** 6 情景 time/count 对比齐备于 r27_results.json/
+csv、r27_results_count.json（== R26 基线）、r27_adversarial_results.json。
+**Analysis and limits:** 权重模式/阈值/前瞻 [S]；radial 单图实例
+（协议塌缩继承）；确认 R23-R27 系统模式：B 风险稳健、提速 seed 敏感。
+裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
+`docs/r27-editorial-decision.md`）。
+**Depends on:** P-20260923-r26（需求前瞻负载预测，R27 是其负载权重改进）

@@ -4,3 +4,12 @@ __pycache__/
 .env
 .priority-sim-*.tmp
 .adversarial-sweep-*.tmp
+
+# ============ 版本工作副本（不追踪，versions/ 是唯一权威） ============
+# 根目录的 r{数字}*.py / v{数字}*.py 是开发工作副本（run_all_checks.py 依赖它们
+# 在根目录运行 self-check 与复现审查）；每个版本的完整交付物已归档在
+# versions/<ver>/ 下（代码+结果+文档）。Git 只追踪 versions/ 里的版本文件，
+# 根目录工作副本不提交，避免 GitHub 文件列表冗余。
+# 注意：用 [rv][0-9]* 精确匹配版本命名（r0_.., r12_.., v2_..），避免误伤
+# run_all_checks.py（以 run 开头）等顶层工具脚本。
+/[rv][0-9]*.py

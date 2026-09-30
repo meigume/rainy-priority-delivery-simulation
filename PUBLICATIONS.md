@@ -862,3 +862,31 @@ R25 修掉低载代价；R26/R27 配置/seed 敏感），提速收益始终 seed
 **Analysis and limits:** 全部 [S] 参数 + [O] 观察；单图实例（协议塌缩
 继承）；禁止 causal，不构成真实平台主张。
 **Depends on:** P-20260923-r27（最新版本）+ P-20260923-r18b-ext（跨图稳健）等全部 P-* 条目
+
+## [P-20260930-r28] 负载阈值优化（R28，优化阶段第二十一版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 阈值/α）
+**Claim:** **P13 部分成立**——（1）弱版本成立：负载阈值确实影响结果，最优
+阈值随情景变（medium_peak 提速 θ*=1.0 但利润 θ*=1.25、low_peak 提速
+θ*=1.5、high_peak 对阈值完全免疫=恒开）；R25 的固定 1.0 是简化；（2）强
+版本未获支持：medium_peak 的 θ=1.0 只在 1/3 seed 优于邻域（0.75/1.25），
+2/3 seed 与 0.75 不可区分——"1.0 显著次优"不成立，R25 默认在多数 seed
+合理；（3）**state 模式负结果**：状态依赖阈值（在线骑手占比作状态）在
+6 情景 × 3 seed 整场零差异——供给侧占比不是有效状态变量。
+**Method and evidence:** `r28_threshold_opt.py`（SHA-256
+`80051DC01D45F4A32D4F38C62F76A2F95C41EF3BA2EF7BA2F52445AB25610A44`，
+LF 规范化）；等价锚点 threshold_mode="fixed" 且 pred_min_load=1.0 == R27、
+min_load=0==R24(True)、min_load=inf 且 la=0==R24(False)==R23（3 seed × 6
+情景逐订单）；复现 `python .\r28_reproduction_review.py`（三锚点 + θ_eff
+语义 + P13 扫描可复算 + 数据完整）；对抗 `python .\r28_adversarial_sweep.py`
+（阈值分辨力 + high_peak 免疫 + state 差异面）。
+**Observed results:** r28_results.json/csv（== R27 逐值一致）、
+r28_threshold_scan.json（θ∈{0..2.0} 扫描）、r28_adversarial_results.json。
+**Analysis and limits:** 阈值/α [S]；radial 单图实例（协议塌缩继承）；
+提速/利润最优阈值冲突（1.0 vs 1.25）暗示单阈值无法同时优化两目标，
+P8（动态补偿）可能是更本质的杠杆。开发期修正：state 初版用 L_now 作
+状态与判据恒等，改用在线骑手占比并抽成 `_effective_threshold` 纯函数。
+裁决 `ACCEPT-FEASIBLE`（限定句 + 三条边界记录，
+`docs/r28-editorial-decision.md`）。
+**Depends on:** P-20260923-r27（剩余时间加权负载，R28 是其阈值优化）

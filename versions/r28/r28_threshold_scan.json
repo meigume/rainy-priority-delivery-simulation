@@ -1,0 +1,236 @@
+{
+  "scan": [
+    {
+      "pred_min_load": 0.0,
+      "by_scenario": {
+        "low_peak": {
+          "speedup_mean": 0.33860523322245484,
+          "risk_mean": 0.02346061231510148,
+          "profit_mean": -4.269781906937375,
+          "insert_mean": 0.034759358288770054,
+          "fw_waited_mean": 9,
+          "delta_mean": -0.6916331649074614
+        },
+        "medium_peak": {
+          "speedup_mean": 0.952647102306244,
+          "risk_mean": 0.039918423509754775,
+          "profit_mean": -5.9680782510047266,
+          "insert_mean": 0.06951871657754011,
+          "fw_waited_mean": 10,
+          "delta_mean": -1.5258051256855965
+        },
+        "high_peak": {
+          "speedup_mean": 0.33720558074924006,
+          "risk_mean": 0.06635215489704654,
+          "profit_mean": -3.3333333333333335,
+          "insert_mean": 0.0,
+          "fw_waited_mean": 12,
+          "delta_mean": -3.6840037209825325
+        }
+      }
+    },
+    {
+      "pred_min_load": 0.25,
+      "by_scenario": {
+        "low_peak": {
+          "speedup_mean": 0.33860523322245484,
+          "risk_mean": 0.02346061231510148,
+          "profit_mean": -4.269781906937375,
+          "insert_mean": 0.034759358288770054,
+          "fw_waited_mean": 9,
+          "delta_mean": -0.6916331649074614
+        },
+        "medium_peak": {
+          "speedup_mean": 0.952647102306244,
+          "risk_mean": 0.039918423509754775,
+          "profit_mean": -5.9680782510047266,
+          "insert_mean": 0.06951871657754011,
+          "fw_waited_mean": 10,
+          "delta_mean": -1.5258051256855965
+        },
+        "high_peak": {
+          "speedup_mean": 0.33720558074924006,
+          "risk_mean": 0.06635215489704654,
+          "profit_mean": -3.3333333333333335,
+          "insert_mean": 0.0,
+          "fw_waited_mean": 12,
+          "delta_mean": -3.6840037209825325
+        }
+      }
+    },
+    {
+      "pred_min_load": 0.5,
+      "by_scenario": {
+        "low_peak": {
+          "speedup_mean": 0.33860523322245484,
+          "risk_mean": 0.02346061231510148,
+          "profit_mean": -4.269781906937375,
+          "insert_mean": 0.034759358288770054,
+          "fw_waited_mean": 9,
+          "delta_mean": -0.6916331649074614
+        },
+        "medium_peak": {
+          "speedup_mean": 0.952647102306244,
+          "risk_mean": 0.039918423509754775,
+          "profit_mean": -5.9680782510047266,
+          "insert_mean": 0.06951871657754011,
+          "fw_waited_mean": 10,
+          "delta_mean": -1.5258051256855965
+        },
+        "high_peak": {
+          "speedup_mean": 0.33720558074924006,
+          "risk_mean": 0.06635215489704654,
+          "profit_mean": -3.3333333333333335,
+          "insert_mean": 0.0,
+          "fw_waited_mean": 12,
+          "delta_mean": -3.6840037209825325
+        }
+      }
+    },
+    {
+      "pred_min_load": 0.75,
+      "by_scenario": {
+        "low_peak": {
+          "speedup_mean": 0.33860523322245484,
+          "risk_mean": 0.02346061231510148,
+          "profit_mean": -4.269781906937375,
+          "insert_mean": 0.034759358288770054,
+          "fw_waited_mean": 9,
+          "delta_mean": -0.6916331649074614
+        },
+        "medium_peak": {
+          "speedup_mean": 0.952647102306244,
+          "risk_mean": 0.039918423509754775,
+          "profit_mean": -5.9680782510047266,
+          "insert_mean": 0.06951871657754011,
+          "fw_waited_mean": 10,
+          "delta_mean": -1.5258051256855965
+        },
+        "high_peak": {
+          "speedup_mean": 0.33720558074924006,
+          "risk_mean": 0.06635215489704654,
+          "profit_mean": -3.3333333333333335,
+          "insert_mean": 0.0,
+          "fw_waited_mean": 12,
+          "delta_mean": -3.6840037209825325
+        }
+      }
+    },
+    {
+      "pred_min_load": 1.0,
+      "by_scenario": {
+        "low_peak": {
+          "speedup_mean": 0.33860523322245484,
+          "risk_mean": 0.02346061231510148,
+          "profit_mean": -4.269781906937375,
+          "insert_mean": 0.034759358288770054,
+          "fw_waited_mean": 9,
+          "delta_mean": -0.6916331649074614
+        },
+        "medium_peak": {
+          "speedup_mean": 1.2068783912594454,
+          "risk_mean": 0.039918423509754775,
+          "profit_mean": -9.30141158433806,
+          "insert_mean": 0.06951871657754011,
+          "fw_waited_mean": 9.666666666666666,
+          "delta_mean": -1.488862274815384
+        },
+        "high_peak": {
+          "speedup_mean": 0.33720558074924006,
+          "risk_mean": 0.06635215489704654,
+          "profit_mean": -3.3333333333333335,
+          "insert_mean": 0.0,
+          "fw_waited_mean": 12,
+          "delta_mean": -3.6840037209825325
+        }
+      }
+    },
+    {
+      "pred_min_load": 1.25,
+      "by_scenario": {
+        "low_peak": {
+          "speedup_mean": 0.28419673343916485,
+          "risk_mean": 0.029308565531475747,
+          "profit_mean": -4.269781906937375,
+          "insert_mean": 0.034759358288770054,
+          "fw_waited_mean": 8.666666666666666,
+          "delta_mean": -0.8066182865945007
+        },
+        "medium_peak": {
+          "speedup_mean": 0.25373787413124216,
+          "risk_mean": 0.053609513981031004,
+          "profit_mean": -1.8941917908209203,
+          "insert_mean": 0.054367201426024955,
+          "fw_waited_mean": 10.333333333333334,
+          "delta_mean": -1.1247306424857015
+        },
+        "high_peak": {
+          "speedup_mean": 0.33720558074924006,
+          "risk_mean": 0.06635215489704654,
+          "profit_mean": -3.3333333333333335,
+          "insert_mean": 0.0,
+          "fw_waited_mean": 12,
+          "delta_mean": -3.6840037209825325
+        }
+      }
+    },
+    {
+      "pred_min_load": 1.5,
+      "by_scenario": {
+        "low_peak": {
+          "speedup_mean": 0.5471654586457947,
+          "risk_mean": 0.029308565531475747,
+          "profit_mean": -4.269781906937375,
+          "insert_mean": 0.034759358288770054,
+          "fw_waited_mean": 8,
+          "delta_mean": -0.8526526880508799
+        },
+        "medium_peak": {
+          "speedup_mean": 0.2750604383721649,
+          "risk_mean": 0.053609513981031004,
+          "profit_mean": -1.8941917908209203,
+          "insert_mean": 0.054367201426024955,
+          "fw_waited_mean": 10,
+          "delta_mean": -1.1269751229321148
+        },
+        "high_peak": {
+          "speedup_mean": 0.33720558074924006,
+          "risk_mean": 0.06635215489704654,
+          "profit_mean": -3.3333333333333335,
+          "insert_mean": 0.0,
+          "fw_waited_mean": 12,
+          "delta_mean": -3.6840037209825325
+        }
+      }
+    },
+    {
+      "pred_min_load": 2.0,
+      "by_scenario": {
+        "low_peak": {
+          "speedup_mean": 0.05879445873129981,
+          "risk_mean": 0.02346061231510148,
+          "profit_mean": -0.936448573604042,
+          "insert_mean": 0.034759358288770054,
+          "fw_waited_mean": 6.666666666666667,
+          "delta_mean": -0.844101141611071
+        },
+        "medium_peak": {
+          "speedup_mean": 0.9353973393144223,
+          "risk_mean": 0.040827559093812964,
+          "profit_mean": -4.5290432704757215,
+          "insert_mean": 0.07397504456327986,
+          "fw_waited_mean": 8.666666666666666,
+          "delta_mean": -1.2883298390419775
+        },
+        "high_peak": {
+          "speedup_mean": 0.33720558074924006,
+          "risk_mean": 0.06635215489704654,
+          "profit_mean": -3.3333333333333335,
+          "insert_mean": 0.0,
+          "fw_waited_mean": 12,
+          "delta_mean": -3.6840037209825325
+        }
+      }
+    }
+  ]
+}

@@ -833,3 +833,29 @@
 ### Required correction
 - 无需修正。提速 seed 敏感如实记录；后续需跨 seed 钉稳或换数据驱动
   预测器。
+
+## Review of P-20260930-r28
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 三条边界记录，`docs/r28-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS。**锚点 A** pred_min_load=inf 且 load_lookahead=0 vs R24(False)
+  vs R23（3 seed × 6 情景逐订单）；**锚点 B** pred_min_load=0 vs R24(True)
+  （3 seed × 6 情景逐订单）；**锚点 E** threshold_mode="fixed" 且
+  pred_min_load=1.0 vs R27（3 seed × 6 情景逐订单）；**_effective_threshold
+  语义**（fixed/state/α 正确）；**P13 扫描可复算**（medium_peak θ*=1.0、
+  low_peak θ*=1.5、high_peak 免疫）；**数据完整**（6 情景，CSV 一致）。
+- 对抗：阈值分辨力（θ=1.0 只在 1/3 seed 优于邻域）；high_peak 免疫
+  （3 seed 逐 seed 唯一提速值）；state vs fixed 差异面（6 情景 × 3 seed
+  全零差异=负结果确认）。
+
+### Decisive issues
+- P13 弱版本成立（阈值影响结果、最优随情景变）、强版本未获支持
+  （1.0 非显著次优）；
+- state 模式（在线骑手占比）本域内整场零差异——负结果如实记录；
+- 提速/利润最优阈值冲突（1.0 vs 1.25）暗示单阈值无法同时优化两目标。
+
+### Required correction
+- 无需修正。P13 部分成立与 state 负结果如实记录；P8（动态补偿）列为
+  下一步最可能翻盘的杠杆。

@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.3390/electronics8070768",
+    "rcs": 0,
+    "reasoning": "IoT/cloud-computing survey for healthcare. No connection to food delivery, priority pricing, or OR/game/control-theory service models.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.comnet.2021.107930",
+    "rcs": 0,
+    "reasoning": "6G semantic/goal-oriented communication paper. Unrelated to delivery dispatch, queueing, or pricing theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.phycom.2015.10.006",
+    "rcs": 0,
+    "reasoning": "5G mobile-communication survey; abstract missing but title clearly telecom, off-topic to delivery service models.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1002/ejhf.1922",
+    "rcs": 0,
+    "reasoning": "Cardiogenic shock cardiology position statement. Entirely medical, no relation to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2019.2934998",
+    "rcs": 0,
+    "reasoning": "Smart-city drones/IoT survey. No delivery, queueing, pricing, or game/control theory content.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1136/thoraxjnl-2015-208209",
+    "rcs": 0,
+    "reasoning": "Respiratory ventilation clinical guideline. Medical topic, completely off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2019.2942390",
+    "rcs": 0,
+    "reasoning": "ML for 5G/B5G wireless networks. Mentions reinforcement learning only in a telecom context; unrelated to delivery dispatch models.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2017.2702013",
+    "rcs": 0,
+    "reasoning": "Fog-computing/IoE architecture position paper. No relation to delivery priority pricing or OR/game/control service theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1161/cir.0000000000001201",
+    "rcs": 0,
+    "reasoning": "AHA AI-in-heart-disease scientific statement. Cardiovascular medicine, off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/comst.2022.3158270",
+    "rcs": 0,
+    "reasoning": "Network-slicing management survey for industrial IoT. Telecom resource management, unrelated to food-delivery priority or pricing models.",
+    "flag": null
+  }
+]

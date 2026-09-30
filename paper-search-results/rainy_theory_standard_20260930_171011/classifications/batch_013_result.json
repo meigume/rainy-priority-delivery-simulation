@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1007/s40860-020-00111-4",
+    "rcs": 0,
+    "reasoning": "Survey of location-based services for COVID-19 contact tracing and privacy; no connection to delivery optimization, priority pricing, queueing, or game theory. Completely off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1186/s12544-022-00560-3",
+    "rcs": 3,
+    "reasoning": "OR survey of electrified demand-responsive transport (dynamic optimization, fleet sizing, charging planning). Related transportation-OR domain but a different sub-area — no delivery priority pricing, queueing, or game-theoretic mechanisms.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.jsis.2023.101791",
+    "rcs": 2,
+    "reasoning": "Empty abstract; title indicates an IS conceptual paper on platform theorizing via service-dominant logic, not mechanism design or a model usable in simulation. Only superficial platform keyword overlap.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1287/mnsc.2020.3756",
+    "rcs": 6,
+    "reasoning": "Management Science paper on dynamic pricing, mechanism design, and service prioritization for platforms with stochastic demand and strategic customers — directly relevant framework for paid-priority delivery. Solid recent method; moderate citations, not landmark.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2208.12645",
+    "rcs": 0,
+    "reasoning": "Analysis of EU AI Act regulatory diffusion (Brussels Effect); no relation to delivery operations, control theory, or game theory. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3389/fpsyg.2025.1589318",
+    "rcs": 0,
+    "reasoning": "SEM study of GenAI adoption intentions; nothing about delivery logistics, pricing, queueing, or control. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1787/9789264271036-11-en",
+    "rcs": 0,
+    "reasoning": "OECD chapter on technology-diffusion institutions for manufacturing; no modeling relevant to delivery priority or pricing. Superficial 'incentive' keyword only.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/su16219371",
+    "rcs": 1,
+    "reasoning": "Feasibility assessment of smart mobility in Kinshasa; urban transport/congestion domain only, no theoretical model for priority delivery or pricing. Keyword-level overlap at most.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/su15075671",
+    "rcs": 0,
+    "reasoning": "Legal/policy analysis of autonomous vehicles within China's carbon neutrality framework; unrelated to delivery optimization or pricing theory. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/electronics13040775",
+    "rcs": 4,
+    "reasoning": "RL-based dynamic ride-hailing matching optimizing platform revenue, waiting time, and fairness, with weather listed as a constraint. Covers dynamic dispatch in two-sided platforms but is an applied algorithm, not a reusable theoretical framework.",
+    "flag": null
+  }
+]

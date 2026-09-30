@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1016/j.trc.2024.104625",
+    "rcs": 5,
+    "reasoning": "Builds a theoretical dynamic-dispatch model (DVDPHC) with holding costs for stochastic time-sensitive demands and solves it via ADP-NN with simulation — a usable OR building block for dispatch under urgency. But no priority pricing, no game theory, and ambulance context rather than food delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s00291-026-00847-0",
+    "rcs": 4,
+    "reasoning": "Stochastic-dynamic dial-a-ride model with insertion/reoptimization, acceptance-probability, and service-level steering — relevant dynamic-routing framework. Ridepooling context, no pricing or incentive/priority design, so related but not core to paid-priority delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/a18090536",
+    "rcs": 3,
+    "reasoning": "MILP + RL hyper-heuristic for time-varying multi-trip vehicle routing; mostly an algorithmic/metaheuristic solution paper. Touches dynamic routing but lacks priority pricing, weather, or theoretical model focus central to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.32920/ryerson.14647785.v1",
+    "rcs": 6,
+    "reasoning": "Thesis combining dynamic dial-a-ride routing with non-myopic pricing based on optimal tolling of queues under a multi-server queueing approximation — directly joins OR queueing theory with pricing, a strong template for priority service pricing models. Not food-delivery-specific and no game-theoretic mechanism design, so below foundational.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2207.00885",
+    "rcs": 4,
+    "reasoning": "Formulates dispatch-timing under stochastic/dynamic parcel arrivals as an RL/MDP problem with value-function approximation and simulation — relevant dynamic stochastic-optimization model. E-commerce carrier context, no pricing or priority, and solution is algorithm-centric.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/su18094225",
+    "rcs": 3,
+    "reasoning": "Food delivery with weather as an input, but purely empirical machine-learning delivery-time prediction (regression/GBM/XGBoost) — an empirical case study, not a theoretical model. No priority pricing, control, or game theory, so only tangentially aligned with the theory-then-simulate goal.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/automation7020061",
+    "rcs": 2,
+    "reasoning": "Systematic review of electric-vehicle optimization problems (routing, charging, scheduling). Different domain from food delivery; touches OR formulations but not service-system pricing, priority, or the query's theoretical pillars.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.63125/7a4h2916",
+    "rcs": 2,
+    "reasoning": "Broad, high-level empirical study of adaptive machine learning across transportation/energy/grid/industry with regression tests. Mentions transportation optimization but no delivery platform, pricing, or theoretical model — largely off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2411.00728",
+    "rcs": 2,
+    "reasoning": "Multi-agent DQN scheduling of internal logistics vehicles in smart manufacturing. Different sub-area (factory logistics) with no delivery platform, pricing, or priority design; only marginally related to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.52326/jss.utm.2024.7(3).03",
+    "rcs": 2,
+    "reasoning": "Conceptual models for real-time traffic-flow management and decision-making in ITS. Different sub-area (traffic management) with no delivery, pricing, or game/control theory content relevant to the query.",
+    "flag": null
+  }
+]

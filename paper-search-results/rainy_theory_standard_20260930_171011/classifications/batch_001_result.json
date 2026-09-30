@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.3390/app15179803",
+    "rcs": 2,
+    "reasoning": "UAV–ground vehicle delivery review for emergency response; delivery domain but no priority pricing, weather economics, or OR/game/control models. Only incidental overlap (adverse weather mentioned as a challenge).",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.tre.2024.103787",
+    "rcs": 3,
+    "reasoning": "OR-perspective literature review on alternative delivery points (parcel lockers) in last-mile delivery. Related delivery/OR domain but a different sub-area; no prioritization, pricing, or theoretical models for paid-priority service.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.trc.2024.104801",
+    "rcs": 4,
+    "reasoning": "Abstract empty; title indicates online dial-a-ride scheduling via approximate dynamic programming under uncertainty — a plausible stochastic-dispatch building block. No food-delivery/priority/weather specificity, so capped below core.",
+    "flag": "abstract_unavailable"
+  },
+  {
+    "paper_id": "10.1016/j.ejor.2024.11.028",
+    "rcs": 7,
+    "reasoning": "Models stochastic scheduling/routing in online meal delivery as an MDP, analyzes structural properties of the optimal policy, and gives fleet-size bounds — a direct OR/MDP framework for the simulation. Not seminal, so 7 not 8+.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/math13233782",
+    "rcs": 4,
+    "reasoning": "Survey of VRP under uncertainty (demand and travel-time variability, dynamic VRP, RL). Covers the routing-under-uncertainty dimension usable for rain effects, but no pricing, priority, or meal-delivery focus.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.sysarc.2019.02.009",
+    "rcs": 0,
+    "reasoning": "Fog/edge computing survey; no connection to delivery, pricing, or any OR/game/control theory for the query. Off-topic despite high citation count.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.ijpe.2020.107899",
+    "rcs": 2,
+    "reasoning": "Abstract empty; title is a green VRP review. Routing is a query-adjacent OR topic but emissions-focused, unrelated to paid priority or weather; capped by missing abstract.",
+    "flag": "abstract_unavailable"
+  },
+  {
+    "paper_id": "10.1109/access.2016.2614689",
+    "rcs": 0,
+    "reasoning": "Survey of PHEV charging schemes in smart grids; no relevance to food delivery, prioritization, or the requested theory families. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.cie.2018.04.037",
+    "rcs": 2,
+    "reasoning": "Abstract empty; UAV routing/trajectory optimization taxonomic review. Only tangentially in delivery logistics; no priority, pricing, or game/control theory; capped by missing abstract.",
+    "flag": "abstract_unavailable"
+  },
+  {
+    "paper_id": "10.1515/math-2017-0029",
+    "rcs": 3,
+    "reasoning": "Reviews metaheuristic+ML hybrids for optimization with dynamic inputs — related OR methodology but not queueing/MDP/game/control theory and no delivery-priority context. Background reference at most.",
+    "flag": null
+  }
+]

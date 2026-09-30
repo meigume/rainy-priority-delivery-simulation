@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1109/access.2020.2990961",
+    "rcs": 0,
+    "reasoning": "Survey of smart port ICT/IoT infrastructure, greenhouse-gas reduction and energy efficiency. No connection to food delivery, queueing, pricing, or game/control theory. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.phycom.2015.10.007",
+    "rcs": 0,
+    "reasoning": "Title concerns SDN/NFV-enabled satellite communications networks; abstract empty. Domain (satellite telecoms) has no relation to delivery dispatch or priority pricing. Off-topic.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1183/13993003.01519-2020",
+    "rcs": 0,
+    "reasoning": "European Respiratory Society clinical statement on thoracic ultrasound for pulmonologists. Purely medical; unrelated to delivery operations or any query framework.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.rineng.2024.102647",
+    "rcs": 0,
+    "reasoning": "Cybersecurity strategies for smart-grid resilience against cyber-attacks. Power-system security is unrelated to paid-priority food delivery modeling.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1145/3486221",
+    "rcs": 0,
+    "reasoning": "Survey of orchestration in fog computing (resource management at network edge). Computing-paradigm topic with no delivery/queueing/pricing relevance.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/tkde.2020.3014246",
+    "rcs": 0,
+    "reasoning": "Differential privacy applied to AI (fairness, security, ML). Privacy mechanism domain; no overlap with delivery priority, OR, or game theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1186/s13613-017-0260-y",
+    "rcs": 0,
+    "reasoning": "Conference report on acute kidney injury in the ICU and renal replacement therapy. Clinical medicine, entirely off-topic for delivery modeling.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s10916-019-1362-x",
+    "rcs": 1,
+    "reasoning": "Title mentions patient 'prioritisation' (keyword overlap) but is about remote-health monitoring for chronic diseases; abstract empty. Different domain, only superficial keyword match.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1016/j.scitotenv.2021.146279",
+    "rcs": 0,
+    "reasoning": "Network-DEA efficiency analysis of drinking-water/sanitation investment vs waterborne disease hospitalizations in Brazil. Public-health infrastructure, unrelated to delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2020.2969980",
+    "rcs": 0,
+    "reasoning": "Survey of ultra-dense networks and 5G enabling technologies with management algorithms. Wireless networking; no relevance to delivery dispatch or priority pricing.",
+    "flag": null
+  }
+]

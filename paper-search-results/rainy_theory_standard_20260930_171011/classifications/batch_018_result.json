@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.51459/jostir.2026.2.1.0236",
+    "rcs": 0,
+    "reasoning": "EV adoption review in Nigeria (technology, economics, policy); no relation to delivery dispatch, priority pricing, or queueing/game/control theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1287/msom.2024.0774",
+    "rcs": 7,
+    "reasoning": "Combines matching queueing theory with strategic incentives and mechanism design for platform dispatch; directly reusable framework for modeling paid-priority delivery under strategic agent behavior. Recent, well-scoped, would be cited.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.4018/joeuc.406688",
+    "rcs": 4,
+    "reasoning": "RL-based dynamic pricing for ride-hailing with incentive compatibility and fairness constraints; relevant but algorithmic rather than analytical theory, only partially covers the pricing dimension.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7140345755",
+    "rcs": 5,
+    "reasoning": "Ride-hailing dispatch policy (NED vs ED) combining optimization model, discrete-event simulation, and macroscopic equilibrium; useful building block for dispatch/simulation but not priority pricing or game-theory core.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.2172/3023194",
+    "rcs": 0,
+    "reasoning": "US DoD mission risks from global advanced energy adoption; unrelated to delivery platform operations, pricing, or queueing theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s42524-026-5116-4",
+    "rcs": 1,
+    "reasoning": "Urban transport spatial-equity framework for autonomous mobility; mentions ride-hailing only in passing, substance unrelated to priority pricing or queueing models.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7131759158",
+    "rcs": 0,
+    "reasoning": "Socio-technical thesis on EV transition and charging infrastructure in Ankara; unrelated to delivery dispatch or pricing theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/978-981-95-5037-1",
+    "rcs": 3,
+    "reasoning": "Detects discriminatory pricing in the digital economy from an antitrust/legal perspective; related domain (platform pricing) but a different sub-area with no reusable OR/game-theory model.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/978-981-96-8233-1_1",
+    "rcs": 0,
+    "reasoning": "Overview of China's NEV industry development; no relation to food delivery dispatch or pricing theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.36128/xrt8py74",
+    "rcs": 0,
+    "reasoning": "malformed entry: missing title, garbled non-academic abstract",
+    "flag": "parse_failed_uncertain"
+  }
+]

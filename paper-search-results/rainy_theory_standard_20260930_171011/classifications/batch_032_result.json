@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.48550/arxiv.2608.21608",
+    "rcs": 7,
+    "reasoning": "Direct hit on the query's game-theory + queueing dimensions: rational queueing game between strategic customers and provider over join-or-balk at a Markovian queue, analyzing revenue and social welfare. A usable theoretical building block for priority pricing in service systems; recent, so no citation penalty.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.32996/jefas.2026.8.8.13",
+    "rcs": 0,
+    "reasoning": "Title concerns private clinic integration in Oman hospitals; abstract is about private-equity tech acquisitions — mismatched metadata, and neither relates to delivery, queueing, game theory, or priority pricing. Completely off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.15672/hujms.1834447",
+    "rcs": 3,
+    "reasoning": "Queueing-theory model (retrial/working-vacation Markovian queue with impatience) is in the OR dimension but a different sub-area — no priority pricing, strategic customers, or service economics. Background building block at best.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2608.19147",
+    "rcs": 0,
+    "reasoning": "Distributed LLM inference pipeline parallelism on Intel AI PCs; nothing to do with food delivery, service systems, queueing, game theory, or priority pricing. No relation to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.55670/fpll.fuen.5.3.2",
+    "rcs": 2,
+    "reasoning": "Uses stochastic optimization (MILP) with transactive control, matching a listed OR method, but applied to microgrid EV charging — a very different domain from delivery service systems. Methodological echo only.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2608.14877",
+    "rcs": 1,
+    "reasoning": "Mentions reinforcement learning / control keywords but surveys DRL for 6G radio access networks; substance unrelated to food delivery, pricing, or queueing economics.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.4108/eetiot.13349",
+    "rcs": 1,
+    "reasoning": "Uses Lyapunov drift-plus-penalty control and queue bounds — control keyword overlap — but solely for LLM serving scheduling across clouds. Off-topic for delivery priority pricing.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2608.11477",
+    "rcs": 3,
+    "reasoning": "Two-stage stochastic program for UAV logistics capacity planning with Benders decomposition — delivery logistics OR under uncertainty, but about airspace corridor reservation, not platform priority pricing or rainy conditions. Related domain, different sub-area.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2608.09820",
+    "rcs": 0,
+    "reasoning": "Computer-systems cache provisioning to hit SLO hit-rates; no connection to delivery, service economics, queueing, or priority pricing. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1371/journal.pone.0354702",
+    "rcs": 0,
+    "reasoning": "Tourist perceptions of heritage villages via social media sentiment analysis; empirical tourism study with no theoretical model relevant to delivery priority or service systems. Off-topic.",
+    "flag": null
+  }
+]

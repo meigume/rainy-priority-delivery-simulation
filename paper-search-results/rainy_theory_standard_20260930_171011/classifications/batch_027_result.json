@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1038/s41598-021-98851-7",
+    "rcs": 3,
+    "reasoning": "Healthcare appointment scheduling with fairness/FCFS priority solved via WOA/NSGA-II metaheuristics. Shares a scheduling-plus-priority theme but in a hospital setting with heuristic search, not the queueing/MDP/game/control frameworks relevant to delivery platforms.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/en16041609",
+    "rcs": 0,
+    "reasoning": "Review of optimal energy management in commercial buildings; no connection to service operations, priority pricing, or delivery systems.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/jsac.2018.2869958",
+    "rcs": 2,
+    "reasoning": "Two-stage stochastic optimization for NFV network resource allocation under uncertainty. Stochastic-optimization technique overlaps, but the telecom-network domain is unrelated to delivery service systems or platform economics.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/electronics8050540",
+    "rcs": 2,
+    "reasoning": "Survey of congestion control in V2V/VANET communication. Only the 'congestion control' concept overlaps; it targets network-protocol design, not congestion in service/delivery systems.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/tsc.2015.2477836",
+    "rcs": 3,
+    "reasoning": "Game-theoretic Generalized Nash Equilibria for SaaS/IaaS cloud service provisioning with cost/revenue and penalties. Game theory plus service-resource allocation, but in cloud infrastructure, not two-sided platforms or priority-pricing/mechanism design for delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/su10124503",
+    "rcs": 0,
+    "reasoning": "Hedonic/GIS study of public-facility accessibility on housing prices in Xi'an; completely unrelated to delivery operations, queueing, or pricing theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/tsc.2021.3052139",
+    "rcs": 2,
+    "reasoning": "Resource provisioning/allocation algorithms for FaaS edge-clouds under latency deadlines. Resource-optimization theme only; edge-computing domain is far from delivery service systems and platform models.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2020.2967626",
+    "rcs": 3,
+    "reasoning": "Survey of slice admission-control strategies and optimization in 5G networks. 'Admission control' matches a query dimension, but the telecom network-slicing setting differs from service-system admission/priority control for delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1111/poms.12796",
+    "rcs": 6,
+    "reasoning": "Queueing-theory model with random capacity, impatient customers, and staffing/compensation/announcement controls in a service system — a directly usable OR framework for congestion and abandonment. Strong but 66 citations, so not a 7-level landmark.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1287/opre.2017.1695",
+    "rcs": 6,
+    "reasoning": "MDP formulation plus heuristic policies and simulation for dynamic resource allocation under congestion — a directly usable OR/simulation framework for dispatch under uncertain demand. Solid but 66 citations, so not a 7-level landmark.",
+    "flag": null
+  }
+]

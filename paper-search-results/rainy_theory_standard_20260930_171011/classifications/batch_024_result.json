@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1109/access.2021.3054833",
+    "rcs": 0,
+    "reasoning": "6G telecom ecosystem survey covering use cases and KPIs; no connection to delivery logistics, priority pricing, or OR/game/control theory for service systems. Completely off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1080/17517575.2020.1812005",
+    "rcs": 0,
+    "reasoning": "Systematic review of big data analytics in healthcare; unrelated to food delivery, queueing theory, or priority-pricing models. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/comst.2019.2897800",
+    "rcs": 0,
+    "reasoning": "Survey of 5G URLLC physical/MAC-layer techniques; telecom reliability/latency engineering, not service-system queueing or pricing theory. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.dcan.2015.02.001",
+    "rcs": 0,
+    "reasoning": "Review of M2M massive access challenges in wireless cellular networks; no relevance to delivery dispatch or priority-pricing theory. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1161/str.0000000000000114",
+    "rcs": 0,
+    "reasoning": "AHA/ASA scientific statement on telemedicine quality in stroke care; medical quality metrics, unrelated to OR/game/control theory for delivery. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/comst.2017.2694140",
+    "rcs": 1,
+    "reasoning": "Survey of prediction and optimization methods for mobile networking; mentions optimization keywords but substance is network-condition forecasting, not service operations or pricing. Only superficial keyword overlap.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.ejor.2015.02.035",
+    "rcs": 3,
+    "reasoning": "EJOR survey of inequity/fairness-aware OR optimization; fairness in resource allocation is tangentially related to priority-pricing equity trade-offs, but abstract is missing so relevance is uncertain. Related domain, different sub-area.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1109/access.2020.3034136",
+    "rcs": 0,
+    "reasoning": "Survey of multi-access edge computing architecture and resource optimization in telecom; no link to delivery or priority pricing. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2020.3010271",
+    "rcs": 0,
+    "reasoning": "Review of URLLC within massive machine-type communications for 5G; radio resource allocation context, unrelated to food-delivery queueing or pricing models. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2020.2984269",
+    "rcs": 0,
+    "reasoning": "Taxonomy and review of nanotechnology, nanobiosensors, and IoNT for healthcare; no relation to delivery logistics or theoretical OR/game/control models. Off-topic.",
+    "flag": null
+  }
+]

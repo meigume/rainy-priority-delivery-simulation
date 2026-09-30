@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.4070/kcj.2018.0339",
+    "rcs": 0,
+    "reasoning": "Cardiology guideline on atrial fibrillation management; no relation to queueing, pricing, or game-theoretic service-system models in the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1038/sj.bdj.2015.561",
+    "rcs": 0,
+    "reasoning": "Abstract empty; title concerns climate-change health policy, unrelated to priority-priced delivery modeling. Scored off-topic and flagged for uncertainty.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1186/s12913-019-4627-7",
+    "rcs": 2,
+    "reasoning": "Systematic review of system-dynamics and agent-based models for health systems; touches simulation methodology but in a healthcare domain far from delivery queueing/pricing theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/tits.2015.2513071",
+    "rcs": 4,
+    "reasoning": "OR model combining MILP scheduling with bilevel admission control for an AV transit fleet; usable admission-control/dispatch framework but no pricing, priority, or game theory and a different application.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1108/jmtm-02-2016-0025",
+    "rcs": 0,
+    "reasoning": "AHP-based selection of spare parts for additive manufacturing in service logistics; unrelated to priority-priced delivery service-system modeling.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1287/opre.2021.2165",
+    "rcs": 6,
+    "reasoning": "Operations Research framework for near-optimal pricing and control policies in shared vehicle systems via Markovian steady-state models; directly usable as a pricing/dispatch modeling building block, though not priority-specific.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s11134-018-9577-y",
+    "rcs": 4,
+    "reasoning": "Queueing Systems survey of delay-announcement/waiting-time information sharing in service systems; relevant queueing-theory background but the topic is delay information, not priority pricing or mechanism design.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1287/msom.2019.0817",
+    "rcs": 2,
+    "reasoning": "Review of analytical healthcare-operations modeling in M&SOM; same service-operations modeling discipline but healthcare focus, not delivery priority pricing.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/tsg.2019.2938960",
+    "rcs": 7,
+    "reasoning": "Designs priority-differentiated pricing and routing with incentive-compatible truthful revelation in a service network; directly hits mechanism design, priority pricing, and congestion-control dimensions, well-cited (>100).",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2022.3160738",
+    "rcs": 1,
+    "reasoning": "Edge-computing service-placement survey; 'service'/'scheduling' keywords only, substance is cloud infrastructure, unrelated to delivery priority modeling.",
+    "flag": null
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1109/ojits.2023.3334393",
+    "rcs": 2,
+    "reasoning": "ML review for shared mobility (car/bike/ride-sharing) decision support; no theory models, pricing, or food delivery. Different application domain from paid-priority delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/math12010028",
+    "rcs": 6,
+    "reasoning": "Directly covers stochastic dynamic vehicle routing under uncertainty—the OR framework for dynamic dispatch with stochastic travel times/demand, a building block for the rain simulation. Recent survey, not foundational.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1080/21680566.2023.2179461",
+    "rcs": 5,
+    "reasoning": "Bibliometric review of RL for transportation planning/operation/control; RL connects to MDP-based dispatch but is broad and method-oriented, not core theory for priority pricing.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.trb.2022.05.012",
+    "rcs": 4,
+    "reasoning": "Queueing-theoretic exact analysis and approximations matches the OR queueing pillar, but the domain is container terminals, far from food delivery. Abstract missing caps score.",
+    "flag": "abstract_unavailable"
+  },
+  {
+    "paper_id": "10.1147/jrd.2019.2960356",
+    "rcs": 2,
+    "reasoning": "OR modeling for disaster/emergency management; different context (disasters vs. rainy-day delivery) and no pricing or service-system theory. Tangential background only.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s11042-024-18763-2",
+    "rcs": 0,
+    "reasoning": "Cloud video encoding review; no connection to delivery, pricing, queueing, or game/control theory. No apparent relation to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "W2566109941",
+    "rcs": 3,
+    "reasoning": "OR techniques applied to bike-sharing rebalancing; same OR toolbox but a different service system with no theory novelty relevant to priority pricing or rain.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/s23010499",
+    "rcs": 3,
+    "reasoning": "VANET/smart-city optimization with metaheuristics and simheuristics; touches last-mile delivery and simulation but lacks queueing/pricing/mechanism-design theory for this query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2020.3035440",
+    "rcs": 1,
+    "reasoning": "Generic editorial on big-data intelligent transportation; mentions ITS broadly but offers no theory models relevant to delivery priority pricing. Only keyword-level overlap.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.ejor.2024.12.040",
+    "rcs": 2,
+    "reasoning": "Healthcare OR survey; OR methodology (queueing/simulation) overlaps but the application domain is unrelated to food delivery. Abstract missing caps score.",
+    "flag": "abstract_unavailable"
+  }
+]

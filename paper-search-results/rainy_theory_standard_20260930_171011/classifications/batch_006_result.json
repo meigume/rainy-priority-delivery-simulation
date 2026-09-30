@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.20944/preprints202206.0134.v1",
+    "rcs": 0,
+    "reasoning": "Industry 4.0 smart-factory review; no delivery, pricing, queueing, or game-theory content. No apparent relation to paid-priority food delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s11135-021-01282-9",
+    "rcs": 1,
+    "reasoning": "Abstract missing; title shows an empirical ABM case study of shared public-transport traffic/safety in Casablanca, unrelated to paid-priority delivery mechanisms. Scored on title only, capped low.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.3390/su18052191",
+    "rcs": 1,
+    "reasoning": "Smart-grid control and charging optimization for wireless micromobility charging lanes; mentions control/optimization keywords but substance is power-electronics infrastructure, not delivery or priority pricing.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.trip.2025.101808",
+    "rcs": 5,
+    "reasoning": "Comprehensive 2010-2025 VRP classification review — directly useful OR taxonomy for dispatch/delivery modeling with uncertainty and solution methods, but no priority pricing, queueing, or game-theory angle. Related but not core.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/su17093973",
+    "rcs": 3,
+    "reasoning": "General discrete-event simulation tutorial with free software, applied to manufacturing/maintenance/logistics; simulation methodology is relevant to the user's workflow but the domain and lack of delivery/pricing theory keep it tangential.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2201.12639",
+    "rcs": 3,
+    "reasoning": "Review of shared-ride mobility operations with walking legs; related on-demand mobility dispatch domain but a different sub-area with no priority pricing, weather, or game-theory mechanism relevant to paid-priority food delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1155/2022/9120129",
+    "rcs": 6,
+    "reasoning": "Bi-level (Stackelberg) optimization model for ride-sourcing spatial pricing with endogenous supply/demand and DiDi validation — directly hits the platform-pricing/game-theory building block for priority pricing, though not weather or food-delivery specific. Would be cited.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/smartcities9020040",
+    "rcs": 4,
+    "reasoning": "Broad ride-hailing review covering pricing among ten AI/policy areas; relevant domain but a survey, not a theoretical model for priority pricing or dispatch, so only one query dimension is touched.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2206.14340",
+    "rcs": 5,
+    "reasoning": "Queueing-optimization (M/G/K) network model with MILP reformulation for emergency drone delivery — a usable OR/queueing modeling framework for delivery dispatch, but applied to medical overdose response with no priority pricing, so related but not core.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/math13152533",
+    "rcs": 4,
+    "reasoning": "Mathematical scheduling model minimizing truck waiting times with dynamic rescheduling at cross-docking terminals; OR scheduling building block in last-mile logistics but not food delivery, priority, or pricing, so only one dimension is covered.",
+    "flag": null
+  }
+]

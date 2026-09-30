@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1038/s41598-026-69441-2",
+    "rcs": 2,
+    "reasoning": "SLA-priority queueing and dynamic control for wireless edge resource slicing; different domain (wireless networks), no delivery/service-operations substance. Tangentially relevant only via priority/queueing concepts.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s10791-026-10515-0",
+    "rcs": 0,
+    "reasoning": "Systematic review of AI data systems (query optimization, cloud/HPC orchestration, MLOps, RAG). No connection to priority service systems, queueing theory, pricing, or delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.22247/ijcna/2026/37",
+    "rcs": 1,
+    "reasoning": "Review of RL-based resource allocation in wireless networks (spectrum/power/scheduling). Only keyword overlap (RL, QoS, resource allocation); substance is wireless networking, not service-system modeling.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2608.23986",
+    "rcs": 4,
+    "reasoning": "Theory paper modeling inference congestion with queueing, retry-inflated arrivals, throttling (admission control) and class-based shadow pricing; OR/control frameworks transferable to priority service systems, but application domain is LLM inference.",
+    "flag": "recent_unindexed"
+  },
+  {
+    "paper_id": "10.5281/zenodo.22084806",
+    "rcs": 2,
+    "reasoning": "Empirical price-of-anarchy measurement for LLM inference fleets; touches coupled games and admission control but is systems measurement in a domain far from delivery service.",
+    "flag": "recent_unindexed"
+  },
+  {
+    "paper_id": "10.1177/10591478261476256",
+    "rcs": 6,
+    "reasoning": "MDP + Whittle index policy for dynamic routing/dispatch of service teams under stochastic travel and service times; directly usable OR framework for delivery dispatch simulation. Rigorous indexability, asymptotic optimality; recent POM paper.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2608.22222",
+    "rcs": 4,
+    "reasoning": "Truthful mechanism combining admission control, deadline scheduling, and critical-payment pricing under capacity constraints; covers mechanism-design dimension of the query, but domain is satellite ground stations.",
+    "flag": "recent_unindexed"
+  },
+  {
+    "paper_id": "10.1016/j.rineng.2026.112583",
+    "rcs": 0,
+    "reasoning": "Review of power-system stability under high renewable penetration in Pakistan. No relation to service systems, queueing, priority pricing, or delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2608.20698",
+    "rcs": 3,
+    "reasoning": "Game-theoretic market design on priority transparency and admission incentives in school choice; related domain (mechanism design) but a different sub-area from priority pricing in service systems.",
+    "flag": "recent_unindexed"
+  },
+  {
+    "paper_id": "10.48550/arxiv.2608.20819",
+    "rcs": 4,
+    "reasoning": "Dynamic pricing as an overload/admission-control mechanism under capacity; directly matches the dynamic-pricing and congestion dimensions, but the application is edge computing rather than delivery.",
+    "flag": "recent_unindexed"
+  }
+]

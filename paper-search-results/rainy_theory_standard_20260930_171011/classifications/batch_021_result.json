@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.32422/cjir.60.3",
+    "rcs": 0,
+    "reasoning": "Malformed entry: missing title. Abstract concerns Ukrainian refugee grassroots aid in Poland/Czech Republic, wholly unrelated to delivery modeling.",
+    "flag": "parse_failed_uncertain"
+  },
+  {
+    "paper_id": "10.71781/33968",
+    "rcs": 2,
+    "reasoning": "Chinese food delivery gig-economy thesis framed as labor-relations case study (power/interest), not a control/OR/game-theory model for priority pricing; delivery domain only, different sub-area.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s11042-020-10139-6",
+    "rcs": 3,
+    "reasoning": "Empty abstract; generic genetic-algorithm review. GA is an optimization tool only tangentially usable in simulation, not a queueing/pricing theory model for the query.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1109/access.2015.2461602",
+    "rcs": 0,
+    "reasoning": "5G cellular network architecture survey; no relation to food delivery, priority pricing, or the requested theory frameworks.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/ojcoms.2021.3057679",
+    "rcs": 0,
+    "reasoning": "6G communications survey on drivers, KPIs, and enabling technologies; completely off-topic for delivery dispatch/pricing modeling.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/comst.2023.3239220",
+    "rcs": 0,
+    "reasoning": "O-RAN architecture/security tutorial for telecom; no connection to food delivery or the OR/game/control theory query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1186/s13174-018-0087-2",
+    "rcs": 1,
+    "reasoning": "ML-for-networking survey; only 'congestion control' keyword overlaps, substance is telecom network operation, not delivery service-system modeling.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.comnet.2019.106984",
+    "rcs": 0,
+    "reasoning": "5G network slicing via SDN/NFV survey; off-topic telecom infrastructure content unrelated to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/comst.2021.3059896",
+    "rcs": 1,
+    "reasoning": "Resource allocation for 5G HetNets; 'resource allocation/optimization' overlaps superficially but domain is telecom spectrum, not delivery pricing.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/comst.2021.3066905",
+    "rcs": 0,
+    "reasoning": "High Altitude Platform Station networks vision survey; wireless infrastructure topic, no relevance to the delivery theory query.",
+    "flag": null
+  }
+]

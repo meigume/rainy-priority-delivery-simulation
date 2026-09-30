@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.35833/mpce.2021.000777",
+    "rcs": 0,
+    "reasoning": "Review of EV charging forecasting and coordination for power grids; optimization context is electricity load management, entirely unrelated to delivery services, priority pricing, or game/control models.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1145/3626566",
+    "rcs": 0,
+    "reasoning": "Survey of resource management in UAV-enabled edge computing; wireless/network resource allocation with no connection to delivery, pricing, or service-system models.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1049/iet-stg.2018.0053",
+    "rcs": 0,
+    "reasoning": "Survey on EV charging load modelling for smart grids; power-system planning content, unrelated to the delivery priority-pricing query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/s22155834",
+    "rcs": 0,
+    "reasoning": "Review of future/smart factory manufacturing paradigms; no delivery, logistics, pricing, or service-system modeling relevance.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1287/trsc.2019.0971",
+    "rcs": 4,
+    "reasoning": "Agent-based simulation of urban logistics schemes formalized as an MDP (Transportation Science). Covers delivery-system modeling and OR simulation reusable for the user's build-then-simulate workflow, but no priority pricing, weather, or game/control theory — one relevant dimension only.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s40866-024-00204-6",
+    "rcs": 0,
+    "reasoning": "Review of power-system resilience, EV backup supply, and social vulnerability to outages; unrelated to delivery services or priority pricing.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/mcs.2024.3498552",
+    "rcs": 3,
+    "reasoning": "Field experiment applying optimal control/MPC to traffic smoothing via CAVs. Genuine control-theory toolkit, but applied to highway traffic, not delivery/service systems — related domain, different sub-area.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.multra.2024.100164",
+    "rcs": 3,
+    "reasoning": "Broad RL-in-transportation review (1030 papers); covers traffic signal control, routing, EV/CAV. Methodologically adjacent to dynamic dispatch modeling but not delivery, pricing, or priority specific.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/su10093341",
+    "rcs": 4,
+    "reasoning": "OR review of pricing decisions in intermodal freight using revenue-maximizing and bilevel programming. Pricing-as-tactical-decision is relevant to priority-pricing modeling, but domain is freight/intermodal, not food delivery or service queues.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2023.3243264",
+    "rcs": 3,
+    "reasoning": "Survey of ridesharing and crowdsourcing for smart cities; includes a pricing-strategies section and on-demand matching, which is adjacent to delivery platforms, but remains a broad tech survey without theoretical OR/game models.",
+    "flag": null
+  }
+]

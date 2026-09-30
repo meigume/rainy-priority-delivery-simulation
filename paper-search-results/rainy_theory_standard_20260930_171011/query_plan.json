@@ -1,0 +1,36 @@
+{
+  "ui_language": "zh",
+  "search_language": "both",
+  "tier": "standard",
+  "topic": "rainy 付费优先外卖配送——控制论/运筹学/博弈论理论与模型补丁",
+  "user_query": "针对雨天付费优先外卖配送，搜索控制论、运筹学、博弈论的理论和模型文献，先构建简单理论模型再模拟",
+  "strategies": [
+    {
+      "id": "OR_QUEUEING_DYNAMIC_DISPATCH",
+      "discipline": "运筹学理论",
+      "english_query": "queueing theory dynamic dispatch last-mile delivery Markov decision process stochastic optimization",
+      "chinese_query": "排队论 动态派单 最后一公里配送 马尔可夫决策 随机优化",
+      "year_min": 2015,
+      "maps_to": ["R4 空间系统流", "R14 插入窗口", "R23-R27 匹配时机线"],
+      "purpose": "排队论/MDP/随机优化给'系统流/等待/匹配时机'提供通用理论框架（现有 14 篇文献缺此层）"
+    },
+    {
+      "id": "GT_MECHANISM_DESIGN_PRIORITY_PRICING",
+      "discipline": "博弈论/机制设计",
+      "english_query": "mechanism design priority pricing incentive compatibility ride-hailing two-sided market platform",
+      "chinese_query": "机制设计 优先定价 激励相容 网约车 双边市场 平台",
+      "year_min": 2015,
+      "maps_to": ["R2 平台选择", "R12 价格内生化", "R22 骑手收入"],
+      "purpose": "机制设计/激励相容给'付费优先该不该/怎么卖'提供理论判据（现有文献博弈论完全空白）"
+    },
+    {
+      "id": "CT_ADMISSION_CONTROL_DYNAMIC_PRICING",
+      "discipline": "控制论",
+      "english_query": "admission control dynamic pricing optimal control congestion service systems",
+      "chinese_query": "准入控制 动态定价 最优控制 拥塞 服务系统",
+      "year_min": 2015,
+      "maps_to": ["R15 事件触发重估", "R24-R27 前瞻等待/负载感知/需求前瞻"],
+      "purpose": "准入控制/最优控制给'预测器何时开/负载感知/前瞻等待'提供控制理论支撑（现有文献控制论空白）"
+    }
+  ]
+}

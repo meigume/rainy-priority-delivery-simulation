@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-09-30T17:24:34.381476",
+  "papers_evaluated": 335,
+  "highly_relevant_count": 10,
+  "n_total_estimate": 15.0,
+  "lambda": 0.0,
+  "coverage_estimate": 0.667,
+  "ci_lower": 0.58,
+  "ci_upper": 0.784,
+  "fit_failed": true
+}

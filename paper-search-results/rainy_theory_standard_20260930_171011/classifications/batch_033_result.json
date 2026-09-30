@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1371/journal.pone.0354900",
+    "rcs": 4,
+    "reasoning": "Genuine queueing-theory model (bulk-arrival retrial queue with balking, working vacation, two-phase service) that could inform the congestion/queueing component of a delivery model, and its reduced-service vacation echoes rainy-day capacity loss. But it has no priority pricing or mechanism, so it covers only one of the query's dimensions; not a core building block.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.31577/geogrcas.2026.78.3.02",
+    "rcs": 0,
+    "reasoning": "Spatial accessibility of kindergartens in Bratislava suburbs; no connection to queueing, pricing, game theory, or delivery systems. Completely off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2608.03413",
+    "rcs": 0,
+    "reasoning": "Conceptual framework for enterprise/industrial AI decision systems ('Enactive AI'). No queueing, pricing, game-theoretic, or control-theoretic modeling relevant to priority delivery. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2608.03954",
+    "rcs": 5,
+    "reasoning": "Online pricing-based admission control and resource allocation to maximize revenue under scarcity via opportunity-cost pseudo-prices — a directly transferable mechanism for paid-priority admission control, one of the query's core control-theory dimensions. Domain is NextG network slicing rather than delivery, so it is related but not a core hit.",
+    "flag": "recent_unindexed"
+  },
+  {
+    "paper_id": "10.48550/arxiv.2608.01126",
+    "rcs": 1,
+    "reasoning": "Uses a queueing/stochastic-geometry framework, but for wireless-edge LLM prefix caching; substance is GPU/caching latency, unrelated to delivery service systems. Only a keyword-level overlap.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/systems14080916",
+    "rcs": 1,
+    "reasoning": "OR optimization (maritime inventory routing, column generation) for LNG distribution under carbon tax. Same OR family but an entirely different application with no queueing/pricing/priority relevance to delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7172557662",
+    "rcs": 1,
+    "reasoning": "Mechanism-design-flavored credit/loss allocation for leveraged crypto event markets. Superficial overlap with mechanism design/queues, but substance is blockchain credit capital, not delivery priority pricing.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.65647/msp/127/2026",
+    "rcs": 0,
+    "reasoning": "Conference proceedings front matter (ICAMRI-2026), not a research paper; no substantive theoretical or model content relevant to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3386/w35657",
+    "rcs": 0,
+    "reasoning": "Review of the data revolution in international trade research. No connection to queueing, pricing, game theory, or delivery modeling. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.aeaoa.2026.100510",
+    "rcs": 0,
+    "reasoning": "Review of ship emissions, inventories, and climate co-mitigation. No relationship to delivery priority, pricing, or service-system modeling. Off-topic.",
+    "flag": null
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1111/itor.12931",
+    "rcs": 4,
+    "reasoning": "Infinite-horizon MDP admission-control model for hospital beds with value iteration and simulation; the admission-control+MDP framework is a usable building block, but the hospital-bed domain is far from food delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.ejor.2023.07.001",
+    "rcs": 5,
+    "reasoning": "Admission and pricing optimization under queueing/MDP theory, tied to urban delivery via delivery bays; abstract missing so capped at 5 despite title strongly matching the OR admission-control+pricing theme.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1016/j.ijindorg.2020.102675",
+    "rcs": 4,
+    "reasoning": "Dynamic-pricing theory in industrial-organization economics, but framed as regulation in a healthcare context, not service-system dispatch; abstract missing, covers only the pricing dimension.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1287/mnsc.2024.08306",
+    "rcs": 4,
+    "reasoning": "Queueing-model analysis of stochastic congestion in service systems, aimed at experiment design and policy-gradient estimation; congestion/queueing methodology is relevant but priority pricing and dispatch are absent.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.2139/ssrn.3709573",
+    "rcs": 5,
+    "reasoning": "Wait-time-based pricing for queues with customer-chosen service times is directly on the priority/wait-time pricing theme in queueing theory; abstract missing so capped at 5 despite strongly relevant title.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.3390/axioms14090714",
+    "rcs": 6,
+    "reasoning": "Retrial queueing model with predictive dynamic pricing for ride-hailing platforms (customer balk/rejoin, revenue maximization); directly transferable framework for platform priority pricing, recent with solid method, not foundational.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.rineng.2026.113111",
+    "rcs": 0,
+    "reasoning": "Feeder reconfiguration and P2P power exchange in distribution networks; no relation to delivery, priority pricing, queueing, or service systems.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.71366/ijwos03092680879",
+    "rcs": 1,
+    "reasoning": "Economic model of congestion externalities, but applied to AI infrastructure portability/resilience, not delivery or service platforms; only 'congestion/economics' keywords overlap.",
+    "flag": "off_topic_despite_keywords"
+  },
+  {
+    "paper_id": "10.48550/arxiv.2609.25425",
+    "rcs": 0,
+    "reasoning": "Complex-systems perspective on federated energy communities; no relation to delivery, pricing, queueing, or control-theoretic service models.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.5281/zenodo.22842717",
+    "rcs": 1,
+    "reasoning": "Simulation code for agentic service markets with DSIC bidding tests — mechanism-design keywords, but for computing-continuum services, not delivery; a code artifact rather than a theory paper.",
+    "flag": "off_topic_despite_keywords"
+  }
+]

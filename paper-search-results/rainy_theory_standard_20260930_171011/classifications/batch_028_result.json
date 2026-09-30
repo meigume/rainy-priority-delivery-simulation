@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1093/heapol/czv062",
+    "rcs": 2,
+    "reasoning": "Qualitative/policy analysis of hospital congestion in China's medical market from an incentive-structure perspective; no queueing, pricing, or control model. Only superficial overlap via the word 'congestion'.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2019.2908223",
+    "rcs": 5,
+    "reasoning": "Builds a Stackelberg game with M/M/1 and M/M/inf queues where providers price and users choose services — a transferable queueing-plus-pricing framework for congestion pricing, though the domain is mobile cloud offloading, not delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/tsg.2018.2807158",
+    "rcs": 4,
+    "reasoning": "Two-stage admission-control and scheduling mechanism under capacity constraints covers one query dimension (admission control/scheduling), but applied to EV charging; related but not core to delivery priority.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1287/msom.2016.0606",
+    "rcs": 6,
+    "reasoning": "Top-OR-journal theoretical model of pricing and capacity allocation for two customer classes with heterogeneous willingness-to-pay and congestion-dependent utility; directly relevant to designing paid-priority (regular vs priority) service, though no explicit queue dynamics.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.arcontrol.2022.04.010",
+    "rcs": 2,
+    "reasoning": "Abstract is empty and the title is a broad smart-city control review; only the control-theory umbrella connects it to the query, too generic to justify a higher score.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1109/tmc.2022.3221465",
+    "rcs": 4,
+    "reasoning": "Stackelberg pricing with a congestion-game model and equilibrium results in edge-computing service caching; covers the game-theoretic pricing dimension but the FaaS caching domain is far from delivery priority.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1287/mnsc.2022.4474",
+    "rcs": 7,
+    "reasoning": "Direct theoretical hit: single-server queue with wait-time-based dynamic pricing solved as a continuous-time optimal-control model with admission control, revenue vs welfare, and heterogeneous customers — a core building block for paid-priority dispatch modeling.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1186/s13638-017-0944-x",
+    "rcs": 3,
+    "reasoning": "Admission control with preemption of low-priority connections in 5G C-RAN is conceptually related to priority dispatch, but it is a fuzzy-logic heuristic in a telecom setting with no transferable economic or OR theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2019.2903085",
+    "rcs": 4,
+    "reasoning": "Formulates a retrial queue with service interruptions and derives revenue/socially optimal prices for heterogeneous delay-sensitive users; queueing-plus-pricing theory is relevant, but the spectrum-access domain is not delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2021.3111143",
+    "rcs": 3,
+    "reasoning": "Admission control for 5G network slicing using offline-optimized policies plus a neural network at runtime; touches the admission-control dimension but is a telecom ML heuristic with little transferable theory.",
+    "flag": null
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1016/j.tra.2026.105235",
+    "rcs": 0,
+    "reasoning": "Cost accounting of global automobility and E-AV-MaaS transition (USD per vehicle-km); no connection to delivery priority, pricing, or service-system theory. Completely off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.digbus.2026.100187",
+    "rcs": 2,
+    "reasoning": "Bibliometric/integrative review of gig work and platform labor; mentions digital platforms and algorithmic management but no delivery, priority pricing, or mechanism models. Only tangentially related to two-sided platform theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s42524-026-6191-2",
+    "rcs": 3,
+    "reasoning": "Broad AI-in-transportation survey covering deep learning and reinforcement learning; touches dispatch-related ML but offers no OR/game/control-theory model. Related domain, different sub-area from the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1038/s41598-026-60761-x",
+    "rcs": 6,
+    "reasoning": "Truthful multi-task double auction with incentive compatibility and individual rationality for spatial crowdsourcing; a mechanism-design framework with theory plus simulation, directly reusable as a game-theory building block for priority delivery. Recent 2026 journal paper, no citations yet.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.infoandorg.2026.100640",
+    "rcs": 2,
+    "reasoning": "Platform ecosystem governance study in an ICT4D farming context using mixed methods (DiD + interviews); 'platform' overlap is superficial. Different context, no delivery or mechanism content.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.trf.2026.103732",
+    "rcs": 1,
+    "reasoning": "Survey-based shared autonomous vehicle adoption model (UTAUT2/SEM); about acceptance psychology, not delivery, pricing, or priority. Only a transport-domain keyword overlap.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/pr14132068",
+    "rcs": 2,
+    "reasoning": "Review of multi-agent interaction and collaborative optimization for renewable-energy vehicles under vehicle-station-traffic-grid coupling; shares multi-agent optimization vocabulary but in the energy-grid domain, not delivery service systems.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7168109836",
+    "rcs": 0,
+    "reasoning": "Urban planning, cartography, and heritage in Armidale, Australia; no relation to delivery, operations research, game theory, or control. Completely off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7168111816",
+    "rcs": 0,
+    "reasoning": "Planning agreements and renewable energy zones in NSW; land-use planning content, unrelated to delivery priority or service-system theory. Completely off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2606.08675",
+    "rcs": 3,
+    "reasoning": "Call-to-action on explainable optimization in OR/MS; related operations-research discipline but concerns explainability rather than queueing, pricing, or control models for delivery. Fresh arXiv position paper, no citations yet.",
+    "flag": "recent_unindexed"
+  }
+]

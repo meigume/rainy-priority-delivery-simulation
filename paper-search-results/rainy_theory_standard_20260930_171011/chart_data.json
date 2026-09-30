@@ -1,0 +1,2004 @@
+{
+  "publication_year": {
+    "bins": [
+      {
+        "year": 2015,
+        "total": 11,
+        "highly_relevant": 0
+      },
+      {
+        "year": 2016,
+        "total": 7,
+        "highly_relevant": 0
+      },
+      {
+        "year": 2017,
+        "total": 10,
+        "highly_relevant": 0
+      },
+      {
+        "year": 2018,
+        "total": 16,
+        "highly_relevant": 0
+      },
+      {
+        "year": 2019,
+        "total": 20,
+        "highly_relevant": 1
+      },
+      {
+        "year": 2020,
+        "total": 27,
+        "highly_relevant": 0
+      },
+      {
+        "year": 2021,
+        "total": 24,
+        "highly_relevant": 2
+      },
+      {
+        "year": 2022,
+        "total": 31,
+        "highly_relevant": 1
+      },
+      {
+        "year": 2023,
+        "total": 18,
+        "highly_relevant": 0
+      },
+      {
+        "year": 2024,
+        "total": 23,
+        "highly_relevant": 1
+      },
+      {
+        "year": 2025,
+        "total": 30,
+        "highly_relevant": 0
+      },
+      {
+        "year": 2026,
+        "total": 116,
+        "highly_relevant": 5
+      }
+    ],
+    "year_min": 2015,
+    "year_max": 2026
+  },
+  "relevance_score": {
+    "bins": [
+      {
+        "rcs": 0,
+        "count": 121
+      },
+      {
+        "rcs": 1,
+        "count": 45
+      },
+      {
+        "rcs": 2,
+        "count": 39
+      },
+      {
+        "rcs": 3,
+        "count": 50
+      },
+      {
+        "rcs": 4,
+        "count": 37
+      },
+      {
+        "rcs": 5,
+        "count": 15
+      },
+      {
+        "rcs": 6,
+        "count": 16
+      },
+      {
+        "rcs": 7,
+        "count": 10
+      },
+      {
+        "rcs": 8,
+        "count": 0
+      },
+      {
+        "rcs": 9,
+        "count": 0
+      },
+      {
+        "rcs": 10,
+        "count": 0
+      }
+    ],
+    "mean": 1.99,
+    "ci_low": 1.77,
+    "ci_high": 2.21,
+    "n": 333
+  },
+  "discovery_curve": {
+    "points": [
+      {
+        "n": 335,
+        "y": 10
+      }
+    ],
+    "tau": 80.0,
+    "coverage_estimate": 0.985,
+    "ci_low": 0.905,
+    "ci_high": 1.0,
+    "estimated_total_relevant": 10.2,
+    "summary": "Estimated to have found about 10 relevant papers, approximately 98% of the relevant set (95% CI: 90-100%)."
+  },
+  "citation_network": {
+    "nodes": [
+      {
+        "id": "10.1287/msom.2020.0960",
+        "title": "Surge Pricing and Two-Sided Temporal Responses in Ride Hailing",
+        "authors_short": "Bin Hu, Ming Hu, & Zhu Han",
+        "year": 2021,
+        "venue": "Manufacturing & Service Operations Management",
+        "rcs": 7,
+        "citation_count": 172,
+        "doi_url": "https://doi.org/10.1287/msom.2020.0960",
+        "is_seed": false
+      },
+      {
+        "id": "10.1287/msom.2020.0952",
+        "title": "Dynamic Type Matching",
+        "authors_short": "Ming Hu, Yun Zhou",
+        "year": 2021,
+        "venue": "Manufacturing & Service Operations Management",
+        "rcs": 7,
+        "citation_count": 141,
+        "doi_url": "https://doi.org/10.1287/msom.2020.0952",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/tsg.2019.2938960",
+        "title": "Pricing and Routing Mechanisms for Differentiated Services in an Electric Vehicle Public Charging Station Network",
+        "authors_short": "Ahmadreza Moradipari, Mahnoosh Alizadeh",
+        "year": 2019,
+        "venue": "IEEE Transactions on Smart Grid",
+        "rcs": 7,
+        "citation_count": 105,
+        "doi_url": "https://doi.org/10.1109/tsg.2019.2938960",
+        "is_seed": false
+      },
+      {
+        "id": "10.1287/mnsc.2022.4474",
+        "title": "Wait Time–Based Pricing for Queues with Customer-Chosen Service Times",
+        "authors_short": "Chen-An Lin, Kevin Shang, & Peng Sun",
+        "year": 2022,
+        "venue": "Management Science",
+        "rcs": 7,
+        "citation_count": 23,
+        "doi_url": "https://doi.org/10.1287/mnsc.2022.4474",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.ejor.2024.11.028",
+        "title": "Stochastic scheduling and routing decisions in online meal delivery platforms with mixed force",
+        "authors_short": "Yanlu Zhao, Laurent Alfandari, & Claudia Archetti",
+        "year": 2024,
+        "venue": "European Journal of Operational Research",
+        "rcs": 7,
+        "citation_count": 11,
+        "doi_url": "https://doi.org/10.1016/j.ejor.2024.11.028",
+        "is_seed": false
+      },
+      {
+        "id": "W7154922489",
+        "title": "Essays on Freight Traffic Management in Indian Railways",
+        "authors_short": "Himanshu Arha",
+        "year": 2026,
+        "venue": "Digital Eprints Services at ISB (DESI) (Indian School of Business)",
+        "rcs": 7,
+        "citation_count": 0,
+        "doi_url": null,
+        "is_seed": false
+      },
+      {
+        "id": "10.1287/msom.2024.0774",
+        "title": "Matching Queues, Flexibility, and Incentives",
+        "authors_short": "Chiwei Yan et al.",
+        "year": 2026,
+        "venue": "Manufacturing & Service Operations Management",
+        "rcs": 7,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.1287/msom.2024.0774",
+        "is_seed": false
+      },
+      {
+        "id": "10.14711/thesis-hdl171501",
+        "title": "A Study on System Optimization via Service-Differentiated Pricing for Electric Vehicle Charging Based on a Two-Class Fluid Queueing Model",
+        "authors_short": "Chuming Dai",
+        "year": 2026,
+        "venue": null,
+        "rcs": 7,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.14711/thesis-hdl171501",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2608.21608",
+        "title": "Revenue and Social Welfare Maximization in Service Systems: Independent vs Grouped Customers",
+        "authors_short": "Apostolos Burnetas, Antonis Economou",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 7,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2608.21608",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2607.29439",
+        "title": "When does admission control reduce congestion? A stochastic ordering approach",
+        "authors_short": "Royi Jacobovic, Daniel Stiebel",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 7,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2607.29439",
+        "is_seed": false
+      },
+      {
+        "id": "10.1287/opre.2021.2165",
+        "title": "Pricing and Optimization in Shared Vehicle Systems: An Approximation Framework",
+        "authors_short": "Siddhartha Banerjee, Daniel Freund, & Thodoris Lykouris",
+        "year": 2021,
+        "venue": "Operations Research",
+        "rcs": 6,
+        "citation_count": 123,
+        "doi_url": "https://doi.org/10.1287/opre.2021.2165",
+        "is_seed": false
+      },
+      {
+        "id": "10.1111/poms.12796",
+        "title": "Managing Queueing Systems Where Capacity is Random and Customers are Impatient",
+        "authors_short": "Rouba Ibrahim",
+        "year": 2017,
+        "venue": "Production and Operations Management",
+        "rcs": 6,
+        "citation_count": 66,
+        "doi_url": "https://doi.org/10.1111/poms.12796",
+        "is_seed": false
+      },
+      {
+        "id": "10.1287/opre.2017.1695",
+        "title": "Dynamic Distribution of Patients to Medical Facilities in the Aftermath of a Disaster",
+        "authors_short": "Alex F. Mills, Nilay Tanık Argon, & Serhan Ziya",
+        "year": 2018,
+        "venue": "Operations Research",
+        "rcs": 6,
+        "citation_count": 66,
+        "doi_url": "https://doi.org/10.1287/opre.2017.1695",
+        "is_seed": false
+      },
+      {
+        "id": "10.1287/msom.2016.0606",
+        "title": "Pricing and Capacity Allocation for Shared Services",
+        "authors_short": "Vasiliki Kostami, Dimitris Kostamis, & Serhan Ziya",
+        "year": 2017,
+        "venue": "Manufacturing & Service Operations Management",
+        "rcs": 6,
+        "citation_count": 35,
+        "doi_url": "https://doi.org/10.1287/msom.2016.0606",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/math12010028",
+        "title": "Review of Stochastic Dynamic Vehicle Routing in the Evolving Urban Logistics Environment",
+        "authors_short": "Nikola Mardešić, Tomislav Erdelić, Tonči Carić, & Marko Ðurasević",
+        "year": 2023,
+        "venue": "Mathematics",
+        "rcs": 6,
+        "citation_count": 32,
+        "doi_url": "https://doi.org/10.3390/math12010028",
+        "is_seed": false
+      },
+      {
+        "id": "10.1287/mnsc.2020.3756",
+        "title": "Strategic Timing and Dynamic Pricing for Online Resource Allocation",
+        "authors_short": "Vibhanshu Abhishek, Mustafa Dogan, & Alexandre Jacquillat",
+        "year": 2021,
+        "venue": "Management Science",
+        "rcs": 6,
+        "citation_count": 26,
+        "doi_url": "https://doi.org/10.1287/mnsc.2020.3756",
+        "is_seed": false
+      },
+      {
+        "id": "10.1155/2022/9120129",
+        "title": "A Bi-Level Optimization Model for Ride-Sourcing Platform’s Spatial Pricing Strategy",
+        "authors_short": "Wei Tang et al.",
+        "year": 2022,
+        "venue": "Journal of Advanced Transportation",
+        "rcs": 6,
+        "citation_count": 6,
+        "doi_url": "https://doi.org/10.1155/2022/9120129",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/jtaer20010003",
+        "title": "Cross-Platform Logistics Collaboration: The Impact of a Self-Built Delivery Service",
+        "authors_short": "L.-X. Li, Gang Li",
+        "year": 2024,
+        "venue": "Journal of theoretical and applied electronic commerce research",
+        "rcs": 6,
+        "citation_count": 5,
+        "doi_url": "https://doi.org/10.3390/jtaer20010003",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/futuretransp5030112",
+        "title": "Dynamic Pricing for Multi-Modal Meal Delivery Using Deep Reinforcement Learning",
+        "authors_short": "Arghavan Zibaie, Mark Beliaev, Mahnoosh Alizadeh, & Ramtin Pedarsani",
+        "year": 2025,
+        "venue": "Future Transportation",
+        "rcs": 6,
+        "citation_count": 3,
+        "doi_url": "https://doi.org/10.3390/futuretransp5030112",
+        "is_seed": false
+      },
+      {
+        "id": "10.32920/ryerson.14647785.v1",
+        "title": "Smart Transit Dynamic Optimization and Informatics",
+        "authors_short": "Hamid Reza Sabarshad",
+        "year": 2021,
+        "venue": null,
+        "rcs": 6,
+        "citation_count": 2,
+        "doi_url": "https://doi.org/10.32920/ryerson.14647785.v1",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/axioms14090714",
+        "title": "Analysis of a Retrial Queueing System Suitable for Modeling Operation of Ride-Hailing Platforms with the Dynamic Service Pricing",
+        "authors_short": "Alexander N. Dudin, Sergey Dudin, & Olga S. Dudina",
+        "year": 2025,
+        "venue": "Axioms",
+        "rcs": 6,
+        "citation_count": 2,
+        "doi_url": "https://doi.org/10.3390/axioms14090714",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2607.04056",
+        "title": "A Policy Decomposition Framework for Dynamic Order Fulfillment Operations",
+        "authors_short": "Gal Neria, Michal Tzur, & Marlin Wolf Ulmer",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 6,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2607.04056",
+        "is_seed": false
+      },
+      {
+        "id": "10.17635/lancaster/thesis/3241",
+        "title": "Dynamic Allocation of Mobile Servers in a Network",
+        "authors_short": "Dongnuan Tian",
+        "year": 2026,
+        "venue": "Lancaster EPrints (Lancaster University)",
+        "rcs": 6,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.17635/lancaster/thesis/3241",
+        "is_seed": false
+      },
+      {
+        "id": "10.1038/s41598-026-60761-x",
+        "title": "TRUST-SC: truthful multi-task double auction for quality-aware spatial crowdsourcing in strategic environment",
+        "authors_short": "Chattu Bhargavi, Vikash Kumar Singh, & Alok Kumar Shukla",
+        "year": 2026,
+        "venue": "Scientific Reports",
+        "rcs": 6,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.1038/s41598-026-60761-x",
+        "is_seed": false
+      },
+      {
+        "id": "10.3934/jimo.2026165",
+        "title": "Price-induced stable matching in shared healthcare",
+        "authors_short": "Xiaowei Lin, Yun Wei",
+        "year": 2026,
+        "venue": "Journal of Industrial and Management Optimization",
+        "rcs": 6,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.3934/jimo.2026165",
+        "is_seed": false
+      },
+      {
+        "id": "10.1177/10591478261476256",
+        "title": "An index policy for routing agricultural machinery repairs",
+        "authors_short": "Yipu Yao, Li Ding, & Yanlu Zhao",
+        "year": 2026,
+        "venue": "Production and Operations Management",
+        "rcs": 6,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.1177/10591478261476256",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.omega.2015.04.002",
+        "title": "Staffing and scheduling under nonstationary demand for service: A literature review",
+        "authors_short": "Mieke Defraeye, Inneke Van Nieuwenhuyse",
+        "year": 2015,
+        "venue": "Omega",
+        "rcs": 5,
+        "citation_count": 164,
+        "doi_url": "https://doi.org/10.1016/j.omega.2015.04.002",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.ijpe.2022.108751",
+        "title": "Dynamic vehicle routing with random requests: A literature review",
+        "authors_short": "Jian Zhang, Tom Van Woensel",
+        "year": 2022,
+        "venue": "International Journal of Production Economics",
+        "rcs": 5,
+        "citation_count": 69,
+        "doi_url": "https://doi.org/10.1016/j.ijpe.2022.108751",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/access.2019.2908223",
+        "title": "Optimal Pricing and Service Selection in the Mobile Cloud Architectures",
+        "authors_short": "Xianwei Li et al.",
+        "year": 2019,
+        "venue": "IEEE Access",
+        "rcs": 5,
+        "citation_count": 44,
+        "doi_url": "https://doi.org/10.1109/access.2019.2908223",
+        "is_seed": false
+      },
+      {
+        "id": "10.1080/21680566.2023.2179461",
+        "title": "A bibliometric analysis and review on reinforcement learning for transportation applications",
+        "authors_short": "Can Li et al.",
+        "year": 2023,
+        "venue": "Transportmetrica B Transport Dynamics",
+        "rcs": 5,
+        "citation_count": 27,
+        "doi_url": "https://doi.org/10.1080/21680566.2023.2179461",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.ejor.2023.07.001",
+        "title": "Admission and pricing optimization of on-street parking with delivery bays",
+        "authors_short": "Benjamin Legros, Jan C. Fransoo",
+        "year": 2023,
+        "venue": "European Journal of Operational Research",
+        "rcs": 5,
+        "citation_count": 14,
+        "doi_url": "https://doi.org/10.1016/j.ejor.2023.07.001",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.trip.2025.101808",
+        "title": "An overview of vehicle routing problems: A comprehensive classification and description of types",
+        "authors_short": "Behnaz Aghaabdollahian, Babak Javadi, & Adel Aazami",
+        "year": 2026,
+        "venue": "Transportation Research Interdisciplinary Perspectives",
+        "rcs": 5,
+        "citation_count": 7,
+        "doi_url": "https://doi.org/10.1016/j.trip.2025.101808",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2206.14340",
+        "title": "Drone-Delivery Network for Opioid Overdose -- Nonlinear Integer Queueing-Optimization Models and Methods",
+        "authors_short": "Miguel A. Lejeune, Ma, Wenbo",
+        "year": 2022,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 5,
+        "citation_count": 5,
+        "doi_url": "https://doi.org/10.48550/arxiv.2206.14340",
+        "is_seed": false
+      },
+      {
+        "id": "10.2139/ssrn.3709573",
+        "title": "Wait Time Based Pricing for Queues with Customer-Chosen Service Times",
+        "authors_short": "Chen-An Lin, Kevin Shang, & Peng Sun",
+        "year": 2020,
+        "venue": "SSRN Electronic Journal",
+        "rcs": 5,
+        "citation_count": 5,
+        "doi_url": "https://doi.org/10.2139/ssrn.3709573",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.trc.2024.104625",
+        "title": "Dynamic service of geographically dispersed time-sensitive demands",
+        "authors_short": "Niels de Jong, Ayse Begum Aslan, & Ilke Bakir",
+        "year": 2024,
+        "venue": "Transportation Research Part C Emerging Technologies",
+        "rcs": 5,
+        "citation_count": 3,
+        "doi_url": "https://doi.org/10.1016/j.trc.2024.104625",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2107.12523",
+        "title": "Fleet Sizing and Allocation for On-demand Last-Mile Transportation Systems",
+        "authors_short": "Karmel S. Shehadeh, Hai Wang, & Peter Yun Zhang",
+        "year": 2021,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 5,
+        "citation_count": 1,
+        "doi_url": "https://doi.org/10.48550/arxiv.2107.12523",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2408.09376",
+        "title": "Internalizing sensing externality via matching and pricing for drive-by sensing taxi fleets",
+        "authors_short": "Binzhou Yang, Han, Ke, Shenglin Liu, & Ruijie Li",
+        "year": 2024,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 5,
+        "citation_count": 1,
+        "doi_url": "https://doi.org/10.48550/arxiv.2408.09376",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2602.10628",
+        "title": "Queues with Rechargeable Servers",
+        "authors_short": "Eliezer Fuentes-Quezada, Jamol J. Pender",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 5,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2602.10628",
+        "is_seed": false
+      },
+      {
+        "id": "10.5463/thesis.1040",
+        "title": "Stochastic Modeling and Optimization",
+        "authors_short": "Nanne A. Dieleman",
+        "year": 2025,
+        "venue": null,
+        "rcs": 5,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.5463/thesis.1040",
+        "is_seed": false
+      },
+      {
+        "id": "10.20944/preprints202609.0852.v1",
+        "title": "Reservation Admission Under Overstay Risk in Smart Parking Systems",
+        "authors_short": "Giacomo Cabri, Mauro Leoncini",
+        "year": 2026,
+        "venue": "Preprints.org",
+        "rcs": 5,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.20944/preprints202609.0852.v1",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2608.03954",
+        "title": "Data-Driven Online Slice Admission Control and Resource Allocation in NextG Mobile Networks",
+        "authors_short": "Muhammad Sulaiman et al.",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 5,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2608.03954",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/tits.2015.2513071",
+        "title": "Autonomous-Vehicle Public Transportation System: Scheduling and Admission Control",
+        "authors_short": "Albert Y. S. Lam, Yiu-Wing Leung, & Xiaowen Chu",
+        "year": 2016,
+        "venue": "IEEE Transactions on Intelligent Transportation Systems",
+        "rcs": 4,
+        "citation_count": 144,
+        "doi_url": "https://doi.org/10.1109/tits.2015.2513071",
+        "is_seed": false
+      },
+      {
+        "id": "10.1007/s11134-018-9577-y",
+        "title": "Sharing delay information in service systems: a literature survey",
+        "authors_short": "Rouba Ibrahim",
+        "year": 2018,
+        "venue": "Queueing Systems",
+        "rcs": 4,
+        "citation_count": 120,
+        "doi_url": "https://doi.org/10.1007/s11134-018-9577-y",
+        "is_seed": false
+      },
+      {
+        "id": "10.1287/trsc.2019.0971",
+        "title": "Evaluating Urban Logistics Schemes Using Agent-based Simulation",
+        "authors_short": "W.J.A. van Heeswijk, Martijn Mes, J.M.J. Schutten, & W.H.M. Zijm",
+        "year": 2020,
+        "venue": "Transportation Science",
+        "rcs": 4,
+        "citation_count": 52,
+        "doi_url": "https://doi.org/10.1287/trsc.2019.0971",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/tsg.2018.2807158",
+        "title": "Two-Stage Admission and Scheduling Mechanism for Electric Vehicle Charging",
+        "authors_short": "Yuchang Wang, John Thompson",
+        "year": 2018,
+        "venue": "IEEE Transactions on Smart Grid",
+        "rcs": 4,
+        "citation_count": 44,
+        "doi_url": "https://doi.org/10.1109/tsg.2018.2807158",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/su10093341",
+        "title": "Pricing Problems in Intermodal Freight Transport: Research Overview and Prospects",
+        "authors_short": "Christine Tawfik, Sabine Limbourg",
+        "year": 2018,
+        "venue": "Sustainability",
+        "rcs": 4,
+        "citation_count": 39,
+        "doi_url": "https://doi.org/10.3390/su10093341",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.trb.2022.05.012",
+        "title": "Modeling landside container terminal queues: Exact analysis and approximations",
+        "authors_short": "Debjit Roy, Jan-Kees C. W. van Ommeren, René B.M. de Koster, & Amir Hossein Gharehgozli",
+        "year": 2022,
+        "venue": "Transportation Research Part B Methodological",
+        "rcs": 4,
+        "citation_count": 27,
+        "doi_url": "https://doi.org/10.1016/j.trb.2022.05.012",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/tmc.2022.3221465",
+        "title": "Optimal Service Caching and Pricing in Edge Computing: A Bayesian Gaussian Process Bandit Approach",
+        "authors_short": "Feridun Tütüncüoğlu, György Dán",
+        "year": 2022,
+        "venue": "IEEE Transactions on Mobile Computing",
+        "rcs": 4,
+        "citation_count": 24,
+        "doi_url": "https://doi.org/10.1109/tmc.2022.3221465",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.trc.2024.104801",
+        "title": "Prediction-failure-risk-aware online dial-a-ride scheduling considering spatial demand correlation via approximate dynamic programming and scenario approach",
+        "authors_short": "Weitiao Wu, Honghui Zou, & Ronghui Liu",
+        "year": 2024,
+        "venue": "Transportation Research Part C Emerging Technologies",
+        "rcs": 4,
+        "citation_count": 19,
+        "doi_url": "https://doi.org/10.1016/j.trc.2024.104801",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/access.2019.2903085",
+        "title": "Optimal Pricing Strategies in Cognitive Radio Networks With Heterogeneous Secondary Users and Retrials",
+        "authors_short": "Yu Zhang, Jinting Wang, & Wei Wayne Li",
+        "year": 2019,
+        "venue": "IEEE Access",
+        "rcs": 4,
+        "citation_count": 17,
+        "doi_url": "https://doi.org/10.1109/access.2019.2903085",
+        "is_seed": false
+      },
+      {
+        "id": "10.1111/itor.12931",
+        "title": "Admission control of hospitalization with patient gender by using Markov decision process",
+        "authors_short": "Yanping Jiang, Feifei Yang, Zhenpeng Tang, & Quan‐Lin Li",
+        "year": 2021,
+        "venue": "International Transactions in Operational Research",
+        "rcs": 4,
+        "citation_count": 15,
+        "doi_url": "https://doi.org/10.1111/itor.12931",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/electronics13040775",
+        "title": "Fairness-Aware Dynamic Ride-Hailing Matching Based on Reinforcement Learning",
+        "authors_short": "Yuan Liang",
+        "year": 2024,
+        "venue": "Electronics",
+        "rcs": 4,
+        "citation_count": 14,
+        "doi_url": "https://doi.org/10.3390/electronics13040775",
+        "is_seed": false
+      },
+      {
+        "id": "10.5281/zenodo.2155709",
+        "title": "An integrated dynamic ridesharing dispatch and idle vehicle repositioning strategy on a bimodal transport network",
+        "authors_short": "Tai-Yu Ma, Joseph Y.J. Chow, & Saeid Rasulkhani",
+        "year": 2018,
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "rcs": 4,
+        "citation_count": 11,
+        "doi_url": "https://doi.org/10.5281/zenodo.2155709",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.ijindorg.2020.102675",
+        "title": "Optimal dynamic volume-based price regulation",
+        "authors_short": "Michele Bisceglia, Roberto Cellini, Luigi Siciliani, & Odd Rune Straume",
+        "year": 2020,
+        "venue": "International Journal of Industrial Organization",
+        "rcs": 4,
+        "citation_count": 11,
+        "doi_url": "https://doi.org/10.1016/j.ijindorg.2020.102675",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/math13233782",
+        "title": "A Comprehensive Survey of Methods and Challenges of Vehicle Routing Problem with Uncertainties",
+        "authors_short": "Meraryslan Meraliyev, Cemil Turan, Shirali Kadyrov, & Ualikhan Sadyk",
+        "year": 2025,
+        "venue": "Mathematics",
+        "rcs": 4,
+        "citation_count": 10,
+        "doi_url": "https://doi.org/10.3390/math13233782",
+        "is_seed": false
+      },
+      {
+        "id": "10.1287/mnsc.2024.08306",
+        "title": "Experimenting Under Stochastic Congestion",
+        "authors_short": "Shuangning Li, Ramesh Johari, Xu Kuang, & Stefan Wager",
+        "year": 2026,
+        "venue": "Management Science",
+        "rcs": 4,
+        "citation_count": 7,
+        "doi_url": "https://doi.org/10.1287/mnsc.2024.08306",
+        "is_seed": false
+      },
+      {
+        "id": "10.1111/itor.70073",
+        "title": "Collaborative platooning and routing for mixed fleets of electric automated vehicles and conventional trucks",
+        "authors_short": "Nadia Pourmohammad‐Zia, Rudy R. Negenborn, & Frederik Schulte",
+        "year": 2025,
+        "venue": "International Transactions in Operational Research",
+        "rcs": 4,
+        "citation_count": 6,
+        "doi_url": "https://doi.org/10.1111/itor.70073",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/smartcities9020040",
+        "title": "The Convergence of Artificial Intelligence and Public Policy in Shaping the Future of Ride-Hailing: A Review",
+        "authors_short": "Cătălin Beguni et al.",
+        "year": 2026,
+        "venue": "Smart Cities",
+        "rcs": 4,
+        "citation_count": 5,
+        "doi_url": "https://doi.org/10.3390/smartcities9020040",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/math13152533",
+        "title": "Inbound Truck Scheduling for Workload Balancing in Cross-Docking Terminals",
+        "authors_short": "Younghoo Noh et al.",
+        "year": 2025,
+        "venue": "Mathematics",
+        "rcs": 4,
+        "citation_count": 3,
+        "doi_url": "https://doi.org/10.3390/math13152533",
+        "is_seed": false
+      },
+      {
+        "id": "10.1007/s00291-026-00847-0",
+        "title": "Efficient insertion and reoptimization algorithms for a customer-oriented dynamic dial-a-ride problem",
+        "authors_short": "Arne Schulz, Christian Pfeiffer",
+        "year": 2026,
+        "venue": "OR Spectrum",
+        "rcs": 4,
+        "citation_count": 2,
+        "doi_url": "https://doi.org/10.1007/s00291-026-00847-0",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2207.00885",
+        "title": "Reinforcement Learning Approaches for the Orienteering Problem with Stochastic and Dynamic Release Dates",
+        "authors_short": "Yuanyuan Li, Claudia Archetti, & Ivana Ljubić",
+        "year": 2022,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 4,
+        "citation_count": 2,
+        "doi_url": "https://doi.org/10.48550/arxiv.2207.00885",
+        "is_seed": false
+      },
+      {
+        "id": "10.1371/journal.pone.0296732",
+        "title": "On-demand ride service platform with differentiated services",
+        "authors_short": "Lina Ma, Zhijie Tao, & Qiang Wei",
+        "year": 2024,
+        "venue": "PLoS ONE",
+        "rcs": 4,
+        "citation_count": 2,
+        "doi_url": "https://doi.org/10.1371/journal.pone.0296732",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2105.10704",
+        "title": "Nash-Bargaining-Based Models for Matching Markets: One-Sided and\\n Two-Sided; Fisher and Arrow-Debreu",
+        "authors_short": "Mojtaba Hosseini, Vijay V. Vazirani",
+        "year": 2021,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 4,
+        "citation_count": 1,
+        "doi_url": "https://doi.org/10.48550/arxiv.2105.10704",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.trc.2026.106037",
+        "title": "On the impact of charger queues and traffic dynamics on electric dial-a-ride services",
+        "authors_short": "Cameron Davis, Mehdi Keyvan‐Ekbatani",
+        "year": 2026,
+        "venue": "Transportation Research Part C Emerging Technologies",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.1016/j.trc.2026.106037",
+        "is_seed": false
+      },
+      {
+        "id": "10.1007/s40860-026-00274-6",
+        "title": "Drones-dt: dynamic management of drone fleets represented by Digital Twins",
+        "authors_short": "Miqueias Araújo et al.",
+        "year": 2026,
+        "venue": "Journal of Reliable Intelligent Environments",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.1007/s40860-026-00274-6",
+        "is_seed": false
+      },
+      {
+        "id": "10.22616/erdev.2026.25.tf019",
+        "title": "Implementation of digital twin of logistics supply chain based on ant-logistics for assessing resilience to peak loads",
+        "authors_short": "Liliya Savchenko, О. M. Zagursky, Viktoriia Opalko, & Daria Lemishko",
+        "year": 2026,
+        "venue": "Engineering for Rural Development",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.22616/erdev.2026.25.tf019",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.tra.2026.105046",
+        "title": "Microtransit revenue management informed by citywide travel demand and joint subscription–mode choice modeling",
+        "authors_short": "Xiyuan Ren, Joseph Y.J. Chow, Venktesh Pandey, & Linfei Yuan",
+        "year": 2026,
+        "venue": "Transportation Research Part A Policy and Practice",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.1016/j.tra.2026.105046",
+        "is_seed": false
+      },
+      {
+        "id": "10.47772/ijriss.2026.10100211",
+        "title": "Intelligent Multi-Agent Reinforcement Learning Architectures for Coordinated Autonomous Logistics and Real-Time Network Optimization",
+        "authors_short": "Kannan Avalurpet Loganathan, Arunraju Chinnaraju",
+        "year": 2026,
+        "venue": "International Journal of Research and Innovation in Social Science",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.47772/ijriss.2026.10100211",
+        "is_seed": false
+      },
+      {
+        "id": "W7162826191",
+        "title": "An Integrated Framework For Last-Mile Delivery Optimization Using Reinforcement Learning And Social Media-Based Traffic Prediction In Underdeveloped Megacities",
+        "authors_short": "Vasanth Bhat",
+        "year": 2026,
+        "venue": "Journal of International Crisis and Risk Communication Research",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": null,
+        "is_seed": false
+      },
+      {
+        "id": "10.14711/thesis-991013401044603412",
+        "title": "Data-driven management of on-demand transportation services",
+        "authors_short": "Meng Xu",
+        "year": 2025,
+        "venue": null,
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.14711/thesis-991013401044603412",
+        "is_seed": false
+      },
+      {
+        "id": "10.4018/joeuc.406688",
+        "title": "Dynamic Pricing Strategy Optimization Based on a Reinforcement Learning PPO Algorithm",
+        "authors_short": "Zhaozhi Zhang",
+        "year": 2026,
+        "venue": "Journal of Organizational and End User Computing",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.4018/joeuc.406688",
+        "is_seed": false
+      },
+      {
+        "id": "10.2139/ssrn.7511218",
+        "title": "The Integration-Competition Dilemma: An Equilibrium Analysis of Intercity Ride-Pooling",
+        "authors_short": "Jinhua Si, Yineng Wang, & Fang He",
+        "year": 2026,
+        "venue": "SSRN Electronic Journal",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.2139/ssrn.7511218",
+        "is_seed": false
+      },
+      {
+        "id": "10.24433/co.9906327.v1",
+        "title": "Reusing Spare Vehicle Computing Capacity: Is It Viable, Profitable and Sustainable?",
+        "authors_short": "Rosario Patané, Nadjib Achir, Andrea Araldo, & Lila Boukhatem",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.24433/co.9906327.v1",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2609.05057",
+        "title": "Online Matching in Convex Bipartite Graphs",
+        "authors_short": "Yilong Feng, Zhihao Gavin Tang, Kangning Wang, & Xiaowei Wu",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2609.05057",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2608.23986",
+        "title": "The Shadow Price of Intelligence: Quality Degradation in LLM Inference as a Supply Chain Problem",
+        "authors_short": "Elioth Sanabria",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2608.23986",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2608.22222",
+        "title": "STAR-GS: Truthful and Visibility-Aware Resource Scheduling for Ground Station as a Service",
+        "authors_short": "Zhiying Wang et al.",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2608.22222",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2608.20819",
+        "title": "PRICE: Pricing-based Resource Incentives for Quality-of-Result-aware Computing at the Edge",
+        "authors_short": "Uwe Gropengießer, Sebastian Daniel Frenz, & Max Mühlhäuser",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2608.20819",
+        "is_seed": false
+      },
+      {
+        "id": "10.1371/journal.pone.0354900",
+        "title": "Reliability and performance modeling of an M[X]/G(a,b)/1 retrial queue with re-service and Balking behavior under working vacation policy",
+        "authors_short": "S. Sundarapandiyan, Nandhini S",
+        "year": 2026,
+        "venue": "PLoS ONE",
+        "rcs": 4,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.1371/journal.pone.0354900",
+        "is_seed": false
+      },
+      {
+        "id": "10.1007/s11042-020-10139-6",
+        "title": "A review on genetic algorithm: past, present, and future",
+        "authors_short": "Sourabh Katoch, Sumit Singh Chauhan, & Vijay Kumar",
+        "year": 2020,
+        "venue": "Multimedia Tools and Applications",
+        "rcs": 3,
+        "citation_count": 4634,
+        "doi_url": "https://doi.org/10.1007/s11042-020-10139-6",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.ijforecast.2021.11.001",
+        "title": "Forecasting: theory and practice",
+        "authors_short": "Fotios Petropoulos et al.",
+        "year": 2022,
+        "venue": "International Journal of Forecasting",
+        "rcs": 3,
+        "citation_count": 918,
+        "doi_url": "https://doi.org/10.1016/j.ijforecast.2021.11.001",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.ejor.2015.02.035",
+        "title": "Inequity averse optimization in operational research",
+        "authors_short": "Özlem Karsu, Alec Morton",
+        "year": 2015,
+        "venue": "European Journal of Operational Research",
+        "rcs": 3,
+        "citation_count": 221,
+        "doi_url": "https://doi.org/10.1016/j.ejor.2015.02.035",
+        "is_seed": false
+      },
+      {
+        "id": "10.1515/math-2017-0029",
+        "title": "Learnheuristics: hybridizing metaheuristics with machine learning for optimization with dynamic inputs",
+        "authors_short": "Laura Calvet, Jésica de Armas, David Masip, & Angel Alejandro Juan",
+        "year": 2017,
+        "venue": "Open Mathematics",
+        "rcs": 3,
+        "citation_count": 177,
+        "doi_url": "https://doi.org/10.1515/math-2017-0029",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/tits.2019.2947408",
+        "title": "Operating Electric Vehicle Fleet for Ride-Hailing Services With Reinforcement Learning",
+        "authors_short": "Jie Shi et al.",
+        "year": 2019,
+        "venue": "IEEE Transactions on Intelligent Transportation Systems",
+        "rcs": 3,
+        "citation_count": 148,
+        "doi_url": "https://doi.org/10.1109/tits.2019.2947408",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.jmse.2020.03.002",
+        "title": "Internet-of-things enabled supply chain planning and coordination with big data services: Certain theoretic implications",
+        "authors_short": "Longfei He, Mei Xue, & Bin Gu",
+        "year": 2020,
+        "venue": "Journal of Management Science and Engineering",
+        "rcs": 3,
+        "citation_count": 115,
+        "doi_url": "https://doi.org/10.1016/j.jmse.2020.03.002",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.trip.2021.100425",
+        "title": "Deep reinforcement learning in transportation research: A review",
+        "authors_short": "Nahid Parvez Farazi, Bo Zou, Tanvir Ahamed, & Limon Barua",
+        "year": 2021,
+        "venue": "Transportation Research Interdisciplinary Perspectives",
+        "rcs": 3,
+        "citation_count": 113,
+        "doi_url": "https://doi.org/10.1016/j.trip.2021.100425",
+        "is_seed": false
+      },
+      {
+        "id": "10.1108/josm-08-2017-0191",
+        "title": "Service operations: what’s next?",
+        "authors_short": "Joy M. Field et al.",
+        "year": 2018,
+        "venue": "Journal of service management",
+        "rcs": 3,
+        "citation_count": 100,
+        "doi_url": "https://doi.org/10.1108/josm-08-2017-0191",
+        "is_seed": false
+      },
+      {
+        "id": "10.1038/s41598-021-98851-7",
+        "title": "Optimization of an appointment scheduling problem for healthcare systems based on the quality of fairness service using whale optimization algorithm and NSGA-II",
+        "authors_short": "Ali Ala, Fawaz E. Alsaadi, Mohsen Ahmadi, & Seyedali Mirjalili",
+        "year": 2021,
+        "venue": "Scientific Reports",
+        "rcs": 3,
+        "citation_count": 95,
+        "doi_url": "https://doi.org/10.1038/s41598-021-98851-7",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/tsc.2015.2477836",
+        "title": "Generalized Nash Equilibria for the Service Provisioning Problem in Multi-Cloud Systems",
+        "authors_short": "Danilo Ardagna, Michele Ciavotta, & Mauro Passacantando",
+        "year": 2015,
+        "venue": "IEEE Transactions on Services Computing",
+        "rcs": 3,
+        "citation_count": 80,
+        "doi_url": "https://doi.org/10.1109/tsc.2015.2477836",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/access.2020.2967626",
+        "title": "A Survey on Slice Admission Control Strategies and Optimization Schemes in 5G Network",
+        "authors_short": "Mourice Otieno Ojijo, Olabisi Emmanuel Falowo",
+        "year": 2020,
+        "venue": "IEEE Access",
+        "rcs": 3,
+        "citation_count": 67,
+        "doi_url": "https://doi.org/10.1109/access.2020.2967626",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/mcs.2024.3498552",
+        "title": "Traffic Control via Connected and Automated Vehicles (CAVs): An Open-Road Field Experiment with 100 CAVs",
+        "authors_short": "Jonathan Lee et al.",
+        "year": 2025,
+        "venue": "IEEE Control Systems",
+        "rcs": 3,
+        "citation_count": 40,
+        "doi_url": "https://doi.org/10.1109/mcs.2024.3498552",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.multra.2024.100164",
+        "title": "Reinforcement learning in transportation research: Frontiers and future directions",
+        "authors_short": "Xiongfei Lai, Zhenyu Yang, Jiaohong Xie, & Yang Liu",
+        "year": 2024,
+        "venue": "Multimodal Transportation",
+        "rcs": 3,
+        "citation_count": 40,
+        "doi_url": "https://doi.org/10.1016/j.multra.2024.100164",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/access.2023.3243264",
+        "title": "Ridesharing and Crowdsourcing for Smart Cities: Technologies, Paradigms and Use Cases",
+        "authors_short": "Kah Phooi Seng, Li-Minn Ang, Ericmoore Ngharamike, & Eno Peter",
+        "year": 2023,
+        "venue": "IEEE Access",
+        "rcs": 3,
+        "citation_count": 33,
+        "doi_url": "https://doi.org/10.1109/access.2023.3243264",
+        "is_seed": false
+      },
+      {
+        "id": "10.1186/s12544-022-00560-3",
+        "title": "Survey of charging management and infrastructure planning for electrified demand-responsive transport systems: Methodologies and recent developments",
+        "authors_short": "Tai-Yu Ma, Yumeng Fang",
+        "year": 2022,
+        "venue": "European Transport Research Review",
+        "rcs": 3,
+        "citation_count": 31,
+        "doi_url": "https://doi.org/10.1186/s12544-022-00560-3",
+        "is_seed": false
+      },
+      {
+        "id": "W2566109941",
+        "title": "Smarter Tools For (Citi)Bike Sharing",
+        "authors_short": "Eoin O’Mahony",
+        "year": 2015,
+        "venue": "eCommons (Cornell University)",
+        "rcs": 3,
+        "citation_count": 23,
+        "doi_url": null,
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.tre.2024.103787",
+        "title": "Contextualizing alternative delivery points in last mile delivery",
+        "authors_short": "Seyed Sina Mohri et al.",
+        "year": 2024,
+        "venue": "Transportation Research Part E Logistics and Transportation Review",
+        "rcs": 3,
+        "citation_count": 22,
+        "doi_url": "https://doi.org/10.1016/j.tre.2024.103787",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/s23010499",
+        "title": "Optimization of Vehicular Networks in Smart Cities: From Agile Optimization to Learnheuristics and Simheuristics",
+        "authors_short": "Mohammad Peyman et al.",
+        "year": 2023,
+        "venue": "Sensors",
+        "rcs": 3,
+        "citation_count": 22,
+        "doi_url": "https://doi.org/10.3390/s23010499",
+        "is_seed": false
+      },
+      {
+        "id": "10.1186/s13638-017-0944-x",
+        "title": "Fuzzy logic-based call admission control in 5G cloud radio access networks with preemption",
+        "authors_short": "Tshiamo Sigwele, Prashant Pillai, Atm Shafiul Alam, & Yim Fun Hu",
+        "year": 2017,
+        "venue": "EURASIP Journal on Wireless Communications and Networking",
+        "rcs": 3,
+        "citation_count": 20,
+        "doi_url": "https://doi.org/10.1186/s13638-017-0944-x",
+        "is_seed": false
+      },
+      {
+        "id": "10.4337/9781800370173.00019",
+        "title": "Operations research for planning and managing city logistics systems",
+        "authors_short": "Teodor Gabriel Crainic et al.",
+        "year": 2023,
+        "venue": "Edward Elgar Publishing eBooks",
+        "rcs": 3,
+        "citation_count": 15,
+        "doi_url": "https://doi.org/10.4337/9781800370173.00019",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/access.2021.3111143",
+        "title": "Timely Admission Control for Network Slicing in 5G With Machine Learning",
+        "authors_short": "Matteo Vincenzi, Elena López-Aguilera, & Eduard García-Villegas",
+        "year": 2021,
+        "venue": "IEEE Access",
+        "rcs": 3,
+        "citation_count": 15,
+        "doi_url": "https://doi.org/10.1109/access.2021.3111143",
+        "is_seed": false
+      },
+      {
+        "id": "10.1080/17477778.2025.2500393",
+        "title": "A literature review of supply chain analyses integrating discrete simulation modelling and machine learning",
+        "authors_short": "Christoph Kögler, Pavel Maxera",
+        "year": 2025,
+        "venue": "Journal of Simulation",
+        "rcs": 3,
+        "citation_count": 13,
+        "doi_url": "https://doi.org/10.1080/17477778.2025.2500393",
+        "is_seed": false
+      },
+      {
+        "id": "10.1111/itor.13315",
+        "title": "A survey on emergent trends in the optimization of car‐sharing systems",
+        "authors_short": "Maurizio Bruglieri, Ornella Pisacane",
+        "year": 2023,
+        "venue": "International Transactions in Operational Research",
+        "rcs": 3,
+        "citation_count": 11,
+        "doi_url": "https://doi.org/10.1111/itor.13315",
+        "is_seed": false
+      },
+      {
+        "id": "10.1155/2022/9066215",
+        "title": "Research on Subsidy Strategy of Shared Accommodation Platform under the Background of Big Data Based on Evolutionary Game",
+        "authors_short": "Meng Xiao, Chang Zhai",
+        "year": 2022,
+        "venue": "Computational Intelligence and Neuroscience",
+        "rcs": 3,
+        "citation_count": 9,
+        "doi_url": "https://doi.org/10.1155/2022/9066215",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.tre.2025.104268",
+        "title": "Dynamic and personalized battery-swapping recommendations for electric micro-mobility vehicles: Leveraging deep reinforcement learning",
+        "authors_short": "Fan Zhang, Huitao Lv, Qiang Xing, & Feixiong Liao",
+        "year": 2025,
+        "venue": "Transportation Research Part E Logistics and Transportation Review",
+        "rcs": 3,
+        "citation_count": 9,
+        "doi_url": "https://doi.org/10.1016/j.tre.2025.104268",
+        "is_seed": false
+      },
+      {
+        "id": "10.1007/s10479-025-06670-0",
+        "title": "Diffusing sustainable supply chains: a hybrid evolutionary game theory and system dynamics approach",
+        "authors_short": "Fatemeh Yaftiyan, Hannan Amoozad Mahdiraji, Mahnaz Hosseinzadeh, & Demetris Vrontis",
+        "year": 2025,
+        "venue": "Annals of Operations Research",
+        "rcs": 3,
+        "citation_count": 7,
+        "doi_url": "https://doi.org/10.1007/s10479-025-06670-0",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/su17093973",
+        "title": "A Practical and Sustainable Approach to Industrial Engineering Discrete-Event Simulation with Free Mathematical and Programming Software",
+        "authors_short": "Jérémie Schutz, Christophe Sauvey, Eduard Niţu, & Ana Cornelia Gavriluţă",
+        "year": 2025,
+        "venue": "Sustainability",
+        "rcs": 3,
+        "citation_count": 6,
+        "doi_url": "https://doi.org/10.3390/su17093973",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2201.12639",
+        "title": "On Optimizing Shared-ride Mobility Services with Walking Legs",
+        "authors_short": "Zifan Wang, Michael F. Hyland, Younghun Bahk, & Navjyoth J.S. Sarma",
+        "year": 2022,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 3,
+        "citation_count": 6,
+        "doi_url": "https://doi.org/10.48550/arxiv.2201.12639",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/a18090536",
+        "title": "A Reinforcement Learning Hyper-Heuristic with Cumulative Rewards for Dual-Peak Time-Varying Network Optimization in Heterogeneous Multi-Trip Vehicle Routing",
+        "authors_short": "Xiaochuan Wang, Na Li, & Xingchen Jin",
+        "year": 2025,
+        "venue": "Algorithms",
+        "rcs": 3,
+        "citation_count": 2,
+        "doi_url": "https://doi.org/10.3390/a18090536",
+        "is_seed": false
+      },
+      {
+        "id": "10.1287/serv.2025.0153",
+        "title": "Vehicle-Based Multi-Services for Future Smart Cities",
+        "authors_short": "Hao Sun et al.",
+        "year": 2026,
+        "venue": "Service Science",
+        "rcs": 3,
+        "citation_count": 2,
+        "doi_url": "https://doi.org/10.1287/serv.2025.0153",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/su18094225",
+        "title": "Modeling Food Distribution Time as a Tool for Developing the Competitive Advantage of Logistics Enterprises in the Context of Sustainable Development Implementation",
+        "authors_short": "Małgorzata Grzelak, Anna Borucka",
+        "year": 2026,
+        "venue": "Sustainability",
+        "rcs": 3,
+        "citation_count": 1,
+        "doi_url": "https://doi.org/10.3390/su18094225",
+        "is_seed": false
+      },
+      {
+        "id": "10.36948/ijfmr.2026.v08i01.65635",
+        "title": "The Economics of Emerging Business Models: A Literature Review of Subscription, Freemium, and Platform Strategies",
+        "authors_short": "Ishaana Chugh",
+        "year": 2026,
+        "venue": "International Journal For Multidisciplinary Research",
+        "rcs": 3,
+        "citation_count": 1,
+        "doi_url": "https://doi.org/10.36948/ijfmr.2026.v08i01.65635",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.trc.2026.106010",
+        "title": "Transferable reinforcement learning for demand-responsive transit scheduling via offline pre-training and online fine-tuning",
+        "authors_short": "Jing Bian et al.",
+        "year": 2026,
+        "venue": "Transportation Research Part C Emerging Technologies",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.1016/j.trc.2026.106010",
+        "is_seed": false
+      },
+      {
+        "id": "10.21203/rs.3.rs-10115746/v1",
+        "title": "Agentic CAMA-DRL: A Context-Aware Multi-Agent Deep Reinforcement Learning Framework for Multi-Stakeholder Charging Coordination of Last-Mile Delivery E-Bikes",
+        "authors_short": "Muddsair Sharif, Hüseyin Şeker",
+        "year": 2026,
+        "venue": "Research Square",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.21203/rs.3.rs-10115746/v1",
+        "is_seed": false
+      },
+      {
+        "id": "10.3934/jimo.2026136",
+        "title": "Collaborative route optimization for urban emergency vehicles and drones under dynamic evolution of heavy rainfall-induced urban flooding",
+        "authors_short": "Yuanbo Zhang, Na Li",
+        "year": 2026,
+        "venue": "Journal of Industrial and Management Optimization",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.3934/jimo.2026136",
+        "is_seed": false
+      },
+      {
+        "id": "10.2139/ssrn.7235878",
+        "title": "LLM Agents in Transportation-enabled Service Platforms: From Behavioral Simulation to Platform Decision Support",
+        "authors_short": "Te Xu et al.",
+        "year": 2026,
+        "venue": "SSRN Electronic Journal",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.2139/ssrn.7235878",
+        "is_seed": false
+      },
+      {
+        "id": "W7128412042",
+        "title": "Approches de gestion dynamique de la mobilité pour les systèmes de transport autonomes",
+        "authors_short": "Perla Hajjar",
+        "year": 2025,
+        "venue": "HAL (Le Centre pour la Communication Scientifique Directe)",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": null,
+        "is_seed": false
+      },
+      {
+        "id": "10.1007/s42524-026-6191-2",
+        "title": "A comprehensive review of artificial intelligence in transportation research",
+        "authors_short": "Xiqun Michael Chen et al.",
+        "year": 2026,
+        "venue": "ENGINEERING Management",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.1007/s42524-026-6191-2",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2606.08675",
+        "title": "Explainable Optimization: A Call for Interdisciplinary Action",
+        "authors_short": "Nurşen Aydın, Ş. İlker Birbil, Küçükparlak, İlker, & Altuğ Yalçıntaş",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2606.08675",
+        "is_seed": false
+      },
+      {
+        "id": "10.1007/978-981-95-5037-1",
+        "title": "Computational Antitrust",
+        "authors_short": "Wei Liu",
+        "year": 2026,
+        "venue": "Artificial intelligence and the rule of law",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.1007/978-981-95-5037-1",
+        "is_seed": false
+      },
+      {
+        "id": "10.3934/jimo.2026117",
+        "title": "Aligning freight services and vehicle sales: Strategic cooperation for new energy commercial vehicle adoption",
+        "authors_short": "Xu Jing et al.",
+        "year": 2026,
+        "venue": "Journal of Industrial and Management Optimization",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.3934/jimo.2026117",
+        "is_seed": false
+      },
+      {
+        "id": "10.2139/ssrn.6949978",
+        "title": "Platform Commission Convergence: Inequity Aversion and the Limits of Platform Pricing",
+        "authors_short": "Yu Liu",
+        "year": 2026,
+        "venue": "SSRN Electronic Journal",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.2139/ssrn.6949978",
+        "is_seed": false
+      },
+      {
+        "id": "10.1038/s41598-026-71423-3",
+        "title": "Mobility-aware Lyapunov-guided deep reinforcement offloading for wearable edge computing",
+        "authors_short": "Xiaoshuang Zhu, Ruinan Liu, Zehui Wen, & Ji Wang",
+        "year": 2026,
+        "venue": "Scientific Reports",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.1038/s41598-026-71423-3",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2609.09693",
+        "title": "The Attention Cost of Stable Matching",
+        "authors_short": "Victor H. Aguiar, Dian Hong",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2609.09693",
+        "is_seed": false
+      },
+      {
+        "id": "10.21203/rs.3.rs-10753567/v1",
+        "title": "Game-Theoretic Workload Allocation with Dynamic Computing Efficiency and Rejection-Aware Migration in Heterogeneous Data Centers",
+        "authors_short": "Ruoyu Xiong, Huajun Zhang",
+        "year": 2026,
+        "venue": "Research Square",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.21203/rs.3.rs-10753567/v1",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2608.20698",
+        "title": "Priority Transparency, Admission Chances, and Information Acquisition in School Choice",
+        "authors_short": "Georgy Artemov, Siqi Pan",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2608.20698",
+        "is_seed": false
+      },
+      {
+        "id": "10.15672/hujms.1834447",
+        "title": "A hybridized ANFIS-ANN based queueing model with orbital search, service interruptions during working vacation",
+        "authors_short": "DIVYA K, B. Somasundaram",
+        "year": 2026,
+        "venue": "Hacettepe Journal of Mathematics and Statistics",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.15672/hujms.1834447",
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2608.11477",
+        "title": "Stochastic Corridor Time Network Capacity Planning for Low Altitude Airspace Systems",
+        "authors_short": "Yipu Yao, Li Ding, & Yanlu Zhao",
+        "year": 2026,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.48550/arxiv.2608.11477",
+        "is_seed": false
+      },
+      {
+        "id": "10.18280/ijsse.160720",
+        "title": "Adaptive Game-Theoretic Routing for Software-Defined Networks under Single-Link Failures: Performance Analysis and Trade-Offs",
+        "authors_short": "Karrepu Sreeveda, Kumar Babu Batta",
+        "year": 2026,
+        "venue": "International Journal of Safety and Security Engineering",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.18280/ijsse.160720",
+        "is_seed": false
+      },
+      {
+        "id": "10.21203/rs.3.rs-10475510/v1",
+        "title": "Cyber-Physical Orchestration of Emergency Department Services Through a Bidirectional Digital Twin and a Deep Reinforcement Learning Agent: Architectural Design, In SilicoValidation, and Critical Analysis of Performance Under Demand Stress",
+        "authors_short": "Joseph Javier, Mario Anzures García",
+        "year": 2026,
+        "venue": "Research Square",
+        "rcs": 3,
+        "citation_count": 0,
+        "doi_url": "https://doi.org/10.21203/rs.3.rs-10475510/v1",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.ijpe.2020.107899",
+        "title": "Green vehicle routing problem: A state-of-the-art review",
+        "authors_short": "Mohammad Mahdi Asghari, Seyed Mohammad Javad Mirzapour Al-e-Hashem",
+        "year": 2020,
+        "venue": "International Journal of Production Economics",
+        "rcs": 2,
+        "citation_count": 314,
+        "doi_url": "https://doi.org/10.1016/j.ijpe.2020.107899",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.trf.2020.07.004",
+        "title": "Mobility as a service and sustainable travel behaviour: A thematic analysis study",
+        "authors_short": "Elena Alyavina, Alexandros Nikitas, & Eric Tchouamou Njoya",
+        "year": 2020,
+        "venue": "Transportation Research Part F Traffic Psychology and Behaviour",
+        "rcs": 2,
+        "citation_count": 210,
+        "doi_url": "https://doi.org/10.1016/j.trf.2020.07.004",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.cie.2018.04.037",
+        "title": "The unmanned aerial vehicle routing and trajectory optimisation problem, a taxonomic review",
+        "authors_short": "Walton Pereira Coutinho, Maria Battarra, & Jörg Fliege",
+        "year": 2018,
+        "venue": "Computers & Industrial Engineering",
+        "rcs": 2,
+        "citation_count": 190,
+        "doi_url": "https://doi.org/10.1016/j.cie.2018.04.037",
+        "is_seed": false
+      },
+      {
+        "id": "10.1186/s12913-019-4627-7",
+        "title": "Mathematical modelling for health systems research: a systematic review of system dynamics and agent-based models",
+        "authors_short": "Rachel Cassidy et al.",
+        "year": 2019,
+        "venue": "BMC Health Services Research",
+        "rcs": 2,
+        "citation_count": 154,
+        "doi_url": "https://doi.org/10.1186/s12913-019-4627-7",
+        "is_seed": false
+      },
+      {
+        "id": "10.1007/s42524-021-0178-9",
+        "title": "A literature review of smart warehouse operations management",
+        "authors_short": "Lu Zhen, Haolin Li",
+        "year": 2022,
+        "venue": "Frontiers of Engineering Management",
+        "rcs": 2,
+        "citation_count": 126,
+        "doi_url": "https://doi.org/10.1007/s42524-021-0178-9",
+        "is_seed": false
+      },
+      {
+        "id": "10.1287/msom.2019.0817",
+        "title": "A Review of the Healthcare-Management (Modeling) Literature Published in Manufacturing & Service Operations Management",
+        "authors_short": "Pınar Keskinocak, Nicos Savva",
+        "year": 2019,
+        "venue": "Manufacturing & Service Operations Management",
+        "rcs": 2,
+        "citation_count": 117,
+        "doi_url": "https://doi.org/10.1287/msom.2019.0817",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/en16010146",
+        "title": "Application of Artificial Intelligence for EV Charging and Discharging Scheduling and Dynamic Pricing: A Review",
+        "authors_short": "Qin Chen, Komla Agbenyo Folly",
+        "year": 2022,
+        "venue": "Energies",
+        "rcs": 2,
+        "citation_count": 104,
+        "doi_url": "https://doi.org/10.3390/en16010146",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/su14020911",
+        "title": "Implementing E-Commerce from Logistic Perspective: Literature Review and Methodological Framework",
+        "authors_short": "Ilenia Zennaro, Serena Finco, Martina Calzavara, & Alessandro Persona",
+        "year": 2022,
+        "venue": "Sustainability",
+        "rcs": 2,
+        "citation_count": 91,
+        "doi_url": "https://doi.org/10.3390/su14020911",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/jsac.2018.2869958",
+        "title": "Network Function Virtualization in Dynamic Networks: A Stochastic Perspective",
+        "authors_short": "Xiangle Cheng, Yulei Wu, Geyong Min, & Albert Y. Zomaya",
+        "year": 2018,
+        "venue": "IEEE Journal on Selected Areas in Communications",
+        "rcs": 2,
+        "citation_count": 83,
+        "doi_url": "https://doi.org/10.1109/jsac.2018.2869958",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/electronics8050540",
+        "title": "Congestion Control in V2V Safety Communication: Problem, Analysis, Approaches",
+        "authors_short": "Xiaofeng Liu, Arunita Jaekel",
+        "year": 2019,
+        "venue": "Electronics",
+        "rcs": 2,
+        "citation_count": 82,
+        "doi_url": "https://doi.org/10.3390/electronics8050540",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/tsc.2021.3052139",
+        "title": "Resource Provisioning and Allocation in Function-as-a-Service Edge-Clouds",
+        "authors_short": "Onur Ascigil et al.",
+        "year": 2021,
+        "venue": "IEEE Transactions on Services Computing",
+        "rcs": 2,
+        "citation_count": 70,
+        "doi_url": "https://doi.org/10.1109/tsc.2021.3052139",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.respol.2022.104560",
+        "title": "Governance rigidity, industry evolution, and value capture in platform ecosystems",
+        "authors_short": "Bilgehan Uzunca, Dmitry Sharapov, & Richard Tee",
+        "year": 2022,
+        "venue": "Research Policy",
+        "rcs": 2,
+        "citation_count": 56,
+        "doi_url": "https://doi.org/10.1016/j.respol.2022.104560",
+        "is_seed": false
+      },
+      {
+        "id": "10.1093/heapol/czv062",
+        "title": "Understanding congestion in China’s medical market: an incentive structure perspective",
+        "authors_short": "Zesheng Sun, Shuhong Wang, & Stephen R. Barnes",
+        "year": 2015,
+        "venue": "Health Policy and Planning",
+        "rcs": 2,
+        "citation_count": 56,
+        "doi_url": "https://doi.org/10.1093/heapol/czv062",
+        "is_seed": false
+      },
+      {
+        "id": "10.1109/ojits.2023.3334393",
+        "title": "A Systematic Literature Review on Machine Learning in Shared Mobility",
+        "authors_short": "Julian Teusch et al.",
+        "year": 2023,
+        "venue": "IEEE Open Journal of Intelligent Transportation Systems",
+        "rcs": 2,
+        "citation_count": 33,
+        "doi_url": "https://doi.org/10.1109/ojits.2023.3334393",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/app15179803",
+        "title": "UAV–Ground Vehicle Collaborative Delivery in Emergency Response: A Review of Key Technologies and Future Trends",
+        "authors_short": "Yizhe Wang, Jie Li, Xiaoguang Yang, & Qing Peng",
+        "year": 2025,
+        "venue": "Applied Sciences",
+        "rcs": 2,
+        "citation_count": 32,
+        "doi_url": "https://doi.org/10.3390/app15179803",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.arcontrol.2022.04.010",
+        "title": "Control for smart systems: Challenges and trends in smart cities",
+        "authors_short": "Qing‐Shan Jia et al.",
+        "year": 2022,
+        "venue": "Annual Reviews in Control",
+        "rcs": 2,
+        "citation_count": 30,
+        "doi_url": "https://doi.org/10.1016/j.arcontrol.2022.04.010",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.jsis.2023.101791",
+        "title": "Reconceptualizing platforms in information systems research through the lens of service-dominant logic",
+        "authors_short": "Ruonan Sun, Shirley Diane Gregor",
+        "year": 2023,
+        "venue": "The Journal of Strategic Information Systems",
+        "rcs": 2,
+        "citation_count": 26,
+        "doi_url": "https://doi.org/10.1016/j.jsis.2023.101791",
+        "is_seed": false
+      },
+      {
+        "id": "10.1147/jrd.2019.2960356",
+        "title": "Quantitative modeling in disaster management: A literature review",
+        "authors_short": "Arden Baxter, H. E. Wilborn Lagerman, & Pınar Keskinocak",
+        "year": 2019,
+        "venue": "IBM Journal of Research and Development",
+        "rcs": 2,
+        "citation_count": 25,
+        "doi_url": "https://doi.org/10.1147/jrd.2019.2960356",
+        "is_seed": false
+      },
+      {
+        "id": "10.1016/j.ejor.2024.12.040",
+        "title": "Fifty years of operational research applied to healthcare",
+        "authors_short": "Jeroen Beliën et al.",
+        "year": 2024,
+        "venue": "European Journal of Operational Research",
+        "rcs": 2,
+        "citation_count": 20,
+        "doi_url": "https://doi.org/10.1016/j.ejor.2024.12.040",
+        "is_seed": false
+      },
+      {
+        "id": "10.3390/drones7050301",
+        "title": "Complementarity, Interoperability, and Level of Integration of Humanitarian Drones with Emerging Digital Technologies: A State-of-the-Art Systematic Literature Review of Mathematical Models",
+        "authors_short": "Eleni Aretoulaki, Stavros T. Ponis, & George Plakas",
+        "year": 2023,
+        "venue": "Drones",
+        "rcs": 2,
+        "citation_count": 15,
+        "doi_url": "https://doi.org/10.3390/drones7050301",
+        "is_seed": false
+      },
+      {
+        "id": "W2734981006",
+        "title": "A large neighborhood based matheuristic for the vehicle routing problem with cross-docking and dock resource constraints",
+        "authors_short": "Philippe Grangier, Fabien Lehuédé, Michel Gendreau, & Louis-Martin Rousseau",
+        "year": 2016,
+        "venue": "PolyPublie (École Polytechnique de Montréal)",
+        "rcs": 2,
+        "citation_count": 10,
+        "doi_url": null,
+        "is_seed": false
+      },
+      {
+        "id": "10.48550/arxiv.2212.12677",
+        "title": "Towards a Multimodal Charging Network: Joint Planning of Charging Stations and Battery Swapping Stations for Electrified Ride-Hailing Fleets",
+        "authors_short": "Zhijie Lai, Sen Li",
+        "year": 2022,
+        "venue": "arXiv (Cornell University)",
+        "rcs": 2,
+        "citation_count": 2,
+        "doi_url": "https://doi.org/10.48550/arxiv.2212.12677",
+        "is_seed": false
+      }
+    ],
+    "edges": [],
+    "node_count": 150,
+    "edge_count": 0
+  },
+  "theme_treemap": {
+    "themes": [
+      {
+        "name": "Computer Science",
+        "value": 159,
+        "paper_ids": [
+          "10.1016/j.tre.2024.103787",
+          "10.1016/j.trc.2024.104801",
+          "10.1016/j.ejor.2024.11.028",
+          "10.1016/j.sysarc.2019.02.009",
+          "10.1016/j.ijpe.2020.107899",
+          "10.1109/access.2016.2614689",
+          "10.1016/j.cie.2018.04.037",
+          "10.1515/math-2017-0029",
+          "10.1109/tits.2019.2947408",
+          "10.1109/comst.2022.3203578",
+          "10.1007/s42524-021-0178-9",
+          "10.1016/j.trip.2021.100425",
+          "10.1109/jiot.2022.3172270",
+          "10.3390/en16010146",
+          "10.1109/access.2021.3138048",
+          "10.3390/su14020911",
+          "10.1016/j.ijpe.2022.108751",
+          "10.35833/mpce.2021.000777",
+          "10.1145/3626566",
+          "10.1049/iet-stg.2018.0053"
+        ]
+      },
+      {
+        "name": "Transportation And Mobility Innovations",
+        "value": 74,
+        "paper_ids": [
+          "10.1016/j.tre.2024.103787",
+          "10.1016/j.trc.2024.104801",
+          "10.1016/j.ejor.2024.11.028",
+          "10.1109/tits.2019.2947408",
+          "10.1016/j.ijpe.2022.108751",
+          "10.1287/trsc.2019.0971",
+          "10.1016/j.multra.2024.100164",
+          "10.1109/access.2023.3243264",
+          "10.1109/ojits.2023.3334393",
+          "10.1080/21680566.2023.2179461",
+          "10.1016/j.trb.2022.05.012",
+          "W2566109941",
+          "10.3390/s23010499",
+          "10.1111/itor.13315",
+          "10.5281/zenodo.2155709",
+          "10.3390/futuretransp5030112",
+          "10.1016/j.tra.2025.104450",
+          "10.3390/drones7050301",
+          "10.1007/s11135-021-01282-9",
+          "10.48550/arxiv.2201.12639"
+        ]
+      },
+      {
+        "name": "Business",
+        "value": 55,
+        "paper_ids": [
+          "10.1016/j.tre.2024.103787",
+          "10.3390/logistics5020041",
+          "10.3390/su14020911",
+          "10.1287/trsc.2019.0971",
+          "10.1007/s40866-024-00204-6",
+          "10.1109/ojits.2023.3334393",
+          "10.3390/math12010028",
+          "10.1147/jrd.2019.2960356",
+          "10.4337/9781800370173.00019",
+          "10.48550/arxiv.2201.12639",
+          "10.1016/j.trc.2024.104625",
+          "10.48550/arxiv.2107.12523",
+          "10.1016/j.tra.2026.105046",
+          "10.46299/979-8-89692-722-8.6",
+          "10.14711/thesis-991013401044603412",
+          "10.1007/978-3-030-37966-7",
+          "10.1007/s10551-018-3995-y",
+          "10.1016/j.trf.2020.07.004",
+          "10.1016/j.jik.2024.100532",
+          "10.1787/eadd1094-en"
+        ]
+      },
+      {
+        "name": "Engineering",
+        "value": 54,
+        "paper_ids": [
+          "10.1016/j.tre.2024.103787",
+          "10.1016/j.trc.2024.104801",
+          "10.1016/j.cie.2018.04.037",
+          "10.1109/tits.2019.2947408",
+          "10.1016/j.trip.2021.100425",
+          "10.3390/en16010146",
+          "10.1016/j.ijpe.2022.108751",
+          "10.35833/mpce.2021.000777",
+          "10.3390/s22155834",
+          "10.1109/mcs.2024.3498552",
+          "10.1109/ojits.2023.3334393",
+          "10.3390/math12010028",
+          "W2566109941",
+          "10.1109/access.2020.3035440",
+          "10.5281/zenodo.2155709",
+          "10.3390/futuretransp5030112",
+          "10.1016/j.tra.2025.104450",
+          "10.3390/en12091630",
+          "10.3390/drones7050301",
+          "W2734981006"
+        ]
+      },
+      {
+        "name": "Service (Business)",
+        "value": 45,
+        "paper_ids": [
+          "10.3390/su10093341",
+          "10.3390/math12010028",
+          "10.48550/arxiv.2201.12639",
+          "10.1155/2022/9120129",
+          "10.1016/j.trc.2024.104625",
+          "10.1007/s00291-026-00847-0",
+          "10.48550/arxiv.2207.00885",
+          "10.48550/arxiv.2107.12523",
+          "10.1007/s40860-026-00274-6",
+          "10.48550/arxiv.2602.10628",
+          "10.17635/lancaster/thesis/3241",
+          "10.2139/ssrn.7235878",
+          "W7134997160",
+          "10.1016/j.trf.2020.07.004",
+          "10.1108/josm-08-2017-0191",
+          "10.1016/j.jsis.2023.101791",
+          "10.1287/mnsc.2020.3756",
+          "10.3390/jtaer20010003",
+          "10.1287/serv.2025.0153",
+          "10.1371/journal.pone.0296732"
+        ]
+      },
+      {
+        "name": "Electric Vehicles And Infrastructure",
+        "value": 40,
+        "paper_ids": [
+          "10.1016/j.trc.2024.104801",
+          "10.1016/j.ijpe.2020.107899",
+          "10.1109/access.2016.2614689",
+          "10.1109/tits.2019.2947408",
+          "10.3390/en16010146",
+          "10.35833/mpce.2021.000777",
+          "10.1049/iet-stg.2018.0053",
+          "10.5281/zenodo.2155709",
+          "10.1016/j.tra.2025.104450",
+          "10.3390/su18052191",
+          "10.3390/smartcities9020040",
+          "10.1007/s00291-026-00847-0",
+          "10.3390/automation7020061",
+          "10.1016/j.trc.2026.106037",
+          "10.1016/j.apenergy.2026.128888",
+          "10.21203/rs.3.rs-10115746/v1",
+          "W7134997160",
+          "10.1016/j.trd.2019.02.012",
+          "10.3390/su132212918",
+          "10.1186/s12544-022-00560-3"
+        ]
+      },
+      {
+        "name": "Operations Research",
+        "value": 34,
+        "paper_ids": [
+          "10.1016/j.ejor.2024.11.028",
+          "10.1016/j.ijpe.2020.107899",
+          "10.1016/j.cie.2018.04.037",
+          "10.1109/tits.2019.2947408",
+          "10.3390/en16010146",
+          "10.1016/j.ijpe.2022.108751",
+          "10.35833/mpce.2021.000777",
+          "10.1287/trsc.2019.0971",
+          "10.3390/math12010028",
+          "10.1080/21680566.2023.2179461",
+          "10.3390/s23010499",
+          "10.1016/j.ejor.2024.12.040",
+          "10.4337/9781800370173.00019",
+          "10.1111/itor.13315",
+          "10.48550/arxiv.2201.12639",
+          "10.1155/2022/9120129",
+          "10.32920/ryerson.14647785.v1",
+          "10.48550/arxiv.2207.00885",
+          "10.52326/jss.utm.2024.7(3).03",
+          "10.48550/arxiv.2107.12523"
+        ]
+      },
+      {
+        "name": "Computer Network",
+        "value": 33,
+        "paper_ids": [
+          "10.1016/j.ejor.2024.11.028",
+          "10.1016/j.cie.2018.04.037",
+          "10.1109/comst.2022.3203578",
+          "10.1109/jiot.2022.3172270",
+          "10.1109/access.2021.3138048",
+          "10.1016/j.ijpe.2022.108751",
+          "10.1145/3626566",
+          "W2734981006",
+          "10.48550/arxiv.2411.00728",
+          "10.1016/j.jnca.2021.103316",
+          "10.1111/itor.70073",
+          "10.1109/access.2015.2461602",
+          "10.1016/j.comnet.2019.106984",
+          "10.1109/comst.2021.3059896",
+          "10.1109/comst.2021.3066905",
+          "10.1109/access.2020.2966271",
+          "10.1109/access.2019.2919657",
+          "10.1016/j.phycom.2015.10.006",
+          "10.1109/comst.2019.2897800",
+          "10.1016/j.dcan.2015.02.001"
+        ]
+      }
+    ],
+    "total_papers": 333
+  }
+}

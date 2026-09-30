@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1109/tits.2019.2947408",
+    "rcs": 3,
+    "reasoning": "RL-based dispatch/assignment optimization for ride-hailing fleets is methodologically adjacent to delivery dispatch, but domain is EV ride-hailing with no pricing, priority, or game/control theory. Useful as OR/RL dispatch background only.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/comst.2022.3203578",
+    "rcs": 0,
+    "reasoning": "Survey of wireless backhaul in 5G networks; no connection to food delivery, priority pricing, or any control/OR/game-theoretic model relevant to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s42524-021-0178-9",
+    "rcs": 2,
+    "reasoning": "Operations-management review of smart warehouses; touches logistics/OR efficiency but the context is warehousing, not last-mile delivery, priority pricing, or service-system models.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.trip.2021.100425",
+    "rcs": 3,
+    "reasoning": "Broad survey of deep RL applications in transportation, including dispatch-type problems; methodologically relevant to dynamic dispatch modeling but not specific to delivery, pricing, or priority.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/logistics5020041",
+    "rcs": 0,
+    "reasoning": "Maritime container shipping supply-chain planning review; unrelated to urban food delivery, priority pricing, or any relevant theoretical model.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/jiot.2022.3172270",
+    "rcs": 0,
+    "reasoning": "Survey of AI/computing-communications convergence in 5G/6G networks; no relation to delivery, pricing, or service-system control/OR models.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/en16010146",
+    "rcs": 2,
+    "reasoning": "Reviews dynamic pricing for EV charging scheduling (demand response); pricing-mechanism angle overlaps conceptually, but domain is power grids, not delivery services or priority queues.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2021.3138048",
+    "rcs": 0,
+    "reasoning": "Survey on radio spectrum management for UAVs; uses generic terms like optimization/schemes but substance is wireless spectrum, entirely unrelated to the delivery query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/su14020911",
+    "rcs": 2,
+    "reasoning": "E-commerce logistics literature review and framework (SCND, outbound/reverse logistics, warehousing); OR-flavored background for delivery supply chains but no priority pricing, game, or control models.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.ijpe.2022.108751",
+    "rcs": 5,
+    "reasoning": "Title indicates a review of dynamic vehicle routing with random requests — core OR modeling territory for stochastic delivery dispatch and directly reusable as a building block. Abstract empty, so score capped at 5.",
+    "flag": "abstract_unavailable"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "W7134997160",
+    "rcs": 2,
+    "reasoning": "OR vehicle-routing/clustering optimization, but for e-bike battery swapping — no delivery dispatch, priority pricing, queueing, game or control theory. Wrong application domain; only the OR-optimization flavor tangentially matches.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7128412042",
+    "rcs": 3,
+    "reasoning": "Game theory + graph theory modeling of dynamic autonomous-bus scheduling (stop-skipping, delay minimization, NP-hardness proofs). Relevant OR/game-theoretic method for transport service planning but a different sub-area than delivery priority dispatch.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.35869/11093/10164",
+    "rcs": 0,
+    "reasoning": "Optimization of critical-event management and ML forecasting in SmartGrids. No relation to food delivery, pricing, queueing, game theory, or service-system control.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2507.15143",
+    "rcs": 2,
+    "reasoning": "Multi-agent RL + GNN simulation for urban mobility navigation in vertical cities. RL-based mobility simulation is tangentially relevant, but it concerns route navigation/commute, not delivery dispatch, priority, or pricing. Recent arXiv, no citations.",
+    "flag": "recent_unindexed"
+  },
+  {
+    "paper_id": "10.46299/979-8-89692-722-8.6",
+    "rcs": 1,
+    "reasoning": "Generic textbook-style chapter on managing enterprise logistics business processes. Overlaps only on the logistics keyword; no theoretical OR/game/control models relevant to priority delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.5463/thesis.1040",
+    "rcs": 5,
+    "reasoning": "Dissertation on stochastic modeling/optimization: Markov chains, discrete-event simulation, queueing metamodeling, stochastic approximation. Direct methodological building blocks for the planned simulation, but applications are healthcare/manufacturing/SEO, not delivery pricing.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.14711/thesis-991013401044603412",
+    "rcs": 4,
+    "reasoning": "HKUST thesis on data-driven management of on-demand transportation explicitly covering ride-sourcing, bike-sharing, and food delivery. Right domain, but data-driven management rather than the theoretical OR/game/control model frameworks the query targets.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7111555451",
+    "rcs": 0,
+    "reasoning": "Sparse Hessian approximation and memoryless line-search/trust-region optimization algorithms. Pure numerical optimization with no relation to service systems, delivery, pricing, or game/control theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7113584181",
+    "rcs": 0,
+    "reasoning": "Multistage network DEA assessment of electricity-consumption sustainability across European countries. Energy-policy efficiency analysis; no connection to delivery systems or the requested theory domains.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1145/3485128",
+    "rcs": 0,
+    "reasoning": "Survey of machine learning applications for climate change (smart grids, disaster management). Off-topic for delivery priority modeling despite high citations.",
+    "flag": null
+  }
+]

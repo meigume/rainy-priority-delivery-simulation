@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1109/comst.2018.2862938",
+    "rcs": 1,
+    "reasoning": "Bitrate adaptation for HTTP video streaming; domain is multimedia QoE, not delivery dispatch or pricing. Only superficial overlap via admission control and bandwidth-fluctuation handling.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2020.2966271",
+    "rcs": 0,
+    "reasoning": "Spectrum sharing and cognitive radio for 5G networks; no relation to food delivery, pricing, or service-system theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2019.2919657",
+    "rcs": 0,
+    "reasoning": "5G RAN architecture survey (cloud-RAN, fog-RAN); pure telecommunications, unrelated to paid-priority delivery modeling.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.comnet.2021.108177",
+    "rcs": 1,
+    "reasoning": "Empty abstract; title covers control-theory solutions for computing task offloading in edge/cloud, an unrelated domain. Mentions query keyword 'control theory' but substance is different.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1109/comst.2019.2958784",
+    "rcs": 1,
+    "reasoning": "QoE management and optimization for multimedia streaming via SDN/NFV; video-streaming domain with no delivery or pricing content.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1287/msom.2020.0960",
+    "rcs": 7,
+    "reasoning": "Game-theoretic two-period model of surge pricing with strategic riders/drivers; directly matches the query's game-theory/two-sided-platform pricing dimension and provides an equilibrium framework usable for paid-priority delivery modeling. Well-cited (>100).",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.omega.2015.04.002",
+    "rcs": 5,
+    "reasoning": "Title/topics indicate OR staffing and scheduling under nonstationary demand (queueing theory), directly relevant to rainy-day demand-surge capacity modeling; abstract missing so capped at 5.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1109/comst.2017.2782753",
+    "rcs": 1,
+    "reasoning": "Datacenter network traffic control with priority classes and scheduling; mentions prioritization but in networking, not delivery service systems.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.ijforecast.2021.11.001",
+    "rcs": 3,
+    "reasoning": "Encyclopedic forecasting review; demand prediction is a supporting building block for delivery simulation, but the paper is not about pricing, priority, or queueing mechanisms.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1109/access.2020.3001277",
+    "rcs": 0,
+    "reasoning": "Multi-access edge computing in 5G survey; telecommunications infrastructure, no connection to delivery or service-system economics.",
+    "flag": null
+  }
+]

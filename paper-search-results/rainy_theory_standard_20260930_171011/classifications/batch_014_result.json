@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1016/j.jwb.2024.101611",
+    "rcs": 1,
+    "reasoning": "Qualitative HRM/legitimacy case study of food-delivery platforms (Deliveroo, Uber Eats); despite the food-delivery keyword match, it contains no OR, game-theory, or control models. Off-topic for priority-pricing simulation building blocks.",
+    "flag": "off_topic_despite_keywords"
+  },
+  {
+    "paper_id": "10.36227/techrxiv.19990367.v1",
+    "rcs": 0,
+    "reasoning": "Survey of blockchain-based cybersecurity solutions for smart-city applications; no relation to delivery, priority pricing, OR, game theory, or control theory. Completely off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1155/2022/9066215",
+    "rcs": 3,
+    "reasoning": "Three-party evolutionary game model of shared-accommodation platform subsidy strategy with Lyapunov stability analysis and MATLAB simulation. Provides a game-theory modeling template, but the context (user-attraction subsidies) differs from priority pricing under rain.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3384/diss.diva-154781",
+    "rcs": 1,
+    "reasoning": "Consumer-behavior PhD thesis on collaborative consumption and the sharing economy (Heart & Wallet paradox); no formal OR/game/control model usable for the delivery simulation. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1111/itor.70073",
+    "rcs": 4,
+    "reasoning": "Two-level constrained Stackelberg platform-carrier model with routing optimization and heuristics for mixed freight fleets; offers an OR/game-theory platform framework, but the context is port-hinterland truck platooning, not food-delivery priority. Related but not core.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.54394/jduj2404",
+    "rcs": 1,
+    "reasoning": "Working paper on creative-platform labor and worker autonomy in the platform economy; no modeling relevant to delivery priority, queueing, or mechanism design. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/jtaer20010003",
+    "rcs": 6,
+    "reasoning": "Stylized two-sided pricing model of a takeout platform collaborating with a crowdsourced delivery platform, with network effects, subsidy strategy, and welfare analysis. Directly relevant theoretical model of delivery-platform pricing, though it lacks priority/rain and queueing dimensions. Top reference candidate in this batch.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1017/9781009446594",
+    "rcs": 0,
+    "reasoning": "Political-economy analysis of state-platform capitalism and US-China tech rivalry; unrelated to OR, game-theory, or control models for delivery. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.36948/ijfmr.2026.v08i01.65635",
+    "rcs": 3,
+    "reasoning": "Broad literature review of subscription/freemium/platform business models covering two-sided markets, network effects, and pricing; related domain but a business-model review, not a formal theoretical model usable for simulation.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.4236/ojapps.2026.161019",
+    "rcs": 2,
+    "reasoning": "Design-science study of blockchain/DAO governance and token-based incentives for ride-sharing platforms; platform incentive architecture is adjacent to mechanism design, but the study is exploratory and qualitative, not a theoretical pricing or dispatch model.",
+    "flag": null
+  }
+]

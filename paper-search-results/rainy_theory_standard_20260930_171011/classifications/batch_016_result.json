@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1787/c2ddfc9f-en",
+    "rcs": 0,
+    "reasoning": "OECD policy paper on platform cooperatives and local development; no OR/game/control theory, no delivery or pricing models. Entirely unrelated to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/vehicles8020037",
+    "rcs": 0,
+    "reasoning": "EV transition policy analysis for developing economies using LCA and case studies; no theoretical model for delivery platforms or pricing. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.5040/9781509969418",
+    "rcs": 1,
+    "reasoning": "Legal/regulatory book on digital platform competition (DMA/DSA); overlaps the 'platform' keyword but substance is antitrust law, not game-theoretic or OR models. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1287/serv.2025.0153",
+    "rcs": 3,
+    "reasoning": "Conceptual framework for vehicle-based multi-services including goods delivery; related urban service-operations domain but offers no formal pricing/priority/queueing model usable as a building block. Tangential.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1371/journal.pone.0296732",
+    "rcs": 4,
+    "reasoning": "Analytical model of differentiated-service pricing on a two-sided ride-hailing platform with network externalities; covers the platform-pricing dimension of the query but wrong domain (ride-hailing, no delivery or paid priority).",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2212.12677",
+    "rcs": 2,
+    "reasoning": "OR optimization (nonconcave program, relaxation/decomposition) for EV charging/swapping station planning; same OR toolkit but problem is infrastructure planning, far from delivery priority pricing.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/978-981-95-4893-4",
+    "rcs": 0,
+    "reasoning": "Book on sustainability transitions and industrial policy; no OR/game/control theory and no platform delivery models. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.20944/preprints202512.0726.v1",
+    "rcs": 0,
+    "reasoning": "Critical literature review of dependency theory in the digital age; political-economy critique with no theoretical models for delivery or pricing. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2105.10704",
+    "rcs": 4,
+    "reasoning": "Game-theoretic matching-market models via Nash bargaining (Fisher/Arrow-Debreu); a reusable market-design theory framework addressing the game-theory block, but abstract and unrelated to priority pricing or delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2408.09376",
+    "rcs": 5,
+    "reasoning": "Double-auction matching-and-pricing mechanism for e-hailing fleets with incentive-compatibility, budget-balance, and efficiency guarantees plus numerical tests; closest game-theory building block in this batch, though application is sensing, not paid-priority delivery.",
+    "flag": null
+  }
+]

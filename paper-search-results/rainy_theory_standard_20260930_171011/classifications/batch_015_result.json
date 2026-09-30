@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1596/34606",
+    "rcs": 0,
+    "reasoning": "Country-level Philippines digital-economy report on COVID digitalization; no theoretical model, delivery-priority, pricing, queueing, or control content relevant to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "W3096859136",
+    "rcs": 0,
+    "reasoning": "Australian agriculture technology report; no connection to food delivery, queueing, game theory, or control-theoretic models.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.tre.2025.104268",
+    "rcs": 3,
+    "reasoning": "Deep RL for battery-swap recommendations sits in the dynamic-optimization/RL family the user wants, but the domain (e-mobility batteries) is far from priority food delivery; abstract empty so judged on title only.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "W3121932030",
+    "rcs": 1,
+    "reasoning": "Title's 'Command and Control' superficially matches the control keyword, but the paper is a legal-regulatory history of NHTSA auto-safety rulemaking; substance unrelated.",
+    "flag": "off_topic_despite_keywords"
+  },
+  {
+    "paper_id": "10.1007/s10479-025-06670-0",
+    "rcs": 3,
+    "reasoning": "Evolutionary game theory + system dynamics simulation matches the build-theory-then-simulate pattern, but the substance is sustainable pharma supply-chain policy diffusion, unrelated to delivery priority pricing.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/wevj16100574",
+    "rcs": 0,
+    "reasoning": "Study of EV + autonomous-driving integration in China's mobility ecosystem; no relevance to delivery, queueing, game theory, or control models.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/978-3-031-42224-9_5",
+    "rcs": 0,
+    "reasoning": "Book chapter on circular/sustainable product design; no connection to the delivery-priority or OR/game/control modeling query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.2870/541854",
+    "rcs": 0,
+    "reasoning": "EU migration/asylum policy book chapter on Greece; completely unrelated to the delivery priority topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/su162411045",
+    "rcs": 0,
+    "reasoning": "Business-ecosystem/social-network theory for sustainability transitions with a Tesla case; 'ecosystem' overlap is superficial and the substance is unrelated to platform economics or delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s41109-022-00486-8",
+    "rcs": 1,
+    "reasoning": "Mentions 'platforms' (query keyword) but models social-equality interventions on social media via abstraction hierarchy and network science; unrelated to delivery platform economics or mechanism design.",
+    "flag": "off_topic_despite_keywords"
+  }
+]

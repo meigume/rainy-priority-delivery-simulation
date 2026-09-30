@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "W7143262760",
+    "rcs": 1,
+    "reasoning": "Management 'playbook' on designing/governing digital platform ecosystems across borders; no OR/game/control model, no priority pricing or queueing. Only superficial keyword overlap with platforms/incentives.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.14711/thesis-hdl171501",
+    "rcs": 7,
+    "reasoning": "Direct hit on the query's core mechanism: two-class queueing model with dynamic pricing separating price-sensitive vs wait-sensitive customers, fluid approximations, structural pricing policies and server-allocation. Framework directly reusable for paid-priority delivery simulation despite EV-charging application.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3934/jimo.2026117",
+    "rcs": 3,
+    "reasoning": "Game-theoretic supply-chain model (manufacturer/OF platform/LSPs, cooperation modes, power structures) but applied to NECV adoption in freight, not delivery priority pricing or queueing. Related game-theory domain, different sub-area.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7164633887",
+    "rcs": 1,
+    "reasoning": "Empirical mixed-methods business case for battery-swapping/BaaS in Swedish long-haul trucking; no queueing/pricing/priority theory or control models. Only logistics/platform keyword overlap.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7166406643",
+    "rcs": 0,
+    "reasoning": "Empty abstract and generic title about co-creating vision plans in an education/participatory-research context; no relation to OR/game/control theory or delivery. Off-topic; title-only signal.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "W7166420517",
+    "rcs": 0,
+    "reasoning": "Ecosystem-service hotspot mapping with spatial statistics in Italian regions; unrelated to queueing, pricing, mechanism design, or service-system control. No apparent relation to query.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7166926109",
+    "rcs": 0,
+    "reasoning": "Book of abstracts for a world planning schools congress; urban-planning conference table of contents with no theoretical OR/game/control content relevant to paid-priority delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.2139/ssrn.6949978",
+    "rcs": 3,
+    "reasoning": "Platform pricing paper (commission convergence with inequity aversion) touches the two-sided-platform pricing dimension, but focus is behavioral commission limits, not priority pricing/queueing. Empty abstract caps score; flag for uncertainty.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1007/978-981-95-9965-3_1",
+    "rcs": 2,
+    "reasoning": "Generic book-introduction chapter on platform supply chains and the predict-then-optimize paradigm; mentions optimization/operations but only as broad background with no concrete model or service-priority content.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.2139/ssrn.7142438",
+    "rcs": 2,
+    "reasoning": "Location-bound platform competitive advantage and firm-level rents (transport/sharing-economy topics); related platform domain but about strategy/rents, not priority pricing or queueing/control models. Empty abstract caps score.",
+    "flag": "no_abstract_uncertain"
+  }
+]

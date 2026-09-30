@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.4337/9781800370173.00019",
+    "rcs": 3,
+    "reasoning": "Broad OR methodology review for city logistics (consolidation, resource sharing, dynamic management). Related to urban delivery operations but lacks the queueing/MDP/pricing/priority mechanisms central to the paid-priority query; background-level relevance only.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1080/17477778.2025.2500393",
+    "rcs": 3,
+    "reasoning": "Review of discrete-event simulation + ML/RL integration for general supply chains. Simulation methodology is relevant to the simulate step but this is a generic supply-chain review without food-delivery or priority-pricing theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1111/itor.13315",
+    "rcs": 3,
+    "reasoning": "Survey of car-sharing system optimization (fleet size, relocation, station location). Same urban-mobility OR domain but a different sub-area; no priority pricing, queueing, or delivery-platform mechanisms.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.5281/zenodo.2155709",
+    "rcs": 4,
+    "reasoning": "Queueing-theoretic non-myopic dynamic dispatch and repositioning policy for bimodal ridesharing. Offers a queueing/dispatch model building block usable in simulation, but for passenger ridesharing, not food delivery or priority pricing.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/futuretransp5030112",
+    "rcs": 6,
+    "reasoning": "Dynamic pricing mechanism for a multi-modal meal delivery platform using deep RL with heterogeneous customer choice. Direct hit on meal delivery pricing and resource allocation, though DRL-based and not yet well-cited.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.tra.2025.104450",
+    "rcs": 1,
+    "reasoning": "Abstract empty; title and keywords indicate RL optimization of battery-swapping for e-micromobility. Only superficial reinforcement-learning overlap; unrelated to food delivery or priority pricing.",
+    "flag": "abstract_unavailable"
+  },
+  {
+    "paper_id": "10.1109/access.2020.2986317",
+    "rcs": 1,
+    "reasoning": "Qualitative study of the US Internet-of-Energy and smart grids. Overlap is only weather/climate discussion; nothing on delivery, priority, queueing, or game theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/en12091630",
+    "rcs": 1,
+    "reasoning": "Review of smart-grid operation and control, maintenance, and metering. 'Operation and control' is the only overlap — power-grid control, not service-system control for delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/drones7050301",
+    "rcs": 2,
+    "reasoning": "SLR of mathematical models for humanitarian drone logistics with digital technologies. Logistics optimization context but a very different domain (drones/humanitarian); no relevance to paid-priority food delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "W2734981006",
+    "rcs": 2,
+    "reasoning": "Matheuristic for vehicle routing with cross-docking and dock constraints; abstract is essentially absent. Tangential OR for delivery routing but static — no pricing, priority, or queueing theory.",
+    "flag": "abstract_unavailable"
+  }
+]

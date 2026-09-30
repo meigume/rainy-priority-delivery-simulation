@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1038/s41598-026-71423-3",
+    "rcs": 3,
+    "reasoning": "Lyapunov drift-plus-penalty queue control plus DRL for wearable edge offloading; shares OR/control techniques but the application (compute offloading) is far from paid-priority delivery, so only a tangential building block.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.11575/prism/52064",
+    "rcs": 0,
+    "reasoning": "Resilience of interdependent power-transport networks under EV-charging failures; no delivery, pricing, queueing or game-theoretic content — no apparent relation to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.enbuild.2026.118246",
+    "rcs": 0,
+    "reasoning": "Assessment of air conditioning as climate-change adaptation; unrelated to delivery logistics, queueing, pricing or game theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.24433/co.9906327.v1",
+    "rcs": 4,
+    "reasoning": "Vehicular cloud computing study built on an M/G/1 queueing model, admission rules and coalitional revenue sharing — several transferable OR/game-theory building blocks, but the application is spare computing capacity, not delivery priority.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.20944/preprints202609.0852.v1",
+    "rcs": 5,
+    "reasoning": "Risk-aware reservation admission control with probabilistic occupancy bounds and service-rate simulation — a clean theoretical admission-control model matching one query dimension, though for parking rather than delivery and as an unreviewed preprint.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.38007/ijbdit.2026.070203",
+    "rcs": 0,
+    "reasoning": "Cloud-native lightweight container layout for edge computing; no connection to service-system theory, pricing, queueing or game theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2609.09693",
+    "rcs": 3,
+    "reasoning": "Stable matching under limited attention (deferred acceptance); game-theory/market-design domain but a different sub-area from priority pricing and mechanism design for delivery platforms. Recent arXiv, so freshness not penalized.",
+    "flag": "recent_unindexed"
+  },
+  {
+    "paper_id": "10.48550/arxiv.2609.05057",
+    "rcs": 4,
+    "reasoning": "Online matching on convex bipartite graphs with competitive-ratio analysis; a theoretical model for sequential resource allocation relevant to dynamic dispatch, but adversarial rather than stochastic, so related-but-not-core. Recent arXiv, freshness not penalized.",
+    "flag": "recent_unindexed"
+  },
+  {
+    "paper_id": "10.21203/rs.3.rs-10753567/v1",
+    "rcs": 3,
+    "reasoning": "Game-theoretic workload allocation in heterogeneous data centers; abstract missing, title-only signal suggests game theory in a far-different domain, so capped and uncertain.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1016/j.array.2026.101187",
+    "rcs": 2,
+    "reasoning": "Hierarchical fog task-offloading with an MPSO metaheuristic; only generic resource-allocation overlap with the query's service-system theory — topic mentioned, not central.",
+    "flag": null
+  }
+]

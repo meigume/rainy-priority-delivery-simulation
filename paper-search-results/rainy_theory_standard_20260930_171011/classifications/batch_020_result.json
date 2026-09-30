@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "W7199732964",
+    "rcs": 1,
+    "reasoning": "Qualitative master's thesis on SaaS and platform governance in logistics ecosystems across markets; purely organizational/managerial, no OR, game-theory, or control-theory modeling relevant to delivery pricing.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.2139/ssrn.7261338",
+    "rcs": 0,
+    "reasoning": "Abstract empty; title concerns institutional channels of innovation diffusion (governments, banks, diaspora), with no relation to delivery, pricing, or service-system modeling. Off-topic.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "W7204740762",
+    "rcs": 1,
+    "reasoning": "Book on Industry 4.0 adoption and supply chain resilience for SMEs; mentions supply chains but substance is technology management, not delivery or service-system modeling.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3934/jimo.2026165",
+    "rcs": 6,
+    "reasoning": "Formal price-induced stable matching model on a two-sided platform (posted fee, compensation share, stable assignment, welfare, synthetic experiments); directly reusable mechanism-design/pricing framework matching the game-theory dimension, though in healthcare.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.2760/1618786",
+    "rcs": 0,
+    "reasoning": "EU automotive sector transformation report on electrification and repair-market competition; unrelated to food delivery, pricing, or any target modeling discipline.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.2139/ssrn.7494037",
+    "rcs": 0,
+    "reasoning": "Abstract empty; title and topics concern passenger transport decarbonization (avoid-shift-improve, electrification); no connection to delivery priority pricing or game/control/OR modeling.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.2139/ssrn.7511218",
+    "rcs": 4,
+    "reasoning": "Title suggests equilibrium analysis of ride-pooling platform (integration-competition, social welfare, Cournot), relevant to the game-theory block, but abstract missing prevents confirming model depth; capped per rubric.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "W7214569729",
+    "rcs": 1,
+    "reasoning": "Dissertation on ESG, circular economy, and biodiversity in supply chain management; sustainability governance topic, unrelated to delivery pricing or any target modeling framework.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.7298/767q-vd67",
+    "rcs": 0,
+    "reasoning": "Abstract is only '275 pages' and title 'Feeding People' is too generic; no assessable signal of relevance to delivery modeling.",
+    "flag": "abstract_unavailable"
+  },
+  {
+    "paper_id": "10.36948/ijfmr.2025.v07i06.61711",
+    "rcs": 1,
+    "reasoning": "Smart-cities management/policy paper covering ICT, governance, sustainability; mentions mobility only in passing, no delivery pricing or modeling substance.",
+    "flag": null
+  }
+]

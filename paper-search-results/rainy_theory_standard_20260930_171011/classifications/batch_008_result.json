@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.48550/arxiv.2107.12523",
+    "rcs": 5,
+    "reasoning": "Stochastic programming + distributionally robust optimization for fleet sizing/allocation under uncertain on-demand last-mile demand; a usable OR modeling building block, but no priority pricing or rain dimension.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.trc.2026.106037",
+    "rcs": 4,
+    "reasoning": "Combines M/M/n queueing theory with rolling-horizon optimization to model congestion in an on-demand dial-a-ride service; relevant OR queueing framework, but domain is EV charging rather than food delivery or priority.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.trc.2026.106010",
+    "rcs": 3,
+    "reasoning": "Applied deep RL for demand-responsive transit scheduling; touches dynamic dispatch but is an empirical ML case study, not a theoretical model building block for the user's theory-first simulation.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.apenergy.2026.128888",
+    "rcs": 0,
+    "reasoning": "Review of grid-side impacts of bidirectional dynamic wireless EV charging; no relation to food delivery, priority pricing, or service-system control/queueing theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.21203/rs.3.rs-10115746/v1",
+    "rcs": 3,
+    "reasoning": "Abstract empty; title suggests multi-agent DRL for last-mile delivery e-bike charging coordination, only tangentially related to priority delivery. Capped at 5 per rubric; scored low on domain fit.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1007/s40860-026-00274-6",
+    "rcs": 4,
+    "reasoning": "Stochastic Petri Net analytical model synchronized with a simulator for drone fleet sizing under demand fluctuation; matches the model-then-simulate workflow, but domain is drone delivery with no priority pricing or rain.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2607.04056",
+    "rcs": 6,
+    "reasoning": "Formulates Dynamic Order Fulfillment as an MDP with dynamic stochastic arrivals and delivery-policy optimization; a direct OR theory framework adaptable to priority dispatch simulation. Not foundational or pricing-focused.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.4108/eetsis.13268",
+    "rcs": 0,
+    "reasoning": "Blockchain/data-security governance for distributed digital art platforms; no overlap with delivery operations, queueing, pricing, or game theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.48550/arxiv.2606.13891",
+    "rcs": 1,
+    "reasoning": "Mentions deep reinforcement learning, but the paper is about on-device embedded RL runtime resource management; unrelated to service systems or delivery dispatch.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.22616/erdev.2026.25.tf019",
+    "rcs": 4,
+    "reasoning": "Queueing-network (M(t)/M/1/N) digital twin of a logistics chain with peak-load surge and service-denial analysis; relevant OR congestion modeling under demand surges, though not food-delivery-specific or priority pricing.",
+    "flag": null
+  }
+]

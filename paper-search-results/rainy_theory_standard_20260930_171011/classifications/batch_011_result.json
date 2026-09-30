@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1007/978-3-030-37966-7",
+    "rcs": 0,
+    "reasoning": "Book on transport decarbonization and digitalization energy trends; no connection to delivery priority, queueing, pricing, or dispatch modeling.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.6028/nist.sp.1270",
+    "rcs": 0,
+    "reasoning": "NIST standard on identifying and managing bias in AI; unrelated to food delivery operations, control, or game-theoretic models.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s10551-018-3995-y",
+    "rcs": 1,
+    "reasoning": "Abstract missing; title-only signal about inclusive business/social innovation at the base of the pyramid, clearly off-topic for delivery priority models.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.1007/978-3-030-51110-4",
+    "rcs": 0,
+    "reasoning": "Introductory book on ethics in robotics and AI; no relation to operations research, control theory, or pricing mechanisms for delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.trf.2020.07.004",
+    "rcs": 2,
+    "reasoning": "Qualitative thematic analysis of MaaS travel-behavior uptake; a mobility platform context but no delivery, priority pricing, or any formal model.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.trd.2019.02.012",
+    "rcs": 1,
+    "reasoning": "Synthesis of user perceptions in electric/shared/automated mobility transitions; empirical user studies, no theory or model relevant to delivery dispatch.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1287/msom.2020.0952",
+    "rcs": 7,
+    "reasoning": "Dynamic programming for heterogeneous-type demand-supply matching with priority-hierarchy and match-down-to optimal policies; direct theoretical building block for delivery dispatch modeling, well-cited MSOM paper.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.jmse.2020.03.002",
+    "rcs": 3,
+    "reasoning": "Conceptual IoT/big-data supply-chain planning and coordination piece; operations domain but no queueing, pricing, or priority model for delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1108/josm-08-2017-0191",
+    "rcs": 3,
+    "reasoning": "Delphi-based research agenda for service operations; relevant domain but a meta question list with no theoretical model usable for the simulation.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1007/s00778-021-00671-8",
+    "rcs": 0,
+    "reasoning": "VLDB survey on bias/unfairness in data management and ML decision support; unrelated to delivery operations, pricing, or control theory.",
+    "flag": null
+  }
+]

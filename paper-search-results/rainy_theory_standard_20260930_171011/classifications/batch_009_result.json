@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1016/j.tra.2026.105046",
+    "rcs": 4,
+    "reasoning": "Title signals a revenue-management/pricing model for a mobility service — covers the pricing dimension but for microtransit, not paid-priority delivery. Abstract missing, so score capped at 5.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "10.48550/arxiv.2602.10628",
+    "rcs": 5,
+    "reasoning": "Queueing-theory framework (Erlang-S with stochastic server availability, fluid/diffusion approximations, staffing) usable as a service-side building block for rainy delivery, but lacks the priority/pricing mechanism. Recent arXiv, so not penalized for zero citations.",
+    "flag": "recent_unindexed"
+  },
+  {
+    "paper_id": "10.47772/ijriss.2026.10100211",
+    "rcs": 4,
+    "reasoning": "MARL architecture for logistics grounded in MDPs and stochastic games — OR-flavored but generic, with no priority pricing or mechanism design. Weak theoretical building block for paid-priority delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7154922489",
+    "rcs": 7,
+    "reasoning": "Direct hit: models a station as a finite-buffer two-class priority queue and derives optimal service-control/threshold policies minimizing waiting costs, validated by simulation. Close analog of priority service for paid-priority delivery, though in a railway setting.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.17635/lancaster/thesis/3241",
+    "rcs": 6,
+    "reasoning": "MDP plus index heuristics and ADP/RL for dynamic mobile-server allocation in stochastic networks — a strong dispatch building block for courier allocation. Lacks priority pricing, so not a full hit.",
+    "flag": null
+  },
+  {
+    "paper_id": "W7162826191",
+    "rcs": 4,
+    "reasoning": "Last-mile delivery RL optimization framed as an MDP, but an applied case study (Bogotá) with no priority pricing or reusable theoretical model. Related to delivery operations only.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.7166/37-1-3254",
+    "rcs": 1,
+    "reasoning": "Warehouse digital-twin slotting/RFID optimization — no link to delivery priority, pricing, queueing, or game theory. Off-topic for the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3934/jimo.2026136",
+    "rcs": 3,
+    "reasoning": "OR routing optimization under heavy rain, but for emergency rescue rather than paid-priority delivery. Rain-affected speed modeling is the only link to the query context.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.2139/ssrn.7235878",
+    "rcs": 3,
+    "reasoning": "No abstract; title about LLM-agent behavioral simulation for transportation service platforms is only weakly related to platform simulation. No theory/pricing substance visible, so score capped and uncertain.",
+    "flag": "no_abstract_uncertain"
+  },
+  {
+    "paper_id": "W7214136115",
+    "rcs": 1,
+    "reasoning": "Fairness-performance trade-offs in random forests — unrelated despite Pareto/multi-objective keyword overlap. Off-topic.",
+    "flag": null
+  }
+]

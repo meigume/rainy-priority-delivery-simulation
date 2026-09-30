@@ -1,0 +1,62 @@
+[
+  {
+    "paper_id": "10.1016/j.jnca.2021.103316",
+    "rcs": 0,
+    "reasoning": "Blockchain-IoT platform architecture for car-sharing/leasing; no queueing, pricing, dispatch, or game-theoretic modeling relevant to priority food delivery. No relation to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.jik.2024.100532",
+    "rcs": 1,
+    "reasoning": "Only the 'Digital Platforms' topic tag overlaps the two-sided-platform dimension; substance is AI-enabled business-model theory for competitive advantage, not pricing/mechanism design. Off-topic for delivery modeling.",
+    "flag": "off_topic_despite_keywords"
+  },
+  {
+    "paper_id": "10.1787/eadd1094-en",
+    "rcs": 0,
+    "reasoning": "OECD policy paper on how digitalization should reshape innovation policy; no operations-research, game-theory, or control models for service systems. Unrelated to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1016/j.respol.2022.104560",
+    "rcs": 2,
+    "reasoning": "Theoretical framework on platform governance, bargaining power, and value capture; closest to the two-sided-platforms dimension but is strategic management, not mechanism design or an operational model usable in simulation.",
+    "flag": "off_topic_despite_keywords"
+  },
+  {
+    "paper_id": "10.1017/lsi.2021.56",
+    "rcs": 0,
+    "reasoning": "Law/social-science analysis of China's Social Credit System and data governance; no relevance to priority pricing, queueing, or any of the three theory disciplines. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1017/beq.2022.40",
+    "rcs": 0,
+    "reasoning": "Sociological (Bourdieu-based) framework of platform power and organized immaturity; no formal theoretical model usable for delivery-service simulation. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3390/su132212918",
+    "rcs": 0,
+    "reasoning": "Bibliometric review of sustainable-mobility literature; descriptive mapping, no theoretical models for dispatch, pricing, or queueing. Unrelated to the query.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.62986/dp2018.11",
+    "rcs": 0,
+    "reasoning": "National scoping study on Fourth Industrial Revolution readiness in the Philippines; policy context with no service-system modeling. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1787/24108871",
+    "rcs": 0,
+    "reasoning": "Transport policy report classifying micromobility vehicle types and safety; not a theoretical model for priority delivery or service systems. Off-topic.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.1080/17441056.2015.1033215",
+    "rcs": 0,
+    "reasoning": "EU competition-law analysis of Intel's exclusivity rebates; legal treatment of pricing, not an economic/OR model for priority delivery. Off-topic.",
+    "flag": null
+  }
+]

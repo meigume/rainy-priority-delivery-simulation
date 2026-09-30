@@ -1,0 +1,32 @@
+[
+  {
+    "paper_id": "10.48550/arxiv.2607.29439",
+    "rcs": 7,
+    "reasoning": "Direct hit on the control-theory dimension: theoretical analysis of admission control in stochastic service systems with state-dependent arrivals, using stochastic ordering to characterize when control reduces congestion. A clean model framework usable for the simulation; not yet foundational (2026 preprint).",
+    "flag": null
+  },
+  {
+    "paper_id": "10.18280/ijsse.160720",
+    "rcs": 3,
+    "reasoning": "Game-theoretic routing for SDN networks under link failures (potential game, best-response dynamics, Nash equilibrium). Game-theory framework is related, but the domain is network routing, far from service-system/platform priority pricing for delivery.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.53479/44185",
+    "rcs": 1,
+    "reasoning": "Empirical study of air pollution effects on Madrid housing prices; uses a bad weather index only as a control. Mentions a weather keyword but substance is housing economics, unrelated to delivery priority, queueing, or game/control theory.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.3389/frsut.2026.1876343",
+    "rcs": 0,
+    "reasoning": "Data-driven forecasting of Peruvian tourist flows with SARIMA/ML models. No connection to delivery, priority pricing, or any OR/game/control theory dimension of the query; purely an applied forecasting case study.",
+    "flag": null
+  },
+  {
+    "paper_id": "10.21203/rs.3.rs-10475510/v1",
+    "rcs": 3,
+    "reasoning": "Abstract is empty; title and keywords point to a DRL/MDP + queueing + discrete-event-simulation orchestration framework, relevant to the OR/simulation dimension but in an emergency-department healthcare context, not delivery. Capped and rounded down on missing abstract.",
+    "flag": "no_abstract_uncertain"
+  }
+]

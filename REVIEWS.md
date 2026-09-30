@@ -859,3 +859,29 @@
 ### Required correction
 - 无需修正。P13 部分成立与 state 负结果如实记录；P8（动态补偿）列为
   下一步最可能翻盘的杠杆。
+
+## Review of P-20260930-r29
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 三条边界记录，`docs/r29-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS。**锚点 A** pred_min_load=inf 且 load_lookahead=0 vs R24(False)
+  vs R23（3 seed × 6 情景逐订单）；**锚点 B** pred_min_load=0 vs R24(True)
+  （3 seed × 6 情景逐订单）；**锚点 G** b_comp_mode="fixed" vs R28（3 seed ×
+  6 情景逐订单，含利润会计一致）；**_b_comp_cost 会计**（fixed=10×迟到数、
+  dynamic=10×Σ(max(0,delay-slack)/slack) 单测通过）；**P8 结果可复算**
+  （dynamic 利润 > fixed 且未全部盈利）；**数据完整**（6 情景，CSV 一致）。
+- 对抗：B_COMP 基准扫描（改善随基准线性；B_COMP=0 时 fixed==dynamic）；
+  3-seed 稳定性（high_peak 改善 1/3 seed）；全部情景盈利面（medium_peak
+  seed 20260910 盈利 +1.76——翻盘发现）；阈值交互（high_offpeak 不触发）。
+
+### Decisive issues
+- P8 弱版本成立（动态补偿改善利润、改善随基准线性）——固定 10 元多赔；
+- P8 强版本部分成立但 seed 敏感（medium_peak 1/3 seed 翻盘）——"平台不
+  赚钱"非绝对；
+- 平台不赚钱根因细化为"收入-成本缺口 + 随机性"——补偿是必要不充分修复。
+
+### Required correction
+- 无需修正。P8 部分成立与翻盘 seed 敏感如实记录；收入端杠杆（P9）列为
+  下一步候选。

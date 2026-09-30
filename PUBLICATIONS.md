@@ -890,3 +890,32 @@ P8（动态补偿）可能是更本质的杠杆。开发期修正：state 初版
 裁决 `ACCEPT-FEASIBLE`（限定句 + 三条边界记录，
 `docs/r28-editorial-decision.md`）。
 **Depends on:** P-20260923-r27（剩余时间加权负载，R28 是其阈值优化）
+
+## [P-20260930-r29] 动态 B 补偿（R29，优化阶段第二十二版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 补偿模式）
+**Claim:** **P8 部分成立**——（1）弱版本成立：动态补偿（按 B 实际延误计价）
+改善平台利润：大世界 6 情景合计 -69.03 → -56.18（少亏 12.85），high_offpeak
+少亏 64%；小世界 high_peak 改善随 B_COMP 基准线性增长（+2.41/+4.81/+9.62
+对应 B_COMP=5/10/20）——固定 10 元确实"多赔"；（2）强版本部分成立但 seed
+敏感：medium_peak 在 dynamic 下 seed 20260910 盈利 +1.76（3 seed：
+-11.19/+1.76/-2.41）——动态补偿在个别随机世界下真正翻盘，但多数 seed 仍亏；
+"系统性翻盘"未获支持，"不可能翻盘"也被证伪；（3）平台不赚钱根因从"补偿
+结构失衡"细化为"收入-成本结构性缺口 + 随机性"——动态补偿是必要不充分的
+修复，收入端（优先费/需求弹性）可能是更本质的杠杆。
+**Method and evidence:** `r29_dynamic_comp.py`（SHA-256
+`33B6FA55AA7CFBBF91E06D1DE14EC40D660FBFAEA2ED1AC77FB35B77B6B283C5`，
+LF 规范化）；等价锚点 b_comp_mode="fixed" == R28、min_load=0==R24(True)、
+min_load=inf 且 la=0==R24(False)==R23（3 seed × 6 情景逐订单）；复现
+`python .\r29_reproduction_review.py`（三锚点 + _b_comp_cost 会计 + P8 结果
+可复算 + 数据完整）；对抗 `python .\r29_adversarial_sweep.py`（B_COMP 基准
+扫描 + 3-seed 稳定 + 全部情景盈利面 + 阈值交互）。
+**Observed results:** r29_results.json/csv、r29_results_dyn.json（dynamic
+主结果）、r29_adversarial_results.json。
+**Analysis and limits:** 补偿模式/B_COMP [S]；radial 单图实例（协议塌缩
+继承）；medium_peak 1/3 seed 翻盘证明"平台不赚钱"非绝对。开发期修正：对抗
+B_COMP 扫描参数未传入，用 monkeypatch r29.B_COMP 修复。裁决
+`ACCEPT-FEASIBLE`（限定句 + 三条边界记录，
+`docs/r29-editorial-decision.md`）。
+**Depends on:** P-20260930-r28（负载阈值优化，R29 是其补偿结构改进）

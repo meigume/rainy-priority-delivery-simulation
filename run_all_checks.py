@@ -46,6 +46,7 @@ SELF_CHECKS = [
     "r26_future_load.py",
     "r27_time_weighted.py",
     "r28_threshold_opt.py",
+    "r29_dynamic_comp.py",
 ]
 
 REVIEWS = [
@@ -81,6 +82,7 @@ REVIEWS = [
     ["r26_reproduction_review.py"],
     ["r27_reproduction_review.py"],
     ["r28_reproduction_review.py"],
+    ["r29_reproduction_review.py"],
 ]
 
 

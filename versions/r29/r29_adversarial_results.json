@@ -1,0 +1,144 @@
+{
+  "model_spec_id": "r29-dynamic-comp-1.0 (adversarial)",
+  "comp_base_scan": [
+    {
+      "b_comp": 0.0,
+      "high_offpeak": {
+        "profit_fixed": 0.0,
+        "profit_dynamic": 0.0,
+        "delta": 0.0
+      },
+      "high_peak": {
+        "profit_fixed": 0.0,
+        "profit_dynamic": 0.0,
+        "delta": 0.0
+      }
+    },
+    {
+      "b_comp": 5.0,
+      "high_offpeak": {
+        "profit_fixed": 0.0,
+        "profit_dynamic": 0.0,
+        "delta": 0.0
+      },
+      "high_peak": {
+        "profit_fixed": -5.0,
+        "profit_dynamic": -2.5942200821953634,
+        "delta": 2.4057799178046366
+      }
+    },
+    {
+      "b_comp": 10.0,
+      "high_offpeak": {
+        "profit_fixed": 0.0,
+        "profit_dynamic": 0.0,
+        "delta": 0.0
+      },
+      "high_peak": {
+        "profit_fixed": -10.0,
+        "profit_dynamic": -5.188440164390727,
+        "delta": 4.811559835609273
+      }
+    },
+    {
+      "b_comp": 20.0,
+      "high_offpeak": {
+        "profit_fixed": 0.0,
+        "profit_dynamic": 0.0,
+        "delta": 0.0
+      },
+      "high_peak": {
+        "profit_fixed": -20.0,
+        "profit_dynamic": -10.376880328781453,
+        "delta": 9.623119671218547
+      }
+    }
+  ],
+  "seed_stability": {
+    "high_offpeak": {
+      "deltas": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_positive": false,
+      "median_delta": 0.0
+    },
+    "high_peak": {
+      "deltas": [
+        4.811559835609273,
+        0.0,
+        0.0
+      ],
+      "all_positive": false,
+      "median_delta": 0.0
+    }
+  },
+  "all_scenarios_profit": {
+    "low_offpeak": {
+      "profits_3seeds": [
+        0.0,
+        -0.8860042250477447,
+        0.0
+      ],
+      "all_negative": true
+    },
+    "low_peak": {
+      "profits_3seeds": [
+        -2.0886181569648956,
+        -1.0100837863512595,
+        -0.7207275638472304
+      ],
+      "all_negative": true
+    },
+    "medium_offpeak": {
+      "profits_3seeds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_negative": true
+    },
+    "medium_peak": {
+      "profits_3seeds": [
+        -11.187895088010727,
+        1.7603180069419864,
+        -2.408882142812665
+      ],
+      "all_negative": false
+    },
+    "high_offpeak": {
+      "profits_3seeds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_negative": true
+    },
+    "high_peak": {
+      "profits_3seeds": [
+        -5.188440164390727,
+        0.0,
+        0.0
+      ],
+      "all_negative": true
+    },
+    "_summary": {
+      "any_profit_any_scenario": true
+    }
+  },
+  "threshold_interaction": [
+    {
+      "threshold": 1.0,
+      "profit_fixed": 0.0,
+      "profit_dynamic": 0.0,
+      "delta": 0.0
+    },
+    {
+      "threshold": 1.5,
+      "profit_fixed": 0.0,
+      "profit_dynamic": 0.0,
+      "delta": 0.0
+    }
+  ]
+}

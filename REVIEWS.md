@@ -950,3 +950,35 @@
 - 无需修正。开发期失误如实记录：μ 扫描第一轮误用 fixed 口径（未传
   --b-comp-mode dynamic）——失误转化为发现（fixed 阶梯 margin 稀疏、
   加成无咬合），fixed 结果存档为 r31_results_mu*_fixed.*。
+
+## Review of P-20261001-r32
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r32-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS。**锚点 W** demand_mode="power" vs R31（gate on dyn +
+  gate off fixed 双配置，3 seed × 6 情景逐订单，含利润会计一致）；
+  **WTP 行级记账**（C⟺w≥fee、n_applied=#{w≥fee} 重算一致、跨 seed
+  标签相同=塌缩继承的可复算表述）；**P9 结果可复算**（n_applied 随 fee
+  单调递减、fee=5 合计 -21.44）；**数据完整**（4 费率 × 6 情景，CSV 一致）。
+- 对抗：gate on/off（门槛在 fee=5 继续拦亏：high_peak -19.25→-13.22）；
+  WTP 尺度敏感性（μ=1.55 全负 / 校准 3.11 全负 / **6.21 双情景转正**
+  medium_peak +2.36、high_peak fee=10 +5.75——可行性由右尾决定）；
+  3-seed（fee=5 最稳全非负、高费率脆弱）；B 替代检查（high_peak n_b
+  110→153、迟到 B 1→6 随 fee——机制保持）。自检：收入势闭式峰
+  fee=μ、gate-off 记账重算一致。
+
+### Decisive issues
+- P9 第一阶段成立（收入端响应恢复；"定价最优≈分布尺度"方向性支持）；
+- **项目根因链定位完成**：补偿结构（R29 修）→决策内生化（R30/R31 修）
+  →支付意愿不足（R32 定位，未修）——"平台结构性不赚钱"的最终归属在
+  需求侧客群结构；
+- 塌缩继承如实记录（wtp 标签跨 seed 相同；wtp vs power 的 fee=5 利润差
+  是组成重排而非模型优劣——两模式申请率同为 0.20）。
+
+### Required correction
+- 无需修正。开发期如实记录：WTP 校准自检初版按"聚合 10 seed"设计，
+  因 _derived 协议塌缩（流 key 不含 seed）聚合无效——改为公式级长序列
+  检查（P(w≥fee)=exp(−fee/μ)，0.02 容差），塌缩后果写入 docstring 与
+  裁决边界记录。

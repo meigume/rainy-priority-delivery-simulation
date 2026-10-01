@@ -987,3 +987,36 @@ r31_adversarial_results.json。
 margin 稀疏性。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
 `docs/r31-editorial-decision.md`）。
 **Depends on:** P-20261001-r30（盈亏门槛，R31 是其鲁棒化与联合设计检验）
+
+## [P-20261001-r32] 需求内生化（R32，优化阶段第二十五版，P9 第一阶段）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] WTP 需求流）
+**Claim:** **P9 第一阶段成立**——（1）需求内生化（demand_mode="wtp"：
+订单级支付意愿 w=−μ·ln(1−u)，申请 iff w≥fee，μ 校准使 fee=5 申请率
+=P_PRIORITY=0.20）恢复收入端响应：low_peak 首现正利润（fee=10 +7.03），
+费率景观从幂律"平收入退化"变为收入势 vs B 替代的真权衡（fee=5 合计
+-21.44 最优；高费率下 high_peak n_b 110→153、迟到 B 1→6）；
+（2）**付费优先的可行性由 WTP 分布右尾决定**：μ 翻倍（6.21）后
+medium_peak（+2.36）与 high_peak（fee=10，+5.75）系统性转正——同一个
+机制、门槛、补偿制度，只改客群支付意愿分布，平台从全面亏损转系统盈利；
+（3）门槛拦亏价值保持（fee=5 high_peak -19.25→-13.22）——P16 与 P9
+互补；（4）**根因链定位完成**：平台不赚钱 = 补偿结构（R29 修）+ 决策
+内生化（R30/R31 修）+ 支付意愿不足（R32 定位，未修）。
+**Method and evidence:** `r32_wtp_demand.py`（SHA-256
+`26A4F68E6732ECFE96D218B784BBF4E02DC6A3DE0AFE07852AB5E6D6092BEC14`，
+LF 规范化）；等价锚点 demand_mode="power" == R31（双配置 3 seed × 6
+情景逐订单）；复现 `python .\r32_reproduction_review.py`（锚点 W + WTP
+行级记账 + 跨 seed 标签塌缩可复算 + P9 可复算 + 数据完整）；对抗
+`python .\r32_adversarial_sweep.py`（gate on/off + μ 尺度敏感性 + 3-seed
++ B 替代 + 收入势闭式自检）。
+**Observed results:** r32_results_wtp_fee{5,10,20,40}.json/csv、
+r32_adversarial_results.json。
+**Analysis and limits:** WTP 分布族（指数）/μ/fee [S]；radial 单图实例
++ 协议塌缩继承（WTP 流 key 不含 seed——wtp 标签跨 seed 相同，wtp vs
+power 的 fee=5 利润差是组成重排非模型优劣）；战略顾客行为（P9 完整版）
+未建模。开发期记录：校准自检初版聚合 10 seed 因塌缩无效，改为公式级
+长序列检查。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
+`docs/r32-editorial-decision.md`）。
+**Depends on:** P-20261001-r31（门槛加成与定价×准入交互，R32 解锁其
+定价端）

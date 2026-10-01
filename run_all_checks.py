@@ -50,6 +50,7 @@ SELF_CHECKS = [
     "r29_dynamic_comp.py",
     "r30_margin_gate.py",
     "r31_gate_markup.py",
+    "r32_wtp_demand.py",
 ]
 
 REVIEWS = [
@@ -88,6 +89,7 @@ REVIEWS = [
     ["r29_reproduction_review.py"],
     ["r30_reproduction_review.py"],
     ["r31_reproduction_review.py"],
+    ["r32_reproduction_review.py"],
 ]
 
 

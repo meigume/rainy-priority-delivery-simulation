@@ -1,0 +1,386 @@
+{
+  "model_spec_id": "r32-wtp-demand-1.0 (adversarial)",
+  "gate_off_scan": [
+    {
+      "fee": 5.0,
+      "medium_peak": {
+        "profit_off": -3.9011297266289393,
+        "profit_on": 0.0,
+        "n_inserted_off": 1,
+        "n_inserted_on": 0,
+        "income_on": 0.0,
+        "n_applied_on": 32
+      },
+      "high_peak": {
+        "profit_off": -19.253201379798426,
+        "profit_on": -13.216144072560837,
+        "n_inserted_off": 5,
+        "n_inserted_on": 1,
+        "income_on": 5.0,
+        "n_applied_on": 43
+      }
+    },
+    {
+      "fee": 10.0,
+      "medium_peak": {
+        "profit_off": 0.0,
+        "profit_on": 0.0,
+        "n_inserted_off": 0,
+        "n_inserted_on": 0,
+        "income_on": 0.0,
+        "n_applied_on": 7
+      },
+      "high_peak": {
+        "profit_off": -16.42288807829605,
+        "profit_on": -16.42288807829605,
+        "n_inserted_off": 1,
+        "n_inserted_on": 1,
+        "income_on": 10.0,
+        "n_applied_on": 9
+      }
+    },
+    {
+      "fee": 20.0,
+      "medium_peak": {
+        "profit_off": 0.0,
+        "profit_on": 0.0,
+        "n_inserted_off": 0,
+        "n_inserted_on": 0,
+        "income_on": 0.0,
+        "n_applied_on": 1
+      },
+      "high_peak": {
+        "profit_off": -102.02318604807152,
+        "profit_on": -102.02318604807152,
+        "n_inserted_off": 0,
+        "n_inserted_on": 0,
+        "income_on": 0.0,
+        "n_applied_on": 1
+      }
+    }
+  ],
+  "wtp_mu_scan": [
+    {
+      "mu_scale": 0.5,
+      "mu": 1.5533373363990297,
+      "medium_peak": {
+        "5": {
+          "profit": 0.0,
+          "n_applied": 7,
+          "n_inserted": 0,
+          "income": 0.0
+        },
+        "10": {
+          "profit": 0.0,
+          "n_applied": 1,
+          "n_inserted": 0,
+          "income": 0.0
+        },
+        "20": {
+          "profit": 0.0,
+          "n_applied": 0,
+          "n_inserted": 0,
+          "income": 0.0
+        }
+      },
+      "high_peak": {
+        "5": {
+          "profit": -21.42288807829605,
+          "n_applied": 9,
+          "n_inserted": 1,
+          "income": 5.0
+        },
+        "10": {
+          "profit": -102.02318604807152,
+          "n_applied": 1,
+          "n_inserted": 0,
+          "income": 0.0
+        },
+        "20": {
+          "profit": -25.808054733005292,
+          "n_applied": 0,
+          "n_inserted": 0,
+          "income": 0.0
+        }
+      }
+    },
+    {
+      "mu_scale": 1.0,
+      "mu": null,
+      "medium_peak": {
+        "5": {
+          "profit": 0.0,
+          "n_applied": 32,
+          "n_inserted": 0,
+          "income": 0.0
+        },
+        "10": {
+          "profit": 0.0,
+          "n_applied": 7,
+          "n_inserted": 0,
+          "income": 0.0
+        },
+        "20": {
+          "profit": 0.0,
+          "n_applied": 1,
+          "n_inserted": 0,
+          "income": 0.0
+        }
+      },
+      "high_peak": {
+        "5": {
+          "profit": -13.216144072560837,
+          "n_applied": 43,
+          "n_inserted": 1,
+          "income": 5.0
+        },
+        "10": {
+          "profit": -16.42288807829605,
+          "n_applied": 9,
+          "n_inserted": 1,
+          "income": 10.0
+        },
+        "20": {
+          "profit": -102.02318604807152,
+          "n_applied": 1,
+          "n_inserted": 0,
+          "income": 0.0
+        }
+      }
+    },
+    {
+      "mu_scale": 2.0,
+      "mu": 6.213349345596119,
+      "medium_peak": {
+        "5": {
+          "profit": 2.356266034559365,
+          "n_applied": 57,
+          "n_inserted": 1,
+          "income": 5.0
+        },
+        "10": {
+          "profit": 1.0988702733710607,
+          "n_applied": 32,
+          "n_inserted": 1,
+          "income": 10.0
+        },
+        "20": {
+          "profit": 0.0,
+          "n_applied": 7,
+          "n_inserted": 0,
+          "income": 0.0
+        }
+      },
+      "high_peak": {
+        "5": {
+          "profit": 4.808429304927791,
+          "n_applied": 82,
+          "n_inserted": 2,
+          "income": 10.0
+        },
+        "10": {
+          "profit": 5.746798620201574,
+          "n_applied": 43,
+          "n_inserted": 5,
+          "income": 50.0
+        },
+        "20": {
+          "profit": -6.422888078296051,
+          "n_applied": 9,
+          "n_inserted": 1,
+          "income": 20.0
+        }
+      }
+    }
+  ],
+  "seed_stability": {
+    "medium_peak": {
+      "5": [
+        2.2369536315190928,
+        2.7817910709358658,
+        0.0
+      ],
+      "10": [
+        1.1756326586269008,
+        -3.8608514315271805,
+        -2.3169796515377925
+      ],
+      "20": [
+        0.0,
+        -6.379686740947591,
+        -2.3169796515377357
+      ]
+    },
+    "high_peak": {
+      "5": [
+        2.5192627894014494,
+        0.0,
+        0.0
+      ],
+      "10": [
+        -0.4518159845358696,
+        0.0,
+        0.0
+      ],
+      "20": [
+        -20.531530887105475,
+        -7.445832684996901,
+        0.0
+      ]
+    }
+  },
+  "b_substitution": {
+    "5": {
+      "low_offpeak": {
+        "n_applied": 11,
+        "n_b": 41,
+        "n_c": 11,
+        "late_b": 0
+      },
+      "low_peak": {
+        "n_applied": 28,
+        "n_b": 74,
+        "n_c": 28,
+        "late_b": 0
+      },
+      "medium_offpeak": {
+        "n_applied": 12,
+        "n_b": 48,
+        "n_c": 12,
+        "late_b": 0
+      },
+      "medium_peak": {
+        "n_applied": 32,
+        "n_b": 79,
+        "n_c": 32,
+        "late_b": 0
+      },
+      "high_offpeak": {
+        "n_applied": 13,
+        "n_b": 55,
+        "n_c": 13,
+        "late_b": 1
+      },
+      "high_peak": {
+        "n_applied": 43,
+        "n_b": 110,
+        "n_c": 43,
+        "late_b": 1
+      }
+    },
+    "10": {
+      "low_offpeak": {
+        "n_applied": 1,
+        "n_b": 51,
+        "n_c": 1,
+        "late_b": 0
+      },
+      "low_peak": {
+        "n_applied": 6,
+        "n_b": 96,
+        "n_c": 6,
+        "late_b": 0
+      },
+      "medium_offpeak": {
+        "n_applied": 1,
+        "n_b": 59,
+        "n_c": 1,
+        "late_b": 0
+      },
+      "medium_peak": {
+        "n_applied": 7,
+        "n_b": 104,
+        "n_c": 7,
+        "late_b": 0
+      },
+      "high_offpeak": {
+        "n_applied": 1,
+        "n_b": 67,
+        "n_c": 1,
+        "late_b": 0
+      },
+      "high_peak": {
+        "n_applied": 9,
+        "n_b": 144,
+        "n_c": 9,
+        "late_b": 4
+      }
+    },
+    "20": {
+      "low_offpeak": {
+        "n_applied": 0,
+        "n_b": 52,
+        "n_c": 0,
+        "late_b": 0
+      },
+      "low_peak": {
+        "n_applied": 0,
+        "n_b": 102,
+        "n_c": 0,
+        "late_b": 0
+      },
+      "medium_offpeak": {
+        "n_applied": 0,
+        "n_b": 60,
+        "n_c": 0,
+        "late_b": 0
+      },
+      "medium_peak": {
+        "n_applied": 1,
+        "n_b": 110,
+        "n_c": 1,
+        "late_b": 0
+      },
+      "high_offpeak": {
+        "n_applied": 0,
+        "n_b": 68,
+        "n_c": 0,
+        "late_b": 1
+      },
+      "high_peak": {
+        "n_applied": 1,
+        "n_b": 152,
+        "n_c": 1,
+        "late_b": 6
+      }
+    },
+    "40": {
+      "low_offpeak": {
+        "n_applied": 0,
+        "n_b": 52,
+        "n_c": 0,
+        "late_b": 0
+      },
+      "low_peak": {
+        "n_applied": 0,
+        "n_b": 102,
+        "n_c": 0,
+        "late_b": 0
+      },
+      "medium_offpeak": {
+        "n_applied": 0,
+        "n_b": 60,
+        "n_c": 0,
+        "late_b": 0
+      },
+      "medium_peak": {
+        "n_applied": 0,
+        "n_b": 111,
+        "n_c": 0,
+        "late_b": 0
+      },
+      "high_offpeak": {
+        "n_applied": 0,
+        "n_b": 68,
+        "n_c": 0,
+        "late_b": 1
+      },
+      "high_peak": {
+        "n_applied": 0,
+        "n_b": 153,
+        "n_c": 0,
+        "late_b": 5
+      }
+    }
+  }
+}

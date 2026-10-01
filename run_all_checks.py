@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -95,8 +96,23 @@ def run(cmd: list[str]) -> int:
     return proc.returncode
 
 
+def _restore_working_copies() -> None:
+    """CI 冷启动时根目录缺少版本工作副本（.gitignore 不追踪 [rv][0-9]*.py，
+    R28 起新版本只提交 versions/ 归档）——从 versions/<ver>/ 还原缺失的
+    代码与数据文件到根目录。只补缺失、绝不覆盖：根目录是开发工作区，
+    本地在改的工作副本不被归档副本冲掉。"""
+    for ver_dir in sorted(ROOT.glob("versions/*/")):
+        for src in sorted(ver_dir.iterdir()):
+            if src.suffix not in (".py", ".json", ".csv"):
+                continue
+            dst = ROOT / src.name
+            if not dst.exists():
+                shutil.copyfile(src, dst)
+
+
 def main() -> int:
     failed = 0
+    _restore_working_copies()
     print("== self-checks ==")
     for script in SELF_CHECKS:
         failed += run([script, "--self-check"])

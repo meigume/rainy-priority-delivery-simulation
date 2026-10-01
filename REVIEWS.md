@@ -885,3 +885,38 @@
 ### Required correction
 - 无需修正。P8 部分成立与翻盘 seed 敏感如实记录；收入端杠杆（P9）列为
   下一步候选。
+
+## Review of P-20261001-r30
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r30-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS。**锚点 M** margin_gate=False vs R29（fixed/dynamic 双口径，
+  3 seed × 6 情景逐订单，含 platform_profit 会计一致）；**锚点继承**
+  gate=False + fixed vs R28（3 seed × 6 情景逐订单）；**_marginal_comp
+  会计单测**（dynamic 连续计价 / fixed 阶梯 ∈ {−10,0,+10} / 救援负边际
+  −10、dynamic −15）；**门槛记账一致性**（4 配置行级：接受边际非负、
+  fixed comp_marg 在阶梯上、dynamic 由 margin≥0 蕴含上界、未插单无
+  insert_margin、reject_reason 与标志一致、插单数逐情景单调不增）；
+  **P16 结果可复算**（合计 off_f=-69.03 / on_f=-37.43 / off_d=-56.18 /
+  on_d=-33.81；medium_peak 归零）；**数据完整**（4 配置 × 6 情景，CSV 一致）。
+- 对抗：费率扫描（fee=5/10 门槛改善、fee=10 medium_peak 转正 +2.98、
+  fee=20/40 无咬合、fee=40 high_peak 巨亏 -73.75 且机制核实为 B 替补
+  124→150 → 迟到 B 2→7）；B_COMP 基准扫描（0/5/10/20 → 插单 1→3→3→3、
+  利润 +0.10/−17.33/−30.22/−55.99）；3-seed × 6 情景（5 情景全非负；
+  medium_peak seed 20260911 Δ=-2.5 分解为门槛放行单事后补偿 2.32）；
+  救援记账（high_peak 被接受 3 单全部 comp_marg<0）+ 迟到基线归因。
+
+### Decisive issues
+- P16 弱版本成立（门槛逐情景不增插单、合计利润改善，medium_peak 归零）；
+- 强版本未获支持（门槛不产生盈利：盈利世界需 fee≥10；高费率被弹性需求
+  自毁）——门槛是必要筛选器不是印钞机；
+- 救援型插单发现（默认定价下唯一过门槛形态）依赖 [S] 补偿基准与预测
+  质量，真实可识别性未测。
+
+### Required correction
+- 无需修正。审查开发期修正已如实记录：comp_marg 界初版写死 [−10,10]
+  （dynamic 救援可低于 −10），改为结构性不变量后重跑 PASS；对抗 B_COMP
+  扫描初版放小世界（无可拦插单空转），移至大世界重跑。P15（联合定价+
+  准入）列为下一步候选。

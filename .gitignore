@@ -16,6 +16,8 @@ __pycache__/
 # 版本结果/扫描产物（json/csv）同样只追踪 versions/ 里的归档副本
 /[rv][0-9]*_results.*
 /[rv][0-9]*_results_dyn.*
+/[rv][0-9]*_results_gate.*
+/[rv][0-9]*_results_gate_dyn.*
 /[rv][0-9]*_scan.json
 /[rv][0-9]*_adversarial_results.*
 /[rv][0-9]*_grid.csv

@@ -919,3 +919,38 @@ B_COMP 扫描参数未传入，用 monkeypatch r29.B_COMP 修复。裁决
 `ACCEPT-FEASIBLE`（限定句 + 三条边界记录，
 `docs/r29-editorial-decision.md`）。
 **Depends on:** P-20260930-r28（负载阈值优化，R29 是其补偿结构改进）
+
+## [P-20261001-r30] 盈亏门槛（R30，优化阶段第二十三版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 门槛机制）
+**Claim:** **P16 弱版本成立**——盈亏门槛（margin_gate=True：插单仅当
+fee ≥ 3×绕行km + 边际补偿预测，口径与会计一致）在不增加任何情景插单数
+的前提下改善平台利润：6 情景合计 fixed -69.03 → -37.43、dynamic
+-56.18 → -33.81；medium_peak 插单归零利润转 0（该情景插单边际全负）。
+**关键发现：默认定价（fee=5）下被门槛放行的插单全部为"救援型"**
+（comp_marg<0：fixed 精确 −10.00、dynamic −12.7~−14.6，把预计迟到 B 拉回
+承诺内）——付费优先的唯一盈利形态是赚省下的补偿而非 fee。门槛不是盈利
+机制：盈利世界出现在 fee≥10 的 medium_peak（+2.98），而 fee=40 高费率
+自毁（弹性需求流组成下 B 替补进需求流 124→150、迟到 B 2→7、补偿
+13.56→73.75）。门槛按期望乘数预测边际、事后实现有噪声（3 seed 唯一例外
+medium_peak seed 20260911 Δ=-2.5）——改善是"平均占优"非"逐世界占优"。
+**Method and evidence:** `r30_margin_gate.py`（SHA-256
+`90C2614CADDE09BF814101320914751A106A694122A126B8F9A3042211B7BA28`，
+LF 规范化）；等价锚点 margin_gate=False == R29（fixed/dynamic 双口径）
++ 上溯 R28（3 seed × 6 情景逐订单）；复现
+`python .\r30_reproduction_review.py`（锚点 M/继承 + _marginal_comp 会计
+单测 + 门槛记账一致性 + P16 可复算 + 数据完整）；对抗
+`python .\r30_adversarial_sweep.py`（费率扫描 + B_COMP 基准扫描 + 3-seed
+稳定性 + 救援记账与迟到归因）。
+**Observed results:** r30_results.json/csv、r30_results_gate.json/csv、
+r30_results_dyn.json/csv、r30_results_gate_dyn.json/csv（门槛开双口径）、
+r30_adversarial_results.json。
+**Analysis and limits:** 门槛/口径/B_COMP/fee [S]；radial 单图实例（协议
+塌缩继承）；救援型插单依赖 b_after<b_before 预测（B 段重抽乘数），真实
+平台可识别性未测；边际补偿为上界口径（承诺推后），门槛偏保守。开发期
+修正：审查 comp_marg 界初版写死 [−10,10]，dynamic 救援可低于 −10，改为
+结构性不变量；对抗 B_COMP 扫描小世界无插单可拦（空转），移至大世界。
+裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
+`docs/r30-editorial-decision.md`）。
+**Depends on:** P-20260930-r29（动态 B 补偿，R30 是其决策端内生化）

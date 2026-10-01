@@ -1,0 +1,355 @@
+{
+  "model_spec_id": "r30-margin-gate-1.0 (adversarial)",
+  "fee_scan": [
+    {
+      "fee": 5.0,
+      "medium_peak": {
+        "profit_gate_off": -7.018689277502581,
+        "profit_gate_on": 0.0,
+        "delta": 7.018689277502581,
+        "n_inserted_off": 2,
+        "n_inserted_on": 0,
+        "n_margin_refused": 2,
+        "n_applied_on": 28,
+        "insert_margin_mean": 0.0
+      },
+      "high_peak": {
+        "profit_gate_off": -45.57051018916508,
+        "profit_gate_on": -30.21835882610547,
+        "delta": 15.352151363059608,
+        "n_inserted_off": 5,
+        "n_inserted_on": 3,
+        "n_margin_refused": 4,
+        "n_applied_on": 29,
+        "insert_margin_mean": 11.907283180846449
+      }
+    },
+    {
+      "fee": 10.0,
+      "medium_peak": {
+        "profit_gate_off": -2.0447458291204583,
+        "profit_gate_on": 2.981310722497419,
+        "delta": 5.026056551617877,
+        "n_inserted_off": 3,
+        "n_inserted_on": 2,
+        "n_margin_refused": 1,
+        "n_applied_on": 12,
+        "insert_margin_mean": 1.490655361248709
+      },
+      "high_peak": {
+        "profit_gate_off": -25.610576988891463,
+        "profit_gate_on": -15.91228037001644,
+        "delta": 9.698296618875023,
+        "n_inserted_off": 3,
+        "n_inserted_on": 2,
+        "n_margin_refused": 1,
+        "n_applied_on": 16,
+        "insert_margin_mean": 7.970323591004901
+      }
+    },
+    {
+      "fee": 20.0,
+      "medium_peak": {
+        "profit_gate_off": 4.973943448382119,
+        "profit_gate_on": 4.973943448382119,
+        "delta": 0.0,
+        "n_inserted_off": 1,
+        "n_inserted_on": 1,
+        "n_margin_refused": 0,
+        "n_applied_on": 4,
+        "insert_margin_mean": 4.973943448382119
+      },
+      "high_peak": {
+        "profit_gate_off": -23.183275747221472,
+        "profit_gate_on": -23.183275747221472,
+        "delta": 0.0,
+        "n_inserted_off": 1,
+        "n_inserted_on": 1,
+        "n_margin_refused": 0,
+        "n_applied_on": 9,
+        "insert_margin_mean": 32.973684705835325
+      }
+    },
+    {
+      "fee": 40.0,
+      "medium_peak": {
+        "profit_gate_off": 24.97394344838212,
+        "profit_gate_on": 24.97394344838212,
+        "delta": 0.0,
+        "n_inserted_off": 1,
+        "n_inserted_on": 1,
+        "n_margin_refused": 0,
+        "n_applied_on": 1,
+        "insert_margin_mean": 24.97394344838212
+      },
+      "high_peak": {
+        "profit_gate_off": -73.74522695665524,
+        "profit_gate_on": -73.74522695665524,
+        "delta": 0.0,
+        "n_inserted_off": 0,
+        "n_inserted_on": 0,
+        "n_margin_refused": 0,
+        "n_applied_on": 3,
+        "insert_margin_mean": 0.0
+      }
+    }
+  ],
+  "comp_base_scan": [
+    {
+      "b_comp": 0.0,
+      "medium_peak": {
+        "n_inserted": 0,
+        "n_margin_refused": 2,
+        "profit": 0.0,
+        "insert_margin_mean": 0.0
+      },
+      "high_peak": {
+        "n_inserted": 1,
+        "n_margin_refused": 5,
+        "profit": 0.10113872161794912,
+        "insert_margin_mean": 0.10113872161794912
+      }
+    },
+    {
+      "b_comp": 5.0,
+      "medium_peak": {
+        "n_inserted": 0,
+        "n_margin_refused": 2,
+        "profit": 0.0,
+        "insert_margin_mean": 0.0
+      },
+      "high_peak": {
+        "n_inserted": 3,
+        "n_margin_refused": 4,
+        "profit": -17.33414147372083,
+        "insert_margin_mean": 5.211987570200526
+      }
+    },
+    {
+      "b_comp": 10.0,
+      "medium_peak": {
+        "n_inserted": 0,
+        "n_margin_refused": 2,
+        "profit": 0.0,
+        "insert_margin_mean": 0.0
+      },
+      "high_peak": {
+        "n_inserted": 3,
+        "n_margin_refused": 4,
+        "profit": -30.21835882610547,
+        "insert_margin_mean": 11.907283180846449
+      }
+    },
+    {
+      "b_comp": 20.0,
+      "medium_peak": {
+        "n_inserted": 0,
+        "n_margin_refused": 2,
+        "profit": 0.0,
+        "insert_margin_mean": 0.0
+      },
+      "high_peak": {
+        "n_inserted": 3,
+        "n_margin_refused": 4,
+        "profit": -55.98679353087475,
+        "insert_margin_mean": 25.297874402138294
+      }
+    }
+  ],
+  "seed_stability": {
+    "low_offpeak": {
+      "deltas": [
+        0.0,
+        0.8860042250477447,
+        0.0
+      ],
+      "nonnegative_all": true,
+      "profits_gate_on": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "any_profit_on": false
+    },
+    "low_peak": {
+      "deltas": [
+        2.0886181569648956,
+        0.0,
+        0.7207275638472304
+      ],
+      "nonnegative_all": true,
+      "profits_gate_on": [
+        0.0,
+        -1.0100837863512595,
+        0.0
+      ],
+      "any_profit_on": false
+    },
+    "medium_offpeak": {
+      "deltas": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nonnegative_all": true,
+      "profits_gate_on": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "any_profit_on": false
+    },
+    "medium_peak": {
+      "deltas": [
+        10.495352610201515,
+        0.0,
+        -2.5028529091696896
+      ],
+      "nonnegative_all": false,
+      "profits_gate_on": [
+        -0.6925424778092122,
+        1.7603180069419864,
+        -4.911735051982355
+      ],
+      "any_profit_on": true
+    },
+    "high_offpeak": {
+      "deltas": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nonnegative_all": true,
+      "profits_gate_on": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "any_profit_on": false
+    },
+    "high_peak": {
+      "deltas": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nonnegative_all": true,
+      "profits_gate_on": [
+        -5.188440164390727,
+        0.0,
+        0.0
+      ],
+      "any_profit_on": false
+    }
+  },
+  "rescue_accounting": {
+    "fixed": {
+      "low_offpeak": {
+        "n_inserted": 0,
+        "n_rescue": 0,
+        "rescue_ids": [],
+        "late_b_treatment": 0,
+        "b_risk_baseline": 0.0,
+        "b_risk_treatment": 0.0
+      },
+      "low_peak": {
+        "n_inserted": 0,
+        "n_rescue": 0,
+        "rescue_ids": [],
+        "late_b_treatment": 0,
+        "b_risk_baseline": 0.0,
+        "b_risk_treatment": 0.0
+      },
+      "medium_offpeak": {
+        "n_inserted": 0,
+        "n_rescue": 0,
+        "rescue_ids": [],
+        "late_b_treatment": 0,
+        "b_risk_baseline": 0.0,
+        "b_risk_treatment": 0.0
+      },
+      "medium_peak": {
+        "n_inserted": 0,
+        "n_rescue": 0,
+        "rescue_ids": [],
+        "late_b_treatment": 0,
+        "b_risk_baseline": 0.0,
+        "b_risk_treatment": 0.0
+      },
+      "high_offpeak": {
+        "n_inserted": 0,
+        "n_rescue": 0,
+        "rescue_ids": [],
+        "late_b_treatment": 1,
+        "b_risk_baseline": 0.0196078431372549,
+        "b_risk_treatment": 0.0196078431372549
+      },
+      "high_peak": {
+        "n_inserted": 3,
+        "n_rescue": 3,
+        "rescue_ids": [
+          71,
+          80,
+          129
+        ],
+        "late_b_treatment": 2,
+        "b_risk_baseline": 0.04032258064516129,
+        "b_risk_treatment": 0.016129032258064516
+      }
+    },
+    "dynamic": {
+      "low_offpeak": {
+        "n_inserted": 0,
+        "n_rescue": 0,
+        "rescue_ids": [],
+        "late_b_treatment": 0,
+        "b_risk_baseline": 0.0,
+        "b_risk_treatment": 0.0
+      },
+      "low_peak": {
+        "n_inserted": 0,
+        "n_rescue": 0,
+        "rescue_ids": [],
+        "late_b_treatment": 0,
+        "b_risk_baseline": 0.0,
+        "b_risk_treatment": 0.0
+      },
+      "medium_offpeak": {
+        "n_inserted": 0,
+        "n_rescue": 0,
+        "rescue_ids": [],
+        "late_b_treatment": 0,
+        "b_risk_baseline": 0.0,
+        "b_risk_treatment": 0.0
+      },
+      "medium_peak": {
+        "n_inserted": 0,
+        "n_rescue": 0,
+        "rescue_ids": [],
+        "late_b_treatment": 0,
+        "b_risk_baseline": 0.0,
+        "b_risk_treatment": 0.0
+      },
+      "high_offpeak": {
+        "n_inserted": 0,
+        "n_rescue": 0,
+        "rescue_ids": [],
+        "late_b_treatment": 1,
+        "b_risk_baseline": 0.0196078431372549,
+        "b_risk_treatment": 0.0196078431372549
+      },
+      "high_peak": {
+        "n_inserted": 3,
+        "n_rescue": 3,
+        "rescue_ids": [
+          71,
+          80,
+          129
+        ],
+        "late_b_treatment": 4,
+        "b_risk_baseline": 0.04032258064516129,
+        "b_risk_treatment": 0.03225806451612903
+      }
+    }
+  }
+}

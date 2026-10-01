@@ -954,3 +954,36 @@ r30_adversarial_results.json。
 裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
 `docs/r30-editorial-decision.md`）。
 **Depends on:** P-20260930-r29（动态 B 补偿，R30 是其决策端内生化）
+
+## [P-20261001-r31] 门槛加成与定价×准入交互（R31，优化阶段第二十四版）
+
+**Status:** reviewed（当前支撑）
+**Claim type:** observation（合成系统域 + [S] 加成机制）
+**Claim:** **P17 弱版本成立、强版本证伪；P15 交互第一轮证实**——
+（1）默认费率（fee=5）下 margin 分布双峰化（救援型大正 +5.7~+10.1、
+普通型全负），(0,μ] 无中间地带：μ∈{1,2,5} 接受集合与 μ=0 完全相同
+（零咬合）；（2）fee=10 处加成咬合且方向随情景反转：high_peak μ=5 少亏
+8.48（拦掉预测边际 +7.97、实现贡献 -8.48 的噪声单——P17 直接案例），
+medium_peak μ=5 误伤 +2.98 正利润——**不存在情景无关的最优 (fee, μ)
+分离规则**；（3）fixed 阶梯口径下 margin ∈ {−10,0,+10} 稀疏、加成永远
+无咬合——鲁棒机制以连续计价为前提；（4）实现-预测缺口 -65.96（high_peak）
+混合救援预测误差与基线迟到补偿——门槛天花板由基线迟到决定（~23 元）；
+（5）[S] 需求弹性 e=1 是单位弹性退化（n_applied×fee 守恒），e=0.5/2 下
+费率景观定性改变——R12-R31 全部费率结论带有该印记，P9（需求内生化）
+升级为定价端结论可信的前提。
+**Method and evidence:** `r31_gate_markup.py`（SHA-256
+`5E5C64A1E0876B35955034F3B76075C9DC81FBB72A3FBCF8C5F2ACCAA40CD016`，
+LF 规范化）；等价锚点 gate on + μ=0 == R30（双口径）+ gate off == R29
+（3 seed × 6 情景逐订单）；复现 `python .\r31_reproduction_review.py`
+（锚点 N/继承 + 加成记账 + 双峰性 + 数据完整）；对抗
+`python .\r31_adversarial_sweep.py`（fee×μ 网格 + 噪声鲁棒性 + fixed
+稀疏性 + 3-seed + 弹性退化）。
+**Observed results:** r31_results_mu{1,2,5}.json/csv（dynamic 主扫描）、
+r31_results_mu{1,2,5}_fixed.json/csv（fixed 口径存档）、
+r31_adversarial_results.json。
+**Analysis and limits:** μ/fee/e/口径 [S]；radial 单图实例（协议塌缩
+继承）；"加成吸收噪声"直接案例仅 1 例（3-seed 小世界改善 1/3、无恶化）。
+开发期失误转化为发现：μ 扫描第一轮误用 fixed 口径，暴露 fixed 阶梯
+margin 稀疏性。裁决 `ACCEPT-FEASIBLE`（限定句 + 四条边界记录，
+`docs/r31-editorial-decision.md`）。
+**Depends on:** P-20261001-r30（盈亏门槛，R31 是其鲁棒化与联合设计检验）

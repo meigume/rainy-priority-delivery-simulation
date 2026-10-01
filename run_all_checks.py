@@ -49,6 +49,7 @@ SELF_CHECKS = [
     "r28_threshold_opt.py",
     "r29_dynamic_comp.py",
     "r30_margin_gate.py",
+    "r31_gate_markup.py",
 ]
 
 REVIEWS = [
@@ -86,6 +87,7 @@ REVIEWS = [
     ["r28_reproduction_review.py"],
     ["r29_reproduction_review.py"],
     ["r30_reproduction_review.py"],
+    ["r31_reproduction_review.py"],
 ]
 
 

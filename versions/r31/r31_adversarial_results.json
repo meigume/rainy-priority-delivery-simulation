@@ -1,0 +1,460 @@
+{
+  "model_spec_id": "r31-gate-markup-1.0 (adversarial)",
+  "fee_mu_grid": [
+    {
+      "fee": 5.0,
+      "medium_peak": {
+        "0.0": {
+          "profit": 0.0,
+          "n_inserted": 0,
+          "insert_margin_mean": 0.0,
+          "n_applied": 28
+        },
+        "2.0": {
+          "profit": 0.0,
+          "n_inserted": 0,
+          "insert_margin_mean": 0.0,
+          "n_applied": 28
+        },
+        "5.0": {
+          "profit": 0.0,
+          "n_inserted": 0,
+          "insert_margin_mean": 0.0,
+          "n_applied": 28
+        }
+      },
+      "high_peak": {
+        "0.0": {
+          "profit": -30.21835882610547,
+          "n_inserted": 3,
+          "insert_margin_mean": 11.907283180846449,
+          "n_applied": 29
+        },
+        "2.0": {
+          "profit": -30.21835882610547,
+          "n_inserted": 3,
+          "insert_margin_mean": 11.907283180846449,
+          "n_applied": 29
+        },
+        "5.0": {
+          "profit": -30.21835882610547,
+          "n_inserted": 3,
+          "insert_margin_mean": 11.907283180846449,
+          "n_applied": 29
+        }
+      }
+    },
+    {
+      "fee": 10.0,
+      "medium_peak": {
+        "0.0": {
+          "profit": 2.981310722497419,
+          "n_inserted": 2,
+          "insert_margin_mean": 1.490655361248709,
+          "n_applied": 12
+        },
+        "2.0": {
+          "profit": 2.9113818430351044,
+          "n_inserted": 1,
+          "insert_margin_mean": 2.9113818430351044,
+          "n_applied": 12
+        },
+        "5.0": {
+          "profit": 0.0,
+          "n_inserted": 0,
+          "insert_margin_mean": 0.0,
+          "n_applied": 12
+        }
+      },
+      "high_peak": {
+        "0.0": {
+          "profit": -15.91228037001644,
+          "n_inserted": 2,
+          "insert_margin_mean": 7.970323591004901,
+          "n_applied": 16
+        },
+        "2.0": {
+          "profit": -15.91228037001644,
+          "n_inserted": 2,
+          "insert_margin_mean": 7.970323591004901,
+          "n_applied": 16
+        },
+        "5.0": {
+          "profit": -7.429799595192385,
+          "n_inserted": 1,
+          "insert_margin_mean": 20.448395587775018,
+          "n_applied": 16
+        }
+      }
+    },
+    {
+      "fee": 20.0,
+      "medium_peak": {
+        "0.0": {
+          "profit": 4.973943448382119,
+          "n_inserted": 1,
+          "insert_margin_mean": 4.973943448382119,
+          "n_applied": 4
+        },
+        "2.0": {
+          "profit": 4.973943448382119,
+          "n_inserted": 1,
+          "insert_margin_mean": 4.973943448382119,
+          "n_applied": 4
+        },
+        "5.0": {
+          "profit": 0.0,
+          "n_inserted": 0,
+          "insert_margin_mean": 0.0,
+          "n_applied": 4
+        }
+      },
+      "high_peak": {
+        "0.0": {
+          "profit": -23.183275747221472,
+          "n_inserted": 1,
+          "insert_margin_mean": 32.973684705835325,
+          "n_applied": 9
+        },
+        "2.0": {
+          "profit": -23.183275747221472,
+          "n_inserted": 1,
+          "insert_margin_mean": 32.973684705835325,
+          "n_applied": 9
+        },
+        "5.0": {
+          "profit": -23.183275747221472,
+          "n_inserted": 1,
+          "insert_margin_mean": 32.973684705835325,
+          "n_applied": 9
+        }
+      }
+    }
+  ],
+  "noise_robustness": {
+    "mu0(R30 dyn)": {
+      "low_offpeak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "low_peak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "medium_offpeak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "medium_peak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "high_offpeak": {
+        "profit": -3.5904946424482205,
+        "n_inserted": 0,
+        "gap": -3.5904946424482205
+      },
+      "high_peak": {
+        "profit": -30.21835882610547,
+        "n_inserted": 3,
+        "gap": -65.94020836864482
+      }
+    },
+    "mu1 dyn": {
+      "low_offpeak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "low_peak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "medium_offpeak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "medium_peak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "high_offpeak": {
+        "profit": -3.5904946424482205,
+        "n_inserted": 0,
+        "gap": -3.5904946424482205
+      },
+      "high_peak": {
+        "profit": -30.21835882610547,
+        "n_inserted": 3,
+        "gap": -65.94020836864482
+      }
+    },
+    "mu2 dyn": {
+      "low_offpeak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "low_peak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "medium_offpeak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "medium_peak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "high_offpeak": {
+        "profit": -3.5904946424482205,
+        "n_inserted": 0,
+        "gap": -3.5904946424482205
+      },
+      "high_peak": {
+        "profit": -30.21835882610547,
+        "n_inserted": 3,
+        "gap": -65.94020836864482
+      }
+    },
+    "mu5 dyn": {
+      "low_offpeak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "low_peak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "medium_offpeak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "medium_peak": {
+        "profit": 0.0,
+        "n_inserted": 0,
+        "gap": 0.0
+      },
+      "high_offpeak": {
+        "profit": -3.5904946424482205,
+        "n_inserted": 0,
+        "gap": -3.5904946424482205
+      },
+      "high_peak": {
+        "profit": -30.21835882610547,
+        "n_inserted": 3,
+        "gap": -65.94020836864482
+      }
+    }
+  },
+  "fixed_sparsity": {
+    "mu0(R30 fixed)": {
+      "low_offpeak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "low_peak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "medium_offpeak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "medium_peak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "high_offpeak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "high_peak": {
+        "n_inserted": 3,
+        "margins": [
+          5.72,
+          6.75,
+          10.1
+        ]
+      }
+    },
+    "mu1 fixed": {
+      "low_offpeak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "low_peak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "medium_offpeak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "medium_peak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "high_offpeak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "high_peak": {
+        "n_inserted": 3,
+        "margins": [
+          5.72,
+          6.75,
+          10.1
+        ]
+      }
+    },
+    "mu2 fixed": {
+      "low_offpeak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "low_peak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "medium_offpeak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "medium_peak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "high_offpeak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "high_peak": {
+        "n_inserted": 3,
+        "margins": [
+          5.72,
+          6.75,
+          10.1
+        ]
+      }
+    },
+    "mu5 fixed": {
+      "low_offpeak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "low_peak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "medium_offpeak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "medium_peak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "high_offpeak": {
+        "n_inserted": 0,
+        "margins": []
+      },
+      "high_peak": {
+        "n_inserted": 3,
+        "margins": [
+          5.72,
+          6.75,
+          10.1
+        ]
+      }
+    }
+  },
+  "seed_stability": {
+    "medium_peak": {
+      "2.0": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "5.0": [
+        0.0,
+        0.0,
+        4.911735051982355
+      ]
+    },
+    "high_peak": {
+      "2.0": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "5.0": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "elasticity_scan": [
+    {
+      "elasticity": 0.5,
+      "medium_peak_fee5": {
+        "profit": -7.018689277502581,
+        "n_applied": 28,
+        "income": 10.0
+      },
+      "high_peak_fee5": {
+        "profit": -45.57051018916508,
+        "n_applied": 29,
+        "income": 25.0
+      },
+      "medium_peak_fee20": {
+        "profit": 27.95525417087954,
+        "n_applied": 12,
+        "income": 60.0
+      },
+      "high_peak_fee20": {
+        "profit": 4.389423011108537,
+        "n_applied": 16,
+        "income": 60.0
+      }
+    },
+    {
+      "elasticity": 2.0,
+      "medium_peak_fee5": {
+        "profit": -7.018689277502581,
+        "n_applied": 28,
+        "income": 10.0
+      },
+      "high_peak_fee5": {
+        "profit": -45.57051018916508,
+        "n_applied": 29,
+        "income": 25.0
+      },
+      "medium_peak_fee20": {
+        "profit": 4.973943448382119,
+        "n_applied": 1,
+        "income": 20.0
+      },
+      "high_peak_fee20": {
+        "profit": -71.10968706565046,
+        "n_applied": 1,
+        "income": 0.0
+      }
+    }
+  ]
+}

@@ -920,3 +920,33 @@
   （dynamic 救援可低于 −10），改为结构性不变量后重跑 PASS；对抗 B_COMP
   扫描初版放小世界（无可拦插单空转），移至大世界重跑。P15（联合定价+
   准入）列为下一步候选。
+
+## Review of P-20261001-r31
+
+**Verdict:** accept with limits（对应编辑裁决 `ACCEPT-FEASIBLE` 限定句
++ 四条边界记录，`docs/r31-editorial-decision.md`）
+
+### Verification log
+- 复现：PASS。**锚点 N** gate on + gate_markup=0 vs R30 gate on
+  （fixed/dynamic 双口径，3 seed × 6 情景逐订单，含利润会计一致）；
+  **锚点继承** gate off vs R29（fixed，3 seed × 6 情景逐订单）；
+  **加成记账**（μ>0 接受边际 ≥ μ；插单数随 μ 单调不增；fee=5 下接受
+  集合与 μ=0 相同=双峰性）；**数据完整**（6 文件 × 6 情景，CSV 一致）。
+- 对抗：fee×μ 联合网格（fee=5 全域零咬合；fee=10 high_peak μ=5 少亏
+  8.48 拦掉预测正实现负单、fee=10 medium_peak μ=5 误伤 +2.98——最优
+  (fee,μ) 情景依赖）；噪声鲁棒性（缺口 -65.96 混合救援预测误差与基线
+  迟到）；fixed 阶梯稀疏性（μ 无咬合 True×3）；3-seed（μ=5 改善 1/3
+  seed、无恶化）；弹性退化（e=0.5 收入 fee5→20 翻 6 倍、e=2 崩塌、
+  e=1 守恒——[S] 需求模型单位弹性退化）。
+
+### Decisive issues
+- P17 弱版本成立（fee=10 high_peak 直接案例）、强版本证伪（fee=5 零
+  咬合、fee=10 medium_peak 误伤）——安全边际不是免费鲁棒性；
+- P15 交互第一轮证实（最优 (fee,μ) 情景依赖，定价与准入不可分）；
+- e=1 单位弹性退化是 [S] 需求模型限制——R12-R31 费率结论的共同印记，
+  P9（需求内生化）升级为定价端结论可信的前提。
+
+### Required correction
+- 无需修正。开发期失误如实记录：μ 扫描第一轮误用 fixed 口径（未传
+  --b-comp-mode dynamic）——失误转化为发现（fixed 阶梯 margin 稀疏、
+  加成无咬合），fixed 结果存档为 r31_results_mu*_fixed.*。

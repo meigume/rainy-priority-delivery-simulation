@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "full_check_entry": "run_all_checks.py",
+  "full_check_processes": 76,
+  "accounting_unit_tests": 7,
+  "engine_unit_tests": 7,
+  "reproduction_cells": 54,
+  "reproduction_worlds": 162,
+  "full_cell_replays": 3,
+  "independent_accounting_review": "162 worlds + 108 comparisons recomputed by sub-agent",
+  "results_sha256": "a74482d9dda6e29b05666cf48a703f162e212047f03a2654b959a01b4992e5cd",
+  "source_hashes": {
+    "r33_engine.py": "cff10d598253aba8727d5dc121920baa69e1201d9dd54644ec9a0db693c775f8",
+    "r33_accounting.py": "36c6b01d8f4122c3715a7285bd1affeb41a3121f52c9b25cb532d0476689ebc0",
+    "r33_benchmark.py": "4fe085442b2690f491d362db054750079fa62596917b64053ec8a79a3af01ddb"
+  },
+  "parameter_manifest_hash": "527047018ea15b27304ee780780600fd9067f3fd285e549ef82b6089c3d911a2",
+  "commands": [
+    "python -B run_all_checks.py",
+    "python -B versions/r33/test_r33_engine.py"
+  ],
+  "limitation": "Technical validation, not an independent complete adversarial review or proof of general feasibility",
+  "results_hash_protocol": "SHA-256 of UTF-8 JSON text with LF newlines"
+}

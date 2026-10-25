@@ -94,6 +94,10 @@ REVIEWS = [
     ["versions/r33/test_r33_accounting.py"],
     ["versions/r33/test_r33_engine.py"],
     ["versions/r33/r33_reproduction_review.py"],
+    ["versions/r34/test_r34_insertion.py"],
+    ["versions/r34/test_r34_dynamic.py"],
+    ["versions/r34/test_r34_formal.py"],
+    ["versions/r34/test_r34_analyze.py"],
 ]
 
 
@@ -112,8 +116,8 @@ def _restore_working_copies() -> None:
     代码与数据文件到根目录。只补缺失、绝不覆盖：根目录是开发工作区，
     本地在改的工作副本不被归档副本冲掉。"""
     for ver_dir in sorted(ROOT.glob("versions/*/")):
-        if ver_dir.name == "r33":
-            # R33 直接从版本目录运行，避免在根目录制造重复测试与20MB结果副本。
+        if ver_dir.name in ("r33", "r34"):
+            # R33/R34 直接从版本目录运行，避免在根目录制造重复测试与大体积结果副本。
             continue
         for src in sorted(ver_dir.iterdir()):
             if src.suffix not in (".py", ".json", ".csv"):

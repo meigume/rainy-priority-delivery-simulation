@@ -1,0 +1,21 @@
+{
+  "status": "PASS-DEVELOPMENT-REVIEW",
+  "cells": 6,
+  "worlds": 24,
+  "replay_indices": [
+    0,
+    5
+  ],
+  "source_hashes": {
+    "r34\\r34_insertion.py": "c07a7838ff2ceb7e76de97030ca7ccc7d0317dc9b9e85678e8e257cd0dd3ad12",
+    "r34\\r34_dynamic.py": "79a784d31831cf9cf1fbe5cddd8d662c679359a793ae66b7bd1ec54e7a3a5450",
+    "r34\\r34_inputs.py": "9a73c99c52fbf0a14ede5b0ba9687e31505121f0aee16e49d4ec0ecfa986c72e",
+    "r34\\r34_benchmark.py": "21497e20c94fccd023dab67612203988c7fd139dda846f052f72c49d9ff44f1a",
+    "r33\\r33_engine.py": "cff10d598253aba8727d5dc121920baa69e1201d9dd54644ec9a0db693c775f8",
+    "r33\\r33_accounting.py": "36c6b01d8f4122c3715a7285bd1affeb41a3121f52c9b25cb532d0476689ebc0"
+  },
+  "archive_sha256": "a3cf95d0288c7e004bef72ada997bd863c00fc1d3942fe94267d829e8b1e54fe",
+  "reviewer_sha256": "aa47c4ed39cb6b4d6c2b65b78a2649070bf0e47c77268e8b7e7568918bb578c2",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+  "limitation": "Author-side computational audit, not independent adversarial review or external validity."
+}

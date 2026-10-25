@@ -1,0 +1,22 @@
+{
+  "status": "ANALYZED-FROZEN-SYNTHETIC-SAMPLE",
+  "protocol_sha256": "8d42b8c7ae624d9434d069b7ec5d8dadd96e09cbdb4b140a837a86da88e31b0f",
+  "cells": 1800,
+  "worlds": 7200,
+  "checkpoint_sha256": "b5bc2e216374934cc6442668f71769a4a6fef229bf4bf7cf09fdfaac6ce9c861",
+  "inference": {
+    "cluster": "graph instance within topology",
+    "bootstrap_repetitions": 2000,
+    "confidence": 0.95,
+    "method": "percentile cluster bootstrap with replacement",
+    "seed": 11055530212366734296,
+    "missing_C": "retain world; omit only undefined C metric and report n",
+    "stratification": "topology x load x rain; no pooled independent-order inference",
+    "multiplicity": "pointwise intervals, no familywise or optimality claim",
+    "rain_interaction": "pair same graph/rep/load policy contrast at severity s minus severity0",
+    "precision": "10 synthetic graph clusters; finite simulation precision not real-city causal inference"
+  },
+  "analyzer_sha256": "a9533912ced314a2a5adad6a9a5399615f5806a075c711c3804fee2516913619",
+  "pointwise_no_multiplicity_control": true,
+  "full_archives_verified": true
+}

@@ -1,0 +1,20 @@
+{
+  "protocol_sha256": "8d42b8c7ae624d9434d069b7ec5d8dadd96e09cbdb4b140a837a86da88e31b0f",
+  "source_hashes": {
+    "r34/r34_insertion.py": "c07a7838ff2ceb7e76de97030ca7ccc7d0317dc9b9e85678e8e257cd0dd3ad12",
+    "r34/r34_dynamic.py": "79a784d31831cf9cf1fbe5cddd8d662c679359a793ae66b7bd1ec54e7a3a5450",
+    "r34/r34_inputs.py": "9a73c99c52fbf0a14ede5b0ba9687e31505121f0aee16e49d4ec0ecfa986c72e",
+    "r34/r34_benchmark.py": "c15c093182a656166e73668e57a3c8321fd53ebee590e52b758b806a972a7ff0",
+    "r33/r33_engine.py": "cff10d598253aba8727d5dc121920baa69e1201d9dd54644ec9a0db693c775f8",
+    "r33/r33_accounting.py": "36c6b01d8f4122c3715a7285bd1affeb41a3121f52c9b25cb532d0476689ebc0",
+    "r34/r34_formal.py": "06464546587e283dd01ee20c28133c709314569dd061b0f728bc7eb754a02664",
+    "r34/r34_review.py": "aa47c4ed39cb6b4d6c2b65b78a2649070bf0e47c77268e8b7e7568918bb578c2",
+    "r34/test_r34_insertion.py": "7e498730831be59b2b4f323f7af9a0d2b16b0a1cff9fd309ff8409d145f323c6",
+    "r34/test_r34_dynamic.py": "66692f77113b565bdaee753337511fb438e4138cb9e61c2d478ac9be641408f3",
+    "r34/test_r34_formal.py": "3bef6fc30814eba57cfd1df847061c8d30d5f8534f3316e9edbf6ddfe4c3c001"
+  },
+  "started_at": "2026-10-17T03:34:26.190504+00:00",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+  "executable": "C:\\Users\\123\\claude-obsidian\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

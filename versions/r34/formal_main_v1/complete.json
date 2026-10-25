@@ -1,0 +1,9 @@
+{
+  "status": "COMPLETED-AUTHOR-AUDITED",
+  "protocol_sha256": "8d42b8c7ae624d9434d069b7ec5d8dadd96e09cbdb4b140a837a86da88e31b0f",
+  "cells": 1800,
+  "worlds": 7200,
+  "checkpoint_sha256": "b5bc2e216374934cc6442668f71769a4a6fef229bf4bf7cf09fdfaac6ce9c861",
+  "finished_at": "2026-10-17T03:49:22.711551+00:00",
+  "limitation": "No independent external adversarial review; no real-platform inference."
+}

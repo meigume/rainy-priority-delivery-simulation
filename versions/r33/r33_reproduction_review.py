@@ -4,14 +4,60 @@ import json
 import math
 from pathlib import Path
 
-from r33_benchmark import aggregate, run_cell, source_hash
+from r33_benchmark import _hash, aggregate, run_cell, source_hash
 
 
 def close(a, b):
     assert math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-8), (a, b)
 
 
+def compare_replay(expected, actual, path="cell", differences=None):
+    """离散决策严格相等；跨平台连续数值仅容许浮点舍入误差。"""
+    if differences is None:
+        differences = []
+    assert type(expected) is type(actual), (path, type(expected), type(actual))
+    if isinstance(expected, dict):
+        assert expected.keys() == actual.keys(), path
+        for key in expected:
+            # 指纹在各世界内严格校验；原始输入逐字段比较，不比较浮点文本哈希。
+            if key != "input_fingerprint":
+                compare_replay(expected[key], actual[key], f"{path}.{key}", differences)
+    elif isinstance(expected, list):
+        assert len(expected) == len(actual), path
+        for i, (left, right) in enumerate(zip(expected, actual)):
+            compare_replay(left, right, f"{path}[{i}]", differences)
+    elif isinstance(expected, float):
+        assert math.isfinite(expected) and math.isfinite(actual), path
+        assert math.isclose(expected, actual, rel_tol=1e-12, abs_tol=1e-10), (path, expected, actual)
+        if expected != actual:
+            differences.append((abs(expected - actual), path))
+    else:
+        assert expected == actual, (path, expected, actual)
+    return differences
+
+
+def check_fingerprints(cell):
+    digest = _hash(cell["inputs"])
+    assert cell["input_fingerprint"] == digest
+    for world in cell["worlds"].values():
+        assert world["input_fingerprint"] == digest
+
+
+def check_replay_comparator():
+    compare_replay({"time": 1.0, "count": 2, "cancelled": False},
+                   {"time": 1.0 + 1e-13, "count": 2, "cancelled": False})
+    for changed in ({"time": 1.01, "count": 2, "cancelled": False},
+                    {"time": 1.0, "count": 3, "cancelled": False},
+                    {"time": 1.0, "count": 2, "cancelled": True}):
+        try:
+            compare_replay({"time": 1.0, "count": 2, "cancelled": False}, changed)
+        except AssertionError:
+            continue
+        raise AssertionError("复现比较器错误接受了数值或终态变化")
+
+
 def main():
+    check_replay_comparator()
     folder = Path(__file__).parent
     data = json.loads(folder.joinpath("r33_results.json").read_text(encoding="utf-8"))
     assert len(data["cells"]) == 54
@@ -21,6 +67,7 @@ def main():
     cfg = data["config"]
     saw_cancel = saw_insert = saw_interruption = saw_fallback = False
     for cell in data["cells"]:
+        check_fingerprints(cell)
         base = cell["worlds"]["ordinary"]
         base_ids = {o["order_id"]: o for o in base["orders"]}
         assert len(base_ids) == len(base["orders"])
@@ -88,7 +135,11 @@ def main():
     for i in (0, 26, 53):
         original = data["cells"][i]
         replay = run_cell(original["seed"], original["topo"], original["peak"], original["rain_severity"])
-        assert json.dumps(original, sort_keys=True) == json.dumps(replay, sort_keys=True), i
+        replay = json.loads(json.dumps(replay, allow_nan=False))
+        check_fingerprints(replay)
+        differences = compare_replay(original, replay, f"cell[{i}]")
+        largest = max(differences, default=(0.0, "none"))
+        print(f"REPLAY {i}: float_differences={len(differences)}, max_abs={largest[0]:.3g}, path={largest[1]}")
     print("R33 REVIEW PASSED: 54 cells / 162 worlds, row/resource/cash conservation + 3 full replays")
 
 

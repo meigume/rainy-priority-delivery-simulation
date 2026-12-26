@@ -43,7 +43,7 @@ class Chart:
         self.rect(0, 0, 1024, 568, '#f5f5ef', 12)
         self.rect(42, 28, 7, 23, BLUE)
         self.text(61, 46, f'雨天配送实验   /   {stage}', 17, BLUE, bold=True)
-        self.text(982, 46, f'图 {index:02d}   /   08', 17, MUTED, 'end')
+        self.text(982, 46, f'图 {index:02d}   /   08' if index else '专送实验', 17, MUTED, 'end')
         self.text(42, 94, title, 32, bold=True)
         self.text(42, 129, note, 19, MUTED)
 
@@ -76,7 +76,8 @@ class Chart:
         self.text(982, 547, '合成模拟', 16, MUTED, 'end')
         ET.indent(self.svg)
         # 统一换行，便于跨平台重建和核验。
-        (OUT / f'figure{self.index}.svg').write_bytes(ET.tostring(self.svg, encoding='utf-8') + b'\n')
+        filename = f'figure{self.index}.svg' if self.index else 'frontier.svg'
+        (OUT / filename).write_bytes(ET.tostring(self.svg, encoding='utf-8') + b'\n')
 
 
 def differences(chart, data, labels, columns):
@@ -283,6 +284,30 @@ def policies():
     c.save('各随机种子等权，金额分别四舍五入。实收优先费不能代表平台利润。')
 
 
+def frontier():
+    data = [r for r in read(ROOT / 'results/summary.csv')
+            if r['scenario'] == 'rain' and r['policy'] == 'exclusive']
+    c = Chart(0, 'R39', '预留一名骑手，谁能节约时间？',
+              '高峰大雨、需求增加三成。与相同派单方式下的普通拼单相比，每单节省的分钟数。')
+    c.text(51, 193, '骑手', 18, MUTED, bold=True)
+    for col, (group, label) in enumerate([('app', '申请者'), ('other', '未申请者')]):
+        x = 135 + col * 436
+        c.text(x+204, 166, label, 21, INK, 'middle', True)
+        for j, (method, name) in enumerate([('self', '新单最快'), ('system', '车队总时间'),
+                                            ('reroute', '允许重排')]):
+            left = x + j * 138
+            c.text(left+67, 197, name, 17, MUTED, 'middle')
+            for i, n in enumerate([10, 14, 18, 22, 24, 26, 30]):
+                if not (col or j):
+                    c.text(66, 237+40*i, n, 19, INK, 'middle', True)
+                v = average(data, group, dispatch=method, riders=n)
+                color = BLUE if v >= 0 else RED
+                c.rect(left, 211+40*i, 134, 36, color, 4)
+                c.svg[-1].set('opacity', str(round(min(0.34, 0.04+abs(v)/110), 3)))
+                c.text(left+67, 236+40*i, number(v), 18, INK, 'middle', True)
+    c.save('正值表示更快，负值表示更慢。每格为 20 批的平均值，颜色深浅在 33 分钟处封顶。')
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     routing()
@@ -292,6 +317,7 @@ def main():
     scatter(accepted)
     timeline(accepted)
     policies()
+    frontier()
 
 
 if __name__ == '__main__':

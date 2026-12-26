@@ -1,0 +1,102 @@
+{
+  "model_spec": "sim-v0.6",
+  "code_sha256": "4decfaf0290797dea65d15087aa42627158e7a7c1cec3a81c0b88dc7af04fe8b",
+  "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "config": {
+    "n_riders": 24,
+    "area": 8.0,
+    "speed": 0.35,
+    "capacity": 3,
+    "horizon": 210.0,
+    "base_rate": 0.65,
+    "max_jobs": 5,
+    "rain": 0.0,
+    "demand_uplift": 0.0,
+    "prep_min": 4.0,
+    "prep_max": 16.0,
+    "prep_sigma": 0.0,
+    "patience": 0.0,
+    "promise_buffer": 8.0,
+    "fee": 5.0,
+    "comp": 5.0,
+    "rider_share": 0.5,
+    "cost_per_km": 0.8,
+    "gate": 0.3,
+    "claim": 5.0,
+    "ready_tol": 5.0,
+    "sys_tol": 15.0,
+    "dispatch": "self",
+    "delta": 1.0,
+    "budget": 2.0
+  },
+  "scenarios": {
+    "rain": {
+      "rain": 1,
+      "demand_uplift": 0.3
+    },
+    "dry": {},
+    "wet": {
+      "rain": 1
+    },
+    "low": {
+      "base_rate": 0.45
+    },
+    "low_rain": {
+      "base_rate": 0.45,
+      "rain": 1
+    },
+    "tail": {
+      "rain": 1,
+      "demand_uplift": 0.3,
+      "prep_sigma": 0.8
+    },
+    "cancel": {
+      "rain": 1,
+      "demand_uplift": 0.3,
+      "patience": 20
+    }
+  },
+  "riders": [
+    10,
+    14,
+    18,
+    22,
+    24,
+    26,
+    30
+  ],
+  "dispatch": [
+    "self",
+    "system",
+    "reroute"
+  ],
+  "policies": [
+    "normal",
+    "insert",
+    "exclusive",
+    "exclusive_ratio",
+    "exclusive_ready",
+    "exclusive_system"
+  ]
+}

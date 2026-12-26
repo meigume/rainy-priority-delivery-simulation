@@ -306,8 +306,13 @@
   timeline.oninput = () => { play(false); seek(+timeline.value); };
   byId('play').onclick = () => play(!playing);
   byId('restart').onclick = () => { play(false); seek(0); };
-  window.addEventListener('resize',() => { if (worlds) seek(time); });
+  window.addEventListener('resize',() => { if (worlds && !byId('simulation-panel').hidden) seek(time); });
+  window.addEventListener('experiment-change',() => {
+    if (byId('simulation-panel').hidden) play(false);
+    else if (worlds) seek(time);
+  });
   window.addEventListener('error',event => {
+    if (byId('simulation-panel').hidden) return;
     play(false);
     byId('error').hidden = false;
     byId('error').textContent = '模拟未能完成，请检查参数和本地脚本。'+event.message;

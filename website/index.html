@@ -7,8 +7,11 @@
   <meta name="description" content="在相同的雨天、订单与运力下，对比普通配送和优先配送。修改参数，跟踪一份外卖，查看不同规则对送达时间与取消率的影响。">
   <title>多花 5 元，外卖会更快吗？ · 雨天外卖实验室</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
   <script defer src="engine.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="lab.js"></script>
 </head>
 <body>
   <header>
@@ -20,6 +23,16 @@
         </svg>
         雨天外卖实验室
       </div>
+      <nav class="view-switch" aria-label="选择实验">
+        <a href="#simulation" aria-current="page" aria-controls="simulation-panel">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m2 5 5-2 6 2 5-2v12l-5 2-6-2-5 2Zm5-2v12m6 2V5"/></svg>
+          逐单模拟
+        </a>
+        <a href="#dedicated" aria-controls="dedicated-panel">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2v16h16M6 14V9m5 5V4m5 10V7"/></svg>
+          专送实验室
+        </a>
+      </nav>
       <nav aria-label="项目资料">
         <a href="https://github.com/meigume/rainy-priority-delivery-simulation/blob/main/docs/report.md">研究报告</a>
         <a href="https://github.com/meigume/rainy-priority-delivery-simulation">GitHub <span aria-hidden="true">↗</span></a>
@@ -27,6 +40,7 @@
     </div>
   </header>
   <main class="wrap">
+    <div id="simulation-panel">
     <div class="intro" id="intro">
       <div>
         <h1><span id="headline">多花 5 元</span>，外卖会更快吗？</h1>
@@ -152,6 +166,84 @@
         <p>每批订单在 90 分钟内陆续到达，模拟一直运行至所有订单送达或取消。只有尚未取餐的订单可以因等待过久而取消。切换随机种子可检查结论是否依赖某一批订单。</p>
         <p>这是一座合成路网。天气、价格和时长均为模型设定。单次模拟无法代表真实平台效果，正式实验设计与多批次结果请见<a href="https://github.com/meigume/rainy-priority-delivery-simulation/blob/main/docs/report.md">研究报告</a>。</p>
       </details>
+    </section>
+    </div>
+    <section id="dedicated-panel" hidden aria-labelledby="lab-title">
+      <div class="intro">
+        <div>
+          <h1 id="lab-title"><span>专送一单</span>，谁能省下时间？</h1>
+          <p>让一名骑手暂时只接这一单，其他人会多等吗？切换条件，查看预先计算的配对实验。</p>
+        </div>
+        <button type="button" id="lab-reset">恢复初始条件</button>
+      </div>
+      <div id="lab-error" role="alert" hidden></div>
+      <div id="lab-body" hidden>
+        <div class="lab-controls">
+          <label>天气与需求<select id="scenario"></select></label>
+          <label>在线骑手<select id="fleet"></select></label>
+          <label>派单方法<select id="dispatch"></select></label>
+          <label>优先服务<select id="service"></select></label>
+          <p id="lab-rule"></p>
+        </div>
+        <div class="lab-overview">
+          <section class="time-chart">
+            <div class="line"><h2>每单比普通配送快多少？</h2><span id="sample"></span></div>
+            <p id="lab-story" aria-live="polite"></p>
+            <div id="bars"></div>
+            <p class="chart-detail" id="interval"></p>
+            <p class="chart-detail" id="pair-count"></p>
+          </section>
+          <section class="lab-trade">
+            <h2>平均每批有多少单成交？</h2>
+            <div id="funnel"></div>
+            <div class="hit">
+              <div class="line"><span>成交后，至少快 5 分钟</span><b id="hit"></b></div>
+              <div class="meter"><div></div></div>
+              <p id="hit-count"></p>
+            </div>
+            <div class="line"><span>最长送达耗时</span><b id="longest"></b></div>
+            <p id="extreme"></p>
+          </section>
+        </div>
+        <section class="lab-cancel" hidden>
+          <h2>顾客取消后，结论还成立吗？</h2>
+          <p id="cancel-counts"></p>
+          <div id="cancel-pair"></div>
+          <p id="cancel-note"></p>
+        </section>
+        <section class="lab-compare">
+          <h2>哪种规则兼顾申请者和其他人？</h2>
+          <p>保持同一批订单和骑手，选择一行切换规则。时间列为每单节省分钟，负数表示变慢。</p>
+          <table>
+            <thead><tr><th scope="col">优先服务</th><th scope="col">申请者</th><th scope="col">未申请者</th><th scope="col">全体</th><th scope="col">成交单数</th></tr></thead>
+            <tbody id="services"></tbody>
+          </table>
+        </section>
+        <section class="lab-fleet">
+          <h2>骑手增加，申请者还能快多少？</h2>
+          <p>保持当前天气、派单和服务规则不变。选择人数，比较各组相对普通配送的变化。</p>
+          <div id="fleet-chart" role="group" aria-label="按骑手人数查看申请者节省的分钟数"></div>
+        </section>
+        <section class="lab-accounts">
+          <div>
+            <h2>每批骑手的额外投入</h2>
+            <dl id="effort"></dl>
+            <p>按全部骑手加总，与同样条件下的普通配送比较。负数表示投入减少。这些指标无法直接衡量骑手的收入或安全风险。</p>
+          </div>
+          <div>
+            <h2>每批优先服务的收支</h2>
+            <dl id="ledger"></dl>
+            <p>每笔成交收 5 元，分给骑手 2.5 元。超承诺时间或取消时全额退款并赔付 5 元。里程增量按每千米 0.8 元折算。未计基础收入与工资，结余不能当作平台利润。</p>
+          </div>
+        </section>
+        <details>
+          <summary>查看实验口径与解读限制</summary>
+          <p>专送实验室使用独立的模拟模型。两边共用同一批需求和骑手起点，改变优先服务规则，并与相同派单方法下的普通配送比较。这里的结果来自预先计算的多个合成批次，请勿直接与逐单模拟的数值拼接。</p>
+          <p>每批在 210 分钟内接单，随后处理剩余任务。共享插单要求比同一骑手排在队尾至少快 1 分钟，旧单本次预计延迟均不超过 2 分钟。与全车队普通派单相比仍可能变慢。专送从成交时锁定骑手，先完成旧任务，再单独取送该餐，直到送达或取消才接新任务。每人最多在手 5 单，同时最多携带 3 份餐。</p>
+          <p>图中的申请者、未申请者、全体和成交者分别按同单配对计算节省时间，再对有可比订单的批次等权平均。若没有有效对照则显示横线。不同停售规则会改变成交人群，比较固定申请群体更容易理解规则带来的总体变化。</p>
+          <p>每单快 5 分钟用于评价相对提速，退款依据的是该单的承诺时间。两种标准不同。各项统计可能因四舍五入略有差异。实验仅用于理解调度机制，不能预测现实平台上的个人收益。</p>
+        </details>
+      </div>
     </section>
   </main>
   <footer class="wrap"><span>雨天外卖实验室 · 合成模拟</span><a href="https://github.com/meigume/rainy-priority-delivery-simulation">查看源代码 ↗</a></footer>

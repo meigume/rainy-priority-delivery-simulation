@@ -11,12 +11,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "archive" / "versions" / "r34"
 sys.path.insert(0, str(ARCHIVE))
-from r34_benchmark import add_metrics, paired
-from r34_dynamic import run_world
+from r34_analyze import METRICS, estimate_groups, rain_interactions
+from r34_benchmark import run_cell
+from r34_dynamic import InputOrder, Network
 from r34_formal import summary, validate_protocol
-from r34_inputs import fingerprint, make_inputs
+from r34_insertion import Request
+from r34_review import review_cell
 
 TOL = 1e-7
+CONTRASTS = ("T1-T0", "I0-T0", "I1-I0", "I1-T0")
 
 
 def close(x, y, context):
@@ -29,20 +32,46 @@ def inputs():
         raise RuntimeError("R34 协议核验依赖断言，请关闭 -O")
     protocol = json.loads((ARCHIVE / "r34_main_protocol.json").read_text(encoding="utf-8"))
     validate_protocol(protocol)
-    with (ARCHIVE / "analysis_main_v1/world_differences.csv").open(encoding="utf-8", newline="") as f:
-        rows = [r for r in csv.DictReader(f) if r["contrast"] == "I1-I0"]
     with (ARCHIVE / "formal_main_v1/progress.jsonl").open(encoding="utf-8") as f:
         log = [json.loads(line) for line in f]
-    reference = {r["unit_id"]: r for r in rows}
-    hashes = {r["unit_id"]: r["input_fingerprint"] for r in log}
+    reference = {r["unit_id"]: r for r in log}
     units = protocol["units"]
-    if not (len(rows) == len(log) == len(units) == 1800 and
-            reference.keys() == hashes.keys() == {u["unit_id"] for u in units}):
+    if len(log) != 1800 or reference.keys() != {u["unit_id"] for u in units}:
         raise ValueError("公开协议、逐单元比较及检查点不匹配")
+    tasks = []
+    for u in units:
+        entry = reference[u["unit_id"]]
+        comparisons = {r["contrast"]: r for r in entry["rows"]}
+        if len(entry["rows"]) != 4 or set(comparisons) != set(CONTRASTS):
+            raise ValueError("检查点的四组对照不完整")
+        tasks.append((u, protocol["input_settings"], protocol["config"], comparisons, entry["input_fingerprint"]))
     # 在 R34 已公布的结果中定位优先申请组平均增量最大的单元，单独输出该单元的轨迹。
-    case = max(rows, key=lambda r: float(r["C_mean_delay"]))["unit_id"]
-    return [(u, protocol["input_settings"], protocol["config"], reference[u["unit_id"]],
-             hashes[u["unit_id"]], u["unit_id"] == case) for u in units]
+    case = max(tasks, key=lambda t: t[3]["I1-I0"]["C_mean_delay"])
+    return [(*t, t is case) for t in tasks], protocol["inference"]
+
+
+def check_table(name, actual):
+    with (ARCHIVE / "analysis_main_v1" / name).open(encoding="utf-8", newline="") as f:
+        for i, (row, ref) in enumerate(zip(actual, csv.DictReader(f), strict=True), 2):
+            if row.keys() != ref.keys():
+                raise AssertionError(f"{name} 字段不符")
+            for key, value in row.items():
+                if type(value) is float:
+                    close(value, float(ref[key]), (name, i, key))
+                elif str(value) != ref[key]:
+                    raise AssertionError((name, i, key, value, ref[key]))
+    print(f"{name} 核验通过，{len(actual)} 行", flush=True)
+
+
+def check_all(rows, inference):
+    check_table("world_differences.csv", rows)
+    check_table("group_estimates.csv", estimate_groups(rows, inference))
+    check_table("rain_interactions.csv", estimate_groups(rain_interactions(rows), inference))
+    overall = []
+    for contrast in sorted(CONTRASTS):
+        selected = [r for r in rows if r["contrast"] == contrast]
+        overall.append(dict(contrast=contrast, **{m: statistics.mean(r[m] for r in selected) for m in METRICS}))
+    check_table("descriptive_all_worlds.csv", overall)
 
 
 def decompose(world, network, orders, speed, severity):
@@ -117,24 +146,21 @@ def replay(task):
     unit, settings, config, expected, digest, record = task
     uid = unit["unit_id"]
     severity = unit["severity"]
-    network, orders, nodes, manifest = make_inputs(**settings, **{
-        k: unit[k] for k in ("seed", "graph_seed", "topology", "peak")})
-    if fingerprint(manifest) != digest:
+    # 直接使用原四策略入口和审计代码，按同雨强 T0 普通预测加余量确定共同期限。
+    cell = run_cell(**settings, config=config, **{
+        k: unit[k] for k in ("seed", "graph_seed", "topology", "peak", "severity")})
+    if cell["input_fingerprint"] != digest:
         raise AssertionError(f"{uid} 输入指纹不符")
-    # 共同期限沿用 R34 源码：同雨强 T0 普通预测加余量。
-    tail = run_world(network, orders, nodes, policy="T0", severity=severity, audit=False, **config)
-    deadlines = {o["order_id"]: o["common_deadline"] for o in tail["orders"]}
-    worlds = {}
-    for policy in ("I0", "I1"):
-        world = run_world(network, orders, nodes, policy=policy, severity=severity,
-                          common_deadlines=deadlines, **config)
-        worlds[policy] = add_metrics(world, network, orders, settings["horizon"], severity, config)
-    base, treatment = worlds.values()
-    cell = dict(worlds=worlds, comparisons={"I1-I0": paired(base, treatment)})
-    comparison = summary(cell, unit)[0]
-    for field in list(expected)[7:]:
-        close(comparison[field], float(expected[field]), (uid, field))
-    lhs, rhs = [decompose(w, network, orders, config["speed"], severity) for w in worlds.values()]
+    review_cell(cell, config)
+    comparisons = summary(cell, unit)
+    if {r["contrast"]: r for r in comparisons} != expected:
+        raise AssertionError(f"{uid} 重算结果与原检查点不符")
+    manifest = cell["inputs"]
+    graph = manifest["graph"]
+    network = Network(graph["distances"], graph["edges"])
+    orders = [InputOrder(Request(**o["request"]), o["pickup_u"], o["delivery_u"]) for o in manifest["orders"]]
+    base, treatment = cell["worlds"]["I0"], cell["worlds"]["I1"]
+    lhs, rhs = [decompose(w, network, orders, config["speed"], severity) for w in (base, treatment)]
     applications = []
     for a, b in zip(base["orders"], treatment["orders"], strict=True):
         oid = a["order_id"]
@@ -156,7 +182,7 @@ def replay(task):
             later_priority_i1=y["by_priority"], later_other_i1=y["by_other"],
             later_i0=x["by_other"], changes_i1=y["updates"]))
     history = trace(base, uid) + trace(treatment, uid) if record else []
-    return applications, history
+    return applications, history, comparisons
 
 
 def describe(rows):
@@ -181,14 +207,16 @@ def main():
     ap.add_argument("--jobs", type=int, default=min(6, os.cpu_count() or 1))
     ap.add_argument("--output", type=Path, default=ROOT / "results")
     args = ap.parse_args()
-    tasks = inputs()
-    rows, history = [], []
+    tasks, inference = inputs()
+    rows, history, comparisons = [], [], []
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
-        for i, (applications, events) in enumerate(pool.map(replay, tasks, chunksize=3), 1):
+        for i, (applications, events, pairs) in enumerate(pool.map(replay, tasks, chunksize=3), 1):
             rows.extend(applications)
             history.extend(events)
+            comparisons.extend(pairs)
             if i % 100 == 0:
                 print(f"R35 {i}/{len(tasks)}", flush=True)
+    check_all(comparisons, inference)
     report = dict(checked_pairs=len(tasks), applications=describe(rows),
                   accepted=describe([r for r in rows if r["accepted"]]),
                   fallback=describe([r for r in rows if not r["accepted"]]),

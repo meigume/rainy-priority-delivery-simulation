@@ -20,7 +20,8 @@ jobs:
       - name: Test the simulator and replay samples
         run: |
           node tests/test_web.js
-          python -B -m unittest discover -s tests
+          node tests/test_lab.js
+          python -B -m unittest discover -s tests -p '*.py'
       - name: Regenerate street experiments and charts
         run: |
           python -B run_simulation.py

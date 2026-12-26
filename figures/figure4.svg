@@ -1,0 +1,61 @@
+<svg font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 568" width="1024" height="568" role="img">
+  <title>骑手增多后，优先申请者还会更快吗？</title>
+  <desc>相对普通配送，所有优先申请订单的平均耗时变化（分钟/单）　正值表示更慢。</desc>
+  <rect x="0.00" y="0.00" width="1024.00" height="568.00" fill="#f5f5ef" rx="12" />
+  <rect x="42.00" y="28.00" width="7.00" height="23.00" fill="#007463" rx="0" />
+  <text font-size="17" text-anchor="start" font-weight="700" x="61.00" y="46.00" fill="#007463">雨天配送实验   /   R38</text>
+  <text font-size="17" text-anchor="end" font-weight="400" x="982.00" y="46.00" fill="#4d6668">图 04   /   08</text>
+  <text font-size="32" text-anchor="start" font-weight="700" x="42.00" y="94.00" fill="#122e35">骑手增多后，优先申请者还会更快吗？</text>
+  <text font-size="19" text-anchor="start" font-weight="400" x="42.00" y="129.00" fill="#4d6668">相对普通配送，所有优先申请订单的平均耗时变化（分钟/单）　正值表示更慢。</text>
+  <circle cx="99.0" cy="169.0" r="6" fill="#92610b" />
+  <text font-size="17" text-anchor="start" font-weight="700" x="115.00" y="175.00" fill="#92610b">无雨</text>
+  <circle cx="395.0" cy="169.0" r="6" fill="#007463" />
+  <text font-size="17" text-anchor="start" font-weight="700" x="411.00" y="175.00" fill="#007463">中雨</text>
+  <circle cx="691.0" cy="169.0" r="6" fill="#122e35" />
+  <text font-size="17" text-anchor="start" font-weight="700" x="707.00" y="175.00" fill="#122e35">暴雨</text>
+  <line x1="99.00" y1="451.00" x2="944.00" y2="451.00" stroke="#4d6668" stroke-width="1.5" />
+  <text font-size="17" text-anchor="end" font-weight="400" x="82.00" y="457.00" fill="#4d6668">0</text>
+  <line x1="99.00" y1="390.50" x2="944.00" y2="390.50" stroke="#d6dfda" stroke-width="1.5" />
+  <text font-size="17" text-anchor="end" font-weight="400" x="82.00" y="396.50" fill="#4d6668">5</text>
+  <line x1="99.00" y1="330.00" x2="944.00" y2="330.00" stroke="#d6dfda" stroke-width="1.5" />
+  <text font-size="17" text-anchor="end" font-weight="400" x="82.00" y="336.00" fill="#4d6668">10</text>
+  <line x1="99.00" y1="269.50" x2="944.00" y2="269.50" stroke="#d6dfda" stroke-width="1.5" />
+  <text font-size="17" text-anchor="end" font-weight="400" x="82.00" y="275.50" fill="#4d6668">15</text>
+  <line x1="99.00" y1="209.00" x2="944.00" y2="209.00" stroke="#d6dfda" stroke-width="1.5" />
+  <text font-size="17" text-anchor="end" font-weight="400" x="82.00" y="215.00" fill="#4d6668">20</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="99.00" y="488.00" fill="#4d6668">6 人</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="310.25" y="488.00" fill="#4d6668">8 人</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="521.50" y="488.00" fill="#4d6668">10 人</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="732.75" y="488.00" fill="#4d6668">12 人</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="944.00" y="488.00" fill="#4d6668">14 人</text>
+  <circle cx="99.0" cy="381.0" r="5" fill="#92610b" />
+  <line x1="99.00" y1="381.00" x2="310.25" y2="425.20" stroke="#92610b" stroke-width="3" />
+  <circle cx="310.2" cy="425.2" r="5" fill="#92610b" />
+  <line x1="310.25" y1="425.20" x2="521.50" y2="440.13" stroke="#92610b" stroke-width="3" />
+  <circle cx="521.5" cy="440.1" r="5" fill="#92610b" />
+  <line x1="521.50" y1="440.13" x2="732.75" y2="447.41" stroke="#92610b" stroke-width="3" />
+  <circle cx="732.8" cy="447.4" r="5" fill="#92610b" />
+  <line x1="732.75" y1="447.41" x2="944.00" y2="448.56" stroke="#92610b" stroke-width="3" />
+  <circle cx="944.0" cy="448.6" r="5" fill="#92610b" />
+  <circle cx="99.0" cy="310.1" r="5" fill="#007463" />
+  <line x1="99.00" y1="310.14" x2="310.25" y2="336.18" stroke="#007463" stroke-width="3" />
+  <circle cx="310.2" cy="336.2" r="5" fill="#007463" />
+  <line x1="310.25" y1="336.18" x2="521.50" y2="375.96" stroke="#007463" stroke-width="3" />
+  <circle cx="521.5" cy="376.0" r="5" fill="#007463" />
+  <line x1="521.50" y1="375.96" x2="732.75" y2="396.55" stroke="#007463" stroke-width="3" />
+  <circle cx="732.8" cy="396.5" r="5" fill="#007463" />
+  <line x1="732.75" y1="396.55" x2="944.00" y2="418.50" stroke="#007463" stroke-width="3" />
+  <circle cx="944.0" cy="418.5" r="5" fill="#007463" />
+  <circle cx="99.0" cy="283.2" r="5" fill="#122e35" />
+  <line x1="99.00" y1="283.16" x2="310.25" y2="231.80" stroke="#122e35" stroke-width="3" />
+  <circle cx="310.2" cy="231.8" r="5" fill="#122e35" />
+  <line x1="310.25" y1="231.80" x2="521.50" y2="292.56" stroke="#122e35" stroke-width="3" />
+  <circle cx="521.5" cy="292.6" r="5" fill="#122e35" />
+  <line x1="521.50" y1="292.56" x2="732.75" y2="311.77" stroke="#122e35" stroke-width="3" />
+  <circle cx="732.8" cy="311.8" r="5" fill="#122e35" />
+  <line x1="732.75" y1="311.77" x2="944.00" y2="368.19" stroke="#122e35" stroke-width="3" />
+  <circle cx="944.0" cy="368.2" r="5" fill="#122e35" />
+  <line x1="42.00" y1="513.00" x2="982.00" y2="513.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="16" text-anchor="start" font-weight="400" x="42.00" y="547.00" fill="#4d6668">横轴为骑手人数。选取 3 档雨强对照，包含申请后未获准的订单。</text>
+  <text font-size="16" text-anchor="end" font-weight="400" x="982.00" y="547.00" fill="#4d6668">合成模拟</text>
+</svg>

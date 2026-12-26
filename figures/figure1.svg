@@ -1,0 +1,60 @@
+<svg font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 568" width="1024" height="568" role="img">
+  <title>改进配送路线，还是增加优先权？</title>
+  <desc>平均耗时变化（分钟/单）　负值表示更快，正值表示更慢。各列按本列最大绝对值缩放。</desc>
+  <rect x="0.00" y="0.00" width="1024.00" height="568.00" fill="#f5f5ef" rx="12" />
+  <rect x="42.00" y="28.00" width="7.00" height="23.00" fill="#007463" rx="0" />
+  <text font-size="17" text-anchor="start" font-weight="700" x="61.00" y="46.00" fill="#007463">雨天配送实验   /   R34</text>
+  <text font-size="17" text-anchor="end" font-weight="400" x="982.00" y="46.00" fill="#4d6668">图 01   /   08</text>
+  <text font-size="32" text-anchor="start" font-weight="700" x="42.00" y="94.00" fill="#122e35">改进配送路线，还是增加优先权？</text>
+  <text font-size="19" text-anchor="start" font-weight="400" x="42.00" y="129.00" fill="#4d6668">平均耗时变化（分钟/单）　负值表示更快，正值表示更慢。各列按本列最大绝对值缩放。</text>
+  <text font-size="18" text-anchor="middle" font-weight="700" x="359.00" y="180.00" fill="#122e35">全体订单</text>
+  <line x1="42.00" y1="205.00" x2="982.00" y2="205.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="246.75" fill="#122e35">仅优先单可插入</text>
+  <rect x="294.35" y="231.75" width="22.65" height="18.00" fill="#007463" rx="3" />
+  <line x1="317.00" y1="223.75" x2="317.00" y2="257.75" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="475.00" y="246.75" fill="#007463">−5.78</text>
+  <line x1="42.00" y1="276.50" x2="982.00" y2="276.50" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="318.25" fill="#122e35">全部订单可插入</text>
+  <rect x="239.00" y="303.25" width="78.00" height="18.00" fill="#007463" rx="3" />
+  <line x1="317.00" y1="295.25" x2="317.00" y2="329.25" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="475.00" y="318.25" fill="#007463">−19.90</text>
+  <line x1="42.00" y1="348.00" x2="982.00" y2="348.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="389.75" fill="#122e35">插入再加优先权</text>
+  <rect x="245.56" y="374.75" width="71.44" height="18.00" fill="#007463" rx="3" />
+  <line x1="317.00" y1="366.75" x2="317.00" y2="400.75" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="475.00" y="389.75" fill="#007463">−18.23</text>
+  <line x1="42.00" y1="419.50" x2="982.00" y2="419.50" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="461.25" fill="#122e35">优先权单独增量</text>
+  <rect x="317.00" y="446.25" width="6.56" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="317.00" y1="438.25" x2="317.00" y2="472.25" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="475.00" y="461.25" fill="#c44a20">+1.67</text>
+  <text font-size="18" text-anchor="middle" font-weight="700" x="617.00" y="180.00" fill="#122e35">普通订单</text>
+  <rect x="555.99" y="231.75" width="19.01" height="18.00" fill="#007463" rx="3" />
+  <line x1="575.00" y1="223.75" x2="575.00" y2="257.75" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="733.00" y="246.75" fill="#007463">−4.85</text>
+  <rect x="497.00" y="303.25" width="78.00" height="18.00" fill="#007463" rx="3" />
+  <line x1="575.00" y1="295.25" x2="575.00" y2="329.25" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="733.00" y="318.25" fill="#007463">−19.89</text>
+  <rect x="497.79" y="374.75" width="77.21" height="18.00" fill="#007463" rx="3" />
+  <line x1="575.00" y1="366.75" x2="575.00" y2="400.75" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="733.00" y="389.75" fill="#007463">−19.69</text>
+  <rect x="575.00" y="446.25" width="0.79" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="575.00" y1="438.25" x2="575.00" y2="472.25" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="733.00" y="461.25" fill="#c44a20">+0.20</text>
+  <text font-size="18" text-anchor="middle" font-weight="700" x="875.00" y="180.00" fill="#122e35">优先申请订单</text>
+  <rect x="792.94" y="231.75" width="40.06" height="18.00" fill="#007463" rx="3" />
+  <line x1="833.00" y1="223.75" x2="833.00" y2="257.75" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="991.00" y="246.75" fill="#007463">−10.24</text>
+  <rect x="755.00" y="303.25" width="78.00" height="18.00" fill="#007463" rx="3" />
+  <line x1="833.00" y1="295.25" x2="833.00" y2="329.25" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="991.00" y="318.25" fill="#007463">−19.94</text>
+  <rect x="782.71" y="374.75" width="50.29" height="18.00" fill="#007463" rx="3" />
+  <line x1="833.00" y1="366.75" x2="833.00" y2="400.75" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="991.00" y="389.75" fill="#007463">−12.85</text>
+  <rect x="833.00" y="446.25" width="27.71" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="833.00" y1="438.25" x2="833.00" y2="472.25" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="991.00" y="461.25" fill="#c44a20">+7.08</text>
+  <line x1="42.00" y1="513.00" x2="982.00" y2="513.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="16" text-anchor="start" font-weight="400" x="42.00" y="547.00" fill="#4d6668">前 3 行与仅追加到末尾的规则比较，末行与普通灵活插入比较。每组 1,800 个单元等权。</text>
+  <text font-size="16" text-anchor="end" font-weight="400" x="982.00" y="547.00" fill="#4d6668">合成模拟</text>
+</svg>

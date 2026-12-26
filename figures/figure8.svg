@@ -1,0 +1,55 @@
+<svg font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 568" width="1024" height="568" role="img">
+  <title>退款后，平台能收到多少优先费？</title>
+  <desc>每次模拟的平均金额（元）　总收费等于退款与实收之和。未计入运营成本、骑手分成等支出。</desc>
+  <rect x="0.00" y="0.00" width="1024.00" height="568.00" fill="#f5f5ef" rx="12" />
+  <rect x="42.00" y="28.00" width="7.00" height="23.00" fill="#007463" rx="0" />
+  <text font-size="17" text-anchor="start" font-weight="700" x="61.00" y="46.00" fill="#007463">雨天配送实验   /   R37</text>
+  <text font-size="17" text-anchor="end" font-weight="400" x="982.00" y="46.00" fill="#4d6668">图 08   /   08</text>
+  <text font-size="32" text-anchor="start" font-weight="700" x="42.00" y="94.00" fill="#122e35">退款后，平台能收到多少优先费？</text>
+  <text font-size="19" text-anchor="start" font-weight="400" x="42.00" y="129.00" fill="#4d6668">每次模拟的平均金额（元）　总收费等于退款与实收之和。未计入运营成本、骑手分成等支出。</text>
+  <rect x="232.00" y="168.00" width="16.00" height="12.00" fill="#007463" rx="2" />
+  <text font-size="17" text-anchor="start" font-weight="400" x="256.00" y="181.00" fill="#007463">实收</text>
+  <rect x="336.00" y="168.00" width="16.00" height="12.00" fill="#c44a20" rx="2" />
+  <text font-size="17" text-anchor="start" font-weight="400" x="360.00" y="181.00" fill="#c44a20">退款</text>
+  <text font-size="18" text-anchor="end" font-weight="700" x="723.00" y="181.00" fill="#122e35">总收费</text>
+  <text font-size="18" text-anchor="end" font-weight="700" x="844.00" y="181.00" fill="#122e35">退款</text>
+  <text font-size="18" text-anchor="end" font-weight="700" x="965.00" y="181.00" fill="#122e35">实收</text>
+  <line x1="42.00" y1="202.00" x2="982.00" y2="202.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="236.00" fill="#122e35">基础优先</text>
+  <rect x="232.00" y="219.00" width="384.00" height="22.00" fill="#007463" rx="2" />
+  <rect x="616.00" y="219.00" width="0.00" height="22.00" fill="#c44a20" rx="2" />
+  <text font-size="19" text-anchor="end" font-weight="700" x="723.00" y="236.00" fill="#122e35">38.83</text>
+  <text font-size="19" text-anchor="end" font-weight="700" x="844.00" y="236.00" fill="#c44a20">0.00</text>
+  <text font-size="19" text-anchor="end" font-weight="700" x="965.00" y="236.00" fill="#007463">38.83</text>
+  <line x1="42.00" y1="259.00" x2="982.00" y2="259.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="293.00" fill="#122e35">保护全部旧单</text>
+  <rect x="232.00" y="276.00" width="0.00" height="22.00" fill="#007463" rx="2" />
+  <rect x="232.00" y="276.00" width="0.00" height="22.00" fill="#c44a20" rx="2" />
+  <text font-size="19" text-anchor="end" font-weight="700" x="723.00" y="293.00" fill="#122e35">0.00</text>
+  <text font-size="19" text-anchor="end" font-weight="700" x="844.00" y="293.00" fill="#c44a20">0.00</text>
+  <text font-size="19" text-anchor="end" font-weight="700" x="965.00" y="293.00" fill="#007463">0.00</text>
+  <line x1="42.00" y1="316.00" x2="982.00" y2="316.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="350.00" fill="#122e35">限制优先名额</text>
+  <rect x="232.00" y="333.00" width="247.21" height="22.00" fill="#007463" rx="2" />
+  <rect x="479.21" y="333.00" width="0.00" height="22.00" fill="#c44a20" rx="2" />
+  <text font-size="19" text-anchor="end" font-weight="700" x="723.00" y="350.00" fill="#122e35">25.00</text>
+  <text font-size="19" text-anchor="end" font-weight="700" x="844.00" y="350.00" fill="#c44a20">0.00</text>
+  <text font-size="19" text-anchor="end" font-weight="700" x="965.00" y="350.00" fill="#007463">25.00</text>
+  <line x1="42.00" y1="373.00" x2="982.00" y2="373.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="407.00" fill="#122e35">严格准入</text>
+  <rect x="232.00" y="390.00" width="32.96" height="22.00" fill="#007463" rx="2" />
+  <rect x="264.96" y="390.00" width="0.00" height="22.00" fill="#c44a20" rx="2" />
+  <text font-size="19" text-anchor="end" font-weight="700" x="723.00" y="407.00" fill="#122e35">3.33</text>
+  <text font-size="19" text-anchor="end" font-weight="700" x="844.00" y="407.00" fill="#c44a20">0.00</text>
+  <text font-size="19" text-anchor="end" font-weight="700" x="965.00" y="407.00" fill="#007463">3.33</text>
+  <line x1="42.00" y1="430.00" x2="982.00" y2="430.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="464.00" fill="#122e35">提速不足退款</text>
+  <rect x="232.00" y="447.00" width="154.92" height="22.00" fill="#007463" rx="2" />
+  <rect x="386.92" y="447.00" width="229.08" height="22.00" fill="#c44a20" rx="2" />
+  <text font-size="19" text-anchor="end" font-weight="700" x="723.00" y="464.00" fill="#122e35">38.83</text>
+  <text font-size="19" text-anchor="end" font-weight="700" x="844.00" y="464.00" fill="#c44a20">23.17</text>
+  <text font-size="19" text-anchor="end" font-weight="700" x="965.00" y="464.00" fill="#007463">15.67</text>
+  <line x1="42.00" y1="513.00" x2="982.00" y2="513.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="16" text-anchor="start" font-weight="400" x="42.00" y="547.00" fill="#4d6668">各随机种子等权，金额分别四舍五入。实收优先费不能代表平台利润。</text>
+  <text font-size="16" text-anchor="end" font-weight="400" x="982.00" y="547.00" fill="#4d6668">合成模拟</text>
+</svg>

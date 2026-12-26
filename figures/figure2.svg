@@ -1,0 +1,103 @@
+<svg font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 568" width="1024" height="568" role="img">
+  <title>别人申请优先时，自己申请有多大用？</title>
+  <desc>同一目标订单节约的时间（分钟）　正值表示更快。横轴为其他订单的申请比例设定。</desc>
+  <rect x="0.00" y="0.00" width="1024.00" height="568.00" fill="#f5f5ef" rx="12" />
+  <rect x="42.00" y="28.00" width="7.00" height="23.00" fill="#007463" rx="0" />
+  <text font-size="17" text-anchor="start" font-weight="700" x="61.00" y="46.00" fill="#007463">雨天配送实验   /   R36</text>
+  <text font-size="17" text-anchor="end" font-weight="400" x="982.00" y="46.00" fill="#4d6668">图 02   /   08</text>
+  <text font-size="32" text-anchor="start" font-weight="700" x="42.00" y="94.00" fill="#122e35">别人申请优先时，自己申请有多大用？</text>
+  <text font-size="19" text-anchor="start" font-weight="400" x="42.00" y="129.00" fill="#4d6668">同一目标订单节约的时间（分钟）　正值表示更快。横轴为其他订单的申请比例设定。</text>
+  <circle cx="99.0" cy="169.0" r="6" fill="#007463" />
+  <text font-size="17" text-anchor="start" font-weight="700" x="115.00" y="175.00" fill="#007463">自己申请的额外收益</text>
+  <circle cx="395.0" cy="169.0" r="6" fill="#c44a20" />
+  <text font-size="17" text-anchor="start" font-weight="700" x="411.00" y="175.00" fill="#c44a20">别人申请的影响</text>
+  <circle cx="691.0" cy="169.0" r="6" fill="#122e35" />
+  <text font-size="17" text-anchor="start" font-weight="700" x="707.00" y="175.00" fill="#122e35">两者合计（虚线）</text>
+  <line x1="99.00" y1="451.00" x2="944.00" y2="451.00" stroke="#d6dfda" stroke-width="1.5" />
+  <text font-size="17" text-anchor="end" font-weight="400" x="82.00" y="457.00" fill="#4d6668">-30</text>
+  <line x1="99.00" y1="390.50" x2="944.00" y2="390.50" stroke="#d6dfda" stroke-width="1.5" />
+  <text font-size="17" text-anchor="end" font-weight="400" x="82.00" y="396.50" fill="#4d6668">-20</text>
+  <line x1="99.00" y1="330.00" x2="944.00" y2="330.00" stroke="#d6dfda" stroke-width="1.5" />
+  <text font-size="17" text-anchor="end" font-weight="400" x="82.00" y="336.00" fill="#4d6668">-10</text>
+  <line x1="99.00" y1="269.50" x2="944.00" y2="269.50" stroke="#4d6668" stroke-width="1.5" />
+  <text font-size="17" text-anchor="end" font-weight="400" x="82.00" y="275.50" fill="#4d6668">0</text>
+  <line x1="99.00" y1="209.00" x2="944.00" y2="209.00" stroke="#d6dfda" stroke-width="1.5" />
+  <text font-size="17" text-anchor="end" font-weight="400" x="82.00" y="215.00" fill="#4d6668">10</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="99.00" y="488.00" fill="#4d6668">0%</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="183.50" y="488.00" fill="#4d6668">10%</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="268.00" y="488.00" fill="#4d6668">20%</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="352.50" y="488.00" fill="#4d6668">30%</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="437.00" y="488.00" fill="#4d6668">40%</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="521.50" y="488.00" fill="#4d6668">50%</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="606.00" y="488.00" fill="#4d6668">60%</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="690.50" y="488.00" fill="#4d6668">70%</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="775.00" y="488.00" fill="#4d6668">80%</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="859.50" y="488.00" fill="#4d6668">90%</text>
+  <text font-size="17" text-anchor="middle" font-weight="400" x="944.00" y="488.00" fill="#4d6668">100%</text>
+  <circle cx="99.0" cy="269.5" r="5" fill="#007463" />
+  <line x1="99.00" y1="269.50" x2="183.50" y2="301.77" stroke="#007463" stroke-width="3" />
+  <circle cx="183.5" cy="301.8" r="5" fill="#007463" />
+  <line x1="183.50" y1="301.77" x2="268.00" y2="385.61" stroke="#007463" stroke-width="3" />
+  <circle cx="268.0" cy="385.6" r="5" fill="#007463" />
+  <line x1="268.00" y1="385.61" x2="352.50" y2="391.36" stroke="#007463" stroke-width="3" />
+  <circle cx="352.5" cy="391.4" r="5" fill="#007463" />
+  <line x1="352.50" y1="391.36" x2="437.00" y2="403.76" stroke="#007463" stroke-width="3" />
+  <circle cx="437.0" cy="403.8" r="5" fill="#007463" />
+  <line x1="437.00" y1="403.76" x2="521.50" y2="365.90" stroke="#007463" stroke-width="3" />
+  <circle cx="521.5" cy="365.9" r="5" fill="#007463" />
+  <line x1="521.50" y1="365.90" x2="606.00" y2="420.60" stroke="#007463" stroke-width="3" />
+  <circle cx="606.0" cy="420.6" r="5" fill="#007463" />
+  <line x1="606.00" y1="420.60" x2="690.50" y2="368.42" stroke="#007463" stroke-width="3" />
+  <circle cx="690.5" cy="368.4" r="5" fill="#007463" />
+  <line x1="690.50" y1="368.42" x2="775.00" y2="365.44" stroke="#007463" stroke-width="3" />
+  <circle cx="775.0" cy="365.4" r="5" fill="#007463" />
+  <line x1="775.00" y1="365.44" x2="859.50" y2="328.54" stroke="#007463" stroke-width="3" />
+  <circle cx="859.5" cy="328.5" r="5" fill="#007463" />
+  <line x1="859.50" y1="328.54" x2="944.00" y2="314.02" stroke="#007463" stroke-width="3" />
+  <circle cx="944.0" cy="314.0" r="5" fill="#007463" />
+  <circle cx="99.0" cy="269.5" r="5" fill="#c44a20" />
+  <line x1="99.00" y1="269.50" x2="183.50" y2="268.89" stroke="#c44a20" stroke-width="3" />
+  <circle cx="183.5" cy="268.9" r="5" fill="#c44a20" />
+  <line x1="183.50" y1="268.89" x2="268.00" y2="271.42" stroke="#c44a20" stroke-width="3" />
+  <circle cx="268.0" cy="271.4" r="5" fill="#c44a20" />
+  <line x1="268.00" y1="271.42" x2="352.50" y2="275.35" stroke="#c44a20" stroke-width="3" />
+  <circle cx="352.5" cy="275.3" r="5" fill="#c44a20" />
+  <line x1="352.50" y1="275.35" x2="437.00" y2="266.37" stroke="#c44a20" stroke-width="3" />
+  <circle cx="437.0" cy="266.4" r="5" fill="#c44a20" />
+  <line x1="437.00" y1="266.37" x2="521.50" y2="282.56" stroke="#c44a20" stroke-width="3" />
+  <circle cx="521.5" cy="282.6" r="5" fill="#c44a20" />
+  <line x1="521.50" y1="282.56" x2="606.00" y2="276.10" stroke="#c44a20" stroke-width="3" />
+  <circle cx="606.0" cy="276.1" r="5" fill="#c44a20" />
+  <line x1="606.00" y1="276.10" x2="690.50" y2="268.44" stroke="#c44a20" stroke-width="3" />
+  <circle cx="690.5" cy="268.4" r="5" fill="#c44a20" />
+  <line x1="690.50" y1="268.44" x2="775.00" y2="278.02" stroke="#c44a20" stroke-width="3" />
+  <circle cx="775.0" cy="278.0" r="5" fill="#c44a20" />
+  <line x1="775.00" y1="278.02" x2="859.50" y2="267.18" stroke="#c44a20" stroke-width="3" />
+  <circle cx="859.5" cy="267.2" r="5" fill="#c44a20" />
+  <line x1="859.50" y1="267.18" x2="944.00" y2="282.20" stroke="#c44a20" stroke-width="3" />
+  <circle cx="944.0" cy="282.2" r="5" fill="#c44a20" />
+  <circle cx="99.0" cy="269.5" r="3" fill="#122e35" />
+  <line stroke-dasharray="7 5" x1="99.00" y1="269.50" x2="183.50" y2="301.16" stroke="#122e35" stroke-width="3" />
+  <circle cx="183.5" cy="301.2" r="3" fill="#122e35" />
+  <line stroke-dasharray="7 5" x1="183.50" y1="301.16" x2="268.00" y2="387.53" stroke="#122e35" stroke-width="3" />
+  <circle cx="268.0" cy="387.5" r="3" fill="#122e35" />
+  <line stroke-dasharray="7 5" x1="268.00" y1="387.53" x2="352.50" y2="397.21" stroke="#122e35" stroke-width="3" />
+  <circle cx="352.5" cy="397.2" r="3" fill="#122e35" />
+  <line stroke-dasharray="7 5" x1="352.50" y1="397.21" x2="437.00" y2="400.63" stroke="#122e35" stroke-width="3" />
+  <circle cx="437.0" cy="400.6" r="3" fill="#122e35" />
+  <line stroke-dasharray="7 5" x1="437.00" y1="400.63" x2="521.50" y2="378.95" stroke="#122e35" stroke-width="3" />
+  <circle cx="521.5" cy="379.0" r="3" fill="#122e35" />
+  <line stroke-dasharray="7 5" x1="521.50" y1="378.95" x2="606.00" y2="427.20" stroke="#122e35" stroke-width="3" />
+  <circle cx="606.0" cy="427.2" r="3" fill="#122e35" />
+  <line stroke-dasharray="7 5" x1="606.00" y1="427.20" x2="690.50" y2="367.36" stroke="#122e35" stroke-width="3" />
+  <circle cx="690.5" cy="367.4" r="3" fill="#122e35" />
+  <line stroke-dasharray="7 5" x1="690.50" y1="367.36" x2="775.00" y2="373.96" stroke="#122e35" stroke-width="3" />
+  <circle cx="775.0" cy="374.0" r="3" fill="#122e35" />
+  <line stroke-dasharray="7 5" x1="775.00" y1="373.96" x2="859.50" y2="326.22" stroke="#122e35" stroke-width="3" />
+  <circle cx="859.5" cy="326.2" r="3" fill="#122e35" />
+  <line stroke-dasharray="7 5" x1="859.50" y1="326.22" x2="944.00" y2="326.72" stroke="#122e35" stroke-width="3" />
+  <circle cx="944.0" cy="326.7" r="3" fill="#122e35" />
+  <line x1="42.00" y1="513.00" x2="982.00" y2="513.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="16" text-anchor="start" font-weight="400" x="42.00" y="547.00" fill="#4d6668">各随机种子等权。合计比较自己和他人都可申请的情景与无人申请的情景。</text>
+  <text font-size="16" text-anchor="end" font-weight="400" x="982.00" y="547.00" fill="#4d6668">合成模拟</text>
+</svg>

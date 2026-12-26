@@ -1,0 +1,71 @@
+<svg font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 568" width="1024" height="568" role="img">
+  <title>不同保护规则下，谁的时间发生变化？</title>
+  <desc>相对普通配送的分钟数变化。顾客按单平均，骑手按车队合计。各列按本列最大绝对值缩放。</desc>
+  <rect x="0.00" y="0.00" width="1024.00" height="568.00" fill="#f5f5ef" rx="12" />
+  <rect x="42.00" y="28.00" width="7.00" height="23.00" fill="#007463" rx="0" />
+  <text font-size="17" text-anchor="start" font-weight="700" x="61.00" y="46.00" fill="#007463">雨天配送实验   /   R37</text>
+  <text font-size="17" text-anchor="end" font-weight="400" x="982.00" y="46.00" fill="#4d6668">图 07   /   08</text>
+  <text font-size="32" text-anchor="start" font-weight="700" x="42.00" y="94.00" fill="#122e35">不同保护规则下，谁的时间发生变化？</text>
+  <text font-size="19" text-anchor="start" font-weight="400" x="42.00" y="129.00" fill="#4d6668">相对普通配送的分钟数变化。顾客按单平均，骑手按车队合计。各列按本列最大绝对值缩放。</text>
+  <text font-size="18" text-anchor="middle" font-weight="700" x="359.00" y="180.00" fill="#122e35">普通订单</text>
+  <line x1="42.00" y1="205.00" x2="982.00" y2="205.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="239.60" fill="#122e35">基础优先</text>
+  <rect x="317.00" y="224.60" width="78.00" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="317.00" y1="216.60" x2="317.00" y2="250.60" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="475.00" y="239.60" fill="#c44a20">+0.40</text>
+  <line x1="42.00" y1="262.20" x2="982.00" y2="262.20" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="296.80" fill="#122e35">保护全部旧单</text>
+  <rect x="317.00" y="281.80" width="0.00" height="18.00" fill="#4d6668" rx="3" />
+  <line x1="317.00" y1="273.80" x2="317.00" y2="307.80" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="475.00" y="296.80" fill="#4d6668">0</text>
+  <line x1="42.00" y1="319.40" x2="982.00" y2="319.40" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="354.00" fill="#122e35">限制优先名额</text>
+  <rect x="317.00" y="339.00" width="36.82" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="317.00" y1="331.00" x2="317.00" y2="365.00" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="475.00" y="354.00" fill="#c44a20">+0.19</text>
+  <line x1="42.00" y1="376.60" x2="982.00" y2="376.60" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="411.20" fill="#122e35">严格准入</text>
+  <rect x="317.00" y="396.20" width="17.35" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="317.00" y1="388.20" x2="317.00" y2="422.20" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="475.00" y="411.20" fill="#c44a20">+0.09</text>
+  <line x1="42.00" y1="433.80" x2="982.00" y2="433.80" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="18" text-anchor="start" font-weight="700" x="42.00" y="468.40" fill="#122e35">提速不足退款</text>
+  <rect x="317.00" y="453.40" width="78.00" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="317.00" y1="445.40" x2="317.00" y2="479.40" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="475.00" y="468.40" fill="#c44a20">+0.40</text>
+  <text font-size="18" text-anchor="middle" font-weight="700" x="617.00" y="180.00" fill="#122e35">优先申请订单</text>
+  <rect x="575.00" y="224.60" width="78.00" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="575.00" y1="216.60" x2="575.00" y2="250.60" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="733.00" y="239.60" fill="#c44a20">+9.49</text>
+  <rect x="575.00" y="281.80" width="0.00" height="18.00" fill="#4d6668" rx="3" />
+  <line x1="575.00" y1="273.80" x2="575.00" y2="307.80" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="733.00" y="296.80" fill="#4d6668">0</text>
+  <rect x="575.00" y="339.00" width="28.03" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="575.00" y1="331.00" x2="575.00" y2="365.00" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="733.00" y="354.00" fill="#c44a20">+3.41</text>
+  <rect x="575.00" y="396.20" width="3.14" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="575.00" y1="388.20" x2="575.00" y2="422.20" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="733.00" y="411.20" fill="#c44a20">+0.38</text>
+  <rect x="575.00" y="453.40" width="78.00" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="575.00" y1="445.40" x2="575.00" y2="479.40" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="733.00" y="468.40" fill="#c44a20">+9.49</text>
+  <text font-size="18" text-anchor="middle" font-weight="700" x="875.00" y="180.00" fill="#122e35">车队工作时间</text>
+  <rect x="833.00" y="224.60" width="78.00" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="833.00" y1="216.60" x2="833.00" y2="250.60" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="991.00" y="239.60" fill="#c44a20">+35.17</text>
+  <rect x="833.00" y="281.80" width="0.00" height="18.00" fill="#4d6668" rx="3" />
+  <line x1="833.00" y1="273.80" x2="833.00" y2="307.80" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="991.00" y="296.80" fill="#4d6668">0</text>
+  <rect x="833.00" y="339.00" width="29.68" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="833.00" y1="331.00" x2="833.00" y2="365.00" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="991.00" y="354.00" fill="#c44a20">+13.38</text>
+  <rect x="833.00" y="396.20" width="2.59" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="833.00" y1="388.20" x2="833.00" y2="422.20" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="991.00" y="411.20" fill="#c44a20">+1.17</text>
+  <rect x="833.00" y="453.40" width="78.00" height="18.00" fill="#c44a20" rx="3" />
+  <line x1="833.00" y1="445.40" x2="833.00" y2="479.40" stroke="#4d6668" stroke-width="1" />
+  <text font-size="18" text-anchor="end" font-weight="700" x="991.00" y="468.40" fill="#c44a20">+35.17</text>
+  <line x1="42.00" y1="513.00" x2="982.00" y2="513.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="16" text-anchor="start" font-weight="400" x="42.00" y="547.00" fill="#4d6668">负值表示耗时减少，正值表示耗时增加。列间单位口径不同，不可直接比较条形长度。</text>
+  <text font-size="16" text-anchor="end" font-weight="400" x="982.00" y="547.00" fill="#4d6668">合成模拟</text>
+</svg>

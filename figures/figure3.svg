@@ -1,0 +1,73 @@
+<svg font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 568" width="1024" height="568" role="img">
+  <title>天气与运力如何改变优先配送的效果？</title>
+  <desc>与普通配送相比，全体订单平均耗时变化（分钟/单）　负值表示更快，正值表示更慢。</desc>
+  <rect x="0.00" y="0.00" width="1024.00" height="568.00" fill="#f5f5ef" rx="12" />
+  <rect x="42.00" y="28.00" width="7.00" height="23.00" fill="#007463" rx="0" />
+  <text font-size="17" text-anchor="start" font-weight="700" x="61.00" y="46.00" fill="#007463">雨天配送实验   /   R38</text>
+  <text font-size="17" text-anchor="end" font-weight="400" x="982.00" y="46.00" fill="#4d6668">图 03   /   08</text>
+  <text font-size="32" text-anchor="start" font-weight="700" x="42.00" y="94.00" fill="#122e35">天气与运力如何改变优先配送的效果？</text>
+  <text font-size="19" text-anchor="start" font-weight="400" x="42.00" y="129.00" fill="#4d6668">与普通配送相比，全体订单平均耗时变化（分钟/单）　负值表示更快，正值表示更慢。</text>
+  <text font-size="18" text-anchor="middle" font-weight="700" x="217.00" y="178.00" fill="#122e35">6 名骑手</text>
+  <text font-size="18" text-anchor="middle" font-weight="700" x="385.00" y="178.00" fill="#122e35">8 名骑手</text>
+  <text font-size="18" text-anchor="middle" font-weight="700" x="553.00" y="178.00" fill="#122e35">10 名骑手</text>
+  <text font-size="18" text-anchor="middle" font-weight="700" x="721.00" y="178.00" fill="#122e35">12 名骑手</text>
+  <text font-size="18" text-anchor="middle" font-weight="700" x="889.00" y="178.00" fill="#122e35">14 名骑手</text>
+  <text font-size="19" text-anchor="start" font-weight="700" x="43.00" y="229.00" fill="#122e35">无雨</text>
+  <rect x="136.00" y="195.00" width="162.00" height="54.00" fill="#cb8d7e" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="217.00" y="229.00" fill="#122e35">+2.03</text>
+  <rect x="304.00" y="195.00" width="162.00" height="54.00" fill="#d8b3aa" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="385.00" y="229.00" fill="#122e35">+0.72</text>
+  <rect x="472.00" y="195.00" width="162.00" height="54.00" fill="#dec6c0" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="553.00" y="229.00" fill="#122e35">+0.31</text>
+  <rect x="640.00" y="195.00" width="162.00" height="54.00" fill="#e4d8d4" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="721.00" y="229.00" fill="#122e35">+0.09</text>
+  <rect x="808.00" y="195.00" width="162.00" height="54.00" fill="#e5dbd8" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="889.00" y="229.00" fill="#122e35">+0.06</text>
+  <text font-size="19" text-anchor="start" font-weight="700" x="43.00" y="289.00" fill="#122e35">小雨</text>
+  <rect x="136.00" y="255.00" width="162.00" height="54.00" fill="#c27360" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="217.00" y="289.00" fill="#fff">+3.27</text>
+  <rect x="304.00" y="255.00" width="162.00" height="54.00" fill="#ca8c7c" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="385.00" y="289.00" fill="#122e35">+2.08</text>
+  <rect x="472.00" y="255.00" width="162.00" height="54.00" fill="#d3a69b" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="553.00" y="289.00" fill="#122e35">+1.07</text>
+  <rect x="640.00" y="255.00" width="162.00" height="54.00" fill="#dabbb3" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="721.00" y="289.00" fill="#122e35">+0.53</text>
+  <rect x="808.00" y="255.00" width="162.00" height="54.00" fill="#dfc9c3" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="889.00" y="289.00" fill="#122e35">+0.27</text>
+  <text font-size="19" text-anchor="start" font-weight="700" x="43.00" y="349.00" fill="#122e35">中雨</text>
+  <rect x="136.00" y="315.00" width="162.00" height="54.00" fill="#bd6650" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="217.00" y="349.00" fill="#fff">+4.05</text>
+  <rect x="304.00" y="315.00" width="162.00" height="54.00" fill="#c27461" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="385.00" y="349.00" fill="#fff">+3.25</text>
+  <rect x="472.00" y="315.00" width="162.00" height="54.00" fill="#cb8d7e" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="553.00" y="349.00" fill="#122e35">+2.03</text>
+  <rect x="640.00" y="315.00" width="162.00" height="54.00" fill="#cf9b8e" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="721.00" y="349.00" fill="#122e35">+1.47</text>
+  <rect x="808.00" y="315.00" width="162.00" height="54.00" fill="#d6ada3" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="889.00" y="349.00" fill="#122e35">+0.89</text>
+  <text font-size="19" text-anchor="start" font-weight="700" x="43.00" y="409.00" fill="#122e35">大雨</text>
+  <rect x="136.00" y="375.00" width="162.00" height="54.00" fill="#ad371a" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="217.00" y="409.00" fill="#fff">+7.40</text>
+  <rect x="304.00" y="375.00" width="162.00" height="54.00" fill="#b65037" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="385.00" y="409.00" fill="#fff">+5.49</text>
+  <rect x="472.00" y="375.00" width="162.00" height="54.00" fill="#c27562" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="553.00" y="409.00" fill="#fff">+3.18</text>
+  <rect x="640.00" y="375.00" width="162.00" height="54.00" fill="#c78170" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="721.00" y="409.00" fill="#122e35">+2.55</text>
+  <rect x="808.00" y="375.00" width="162.00" height="54.00" fill="#d09c8f" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="889.00" y="409.00" fill="#122e35">+1.44</text>
+  <text font-size="19" text-anchor="start" font-weight="700" x="43.00" y="469.00" fill="#122e35">暴雨</text>
+  <rect x="136.00" y="435.00" width="162.00" height="54.00" fill="#b2452a" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="217.00" y="469.00" fill="#fff">+6.28</text>
+  <rect x="304.00" y="435.00" width="162.00" height="54.00" fill="#b04125" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="385.00" y="469.00" fill="#fff">+6.62</text>
+  <rect x="472.00" y="435.00" width="162.00" height="54.00" fill="#bb614b" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="553.00" y="469.00" fill="#fff">+4.35</text>
+  <rect x="640.00" y="435.00" width="162.00" height="54.00" fill="#bf6c58" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="721.00" y="469.00" fill="#fff">+3.67</text>
+  <rect x="808.00" y="435.00" width="162.00" height="54.00" fill="#c98979" rx="5" />
+  <text font-size="21" text-anchor="middle" font-weight="700" x="889.00" y="469.00" fill="#122e35">+2.22</text>
+  <line x1="42.00" y1="513.00" x2="982.00" y2="513.00" stroke="#d6dfda" stroke-width="1" />
+  <text font-size="16" text-anchor="start" font-weight="400" x="42.00" y="547.00" fill="#4d6668">颜色越深，变化幅度越大。雨强是模拟参数，未换算为现实降水量。</text>
+  <text font-size="16" text-anchor="end" font-weight="400" x="982.00" y="547.00" fill="#4d6668">合成模拟</text>
+</svg>

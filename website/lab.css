@@ -73,6 +73,10 @@
 .lab-accounts dl { display:grid; grid-template-columns:1fr auto; font-size:14px; margin:14px 0 }
 .lab-accounts :is(dt,dd) { margin:0; padding-block:8px; border-bottom:1px solid var(--line) }
 .lab-accounts dd { text-align:right; font-family:var(--mono); font-weight:600 }
+html:lang(en) .lab-compare button { white-space:normal; text-align:left }
+html:lang(en) .lab-accounts dt { padding-right:12px }
+html:lang(en) .lab-accounts dd { white-space:nowrap }
+html:lang(en) .lab-controls { grid-template-columns:1.8fr 1fr 1.25fr 1.1fr }
 @media(max-width:960px) {
   .topbar { padding-block:8px }
   .view-switch a { padding:5px 11px }
@@ -106,4 +110,24 @@
   #fleet-chart em { font-size:11px }
   .lab-controls select { font-size:12px; padding-inline:4px }
   #lab-rule { font-size:13px }
+}
+@media(max-width:960px) {
+  html:lang(en) .lab-controls { grid-template-columns:1.4fr 1fr }
+  html:lang(en) .time-row { grid-template-columns:78px 1fr 64px }
+  html:lang(en) .time-axis { padding-inline:83px 69px }
+}
+@media(max-width:650px) {
+  html:lang(en) .lab-controls { grid-template-columns:1fr 1fr }
+  html:lang(en) .lab-controls label:first-child,html:lang(en) .lab-controls label:last-of-type { grid-column:1/-1 }
+  html:lang(en) .lab-controls select { padding-inline:5px; font-size:13px }
+  html:lang(en) .view-switch a { font-size:13px }
+  html:lang(en) .lab-compare th:first-child { width:26% }
+}
+@media(max-width:400px) {
+  html:lang(en) .view-switch a { padding:7px 2px; gap:4px; font-size:12px }
+  html:lang(en) .lab-controls { grid-template-columns:1fr }
+  html:lang(en) .time-axis { padding:0; grid-template-columns:1fr 1fr }
+  html:lang(en) .time-axis span:nth-child(2) { display:none }
+  html:lang(en) .lab-compare :is(td,th) { font-size:10.5px; padding-inline:2px }
+  html:lang(en) .lab-compare button { font-size:11px }
 }

@@ -1,6 +1,6 @@
 # 下雨天，多花 5 元，外卖真的会更快吗？
 
-[**双城模拟**](https://meigume.github.io/rainy-priority-delivery-simulation/)　·　[**专送实验室**](https://meigume.github.io/rainy-priority-delivery-simulation/#dedicated)　·　[研究报告](docs/report.md)　·　[研究背景](docs/literature.md)　·　[English](README_EN.md)　·　[下载](https://github.com/meigume/rainy-priority-delivery-simulation/releases/latest)
+[**双城模拟**](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=zh)　·　[**专送实验室**](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=zh#dedicated)　·　[研究报告](docs/report.md)　·　[研究背景](docs/literature.md)　·　[English](README_EN.md)　·　[下载](https://github.com/meigume/rainy-priority-delivery-simulation/releases/latest)
 
 下着大雨，你在宿舍点了一份外卖。结账时有个选项，多付 5 元可以申请优先配送。你最想知道的可能是，**要是我没点这个选项，同一份饭会几点送到？**
 
@@ -10,7 +10,7 @@
 >
 > 我让同一批顾客、商家和骑手在不同的派单规则下度过同一个雨天。平台可以把你的订单往前排，也可以预留一名骑手专门送你的餐。前一种安排可能被后来的订单打乱，后一种安排会减少其他人能用的骑手。实验发现，专送能不能让你更快拿到餐，很大程度上取决于普通配送原来怎么派单。有时申请者省了时间，其他人却多等了。换一种派单方式，两边都可能更慢。
 
-想动手试试，可以在[双城模拟](https://meigume.github.io/rainy-priority-delivery-simulation/)里追踪一笔订单，也可以在[专送实验室](https://meigume.github.io/rainy-priority-delivery-simulation/#dedicated)里切换 735 组实验结果。想了解研究思路，从下面这份外卖开始。
+想动手试试，可以在[双城模拟](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=zh)里追踪一笔订单，也可以在[专送实验室](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=zh#dedicated)里切换 735 组实验结果。点击网页右上角的 **English / 中文** 即可切换语言，当前实验设置和回放进度会保留。完整研究报告及下方静态图表使用中文。
 
 ## 别人都能申请时，我也该申请吗？
 
@@ -61,7 +61,7 @@
 
 ## 为什么换个派单方法，专送的效果就反过来了？
 
-打开[专送实验室](https://meigume.github.io/rainy-priority-delivery-simulation/#dedicated)，保留高峰大雨、需求增加 30%、24 名骑手和独占专送。把派单方法从「兼顾全车队」改成「优先考虑新单」。
+打开[专送实验室](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=zh#dedicated)，保留高峰大雨、需求增加 30%、24 名骑手和独占专送。把派单方法从「兼顾全车队」改成「优先考虑新单」。
 
 | 相对各自的普通配送 | 申请者 | 未申请者 | 900 笔成交中至少提前 5 分钟 |
 |---|---:|---:|---:|
@@ -78,7 +78,7 @@
 
 ## 预计会快，最后就一定快吗？
 
-打开[模拟网页](https://meigume.github.io/rainy-priority-delivery-simulation/)，默认种子为 42。点击播放，观察两张地图上的骑手。选中一笔获准订单，跳到下单时刻，对照当场预计提速与最终送达。然后把右边的规则切到「限制优先名额」，看看同一笔订单发生了什么。
+打开[模拟网页](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=zh)，默认种子为 42。点击播放，观察两张地图上的骑手。选中一笔获准订单，跳到下单时刻，对照当场预计提速与最终送达。然后把 B 图的规则切到「限制优先名额」，看看同一笔订单发生了什么。
 
 网页直接在浏览器计算。每一个雨量档位都代表一组假设的行驶时间。改变价格只影响收费，申请意愿由独立参数控制。下载后双击 [website/index.html](website/index.html) 也可以离线运行。
 
@@ -151,6 +151,8 @@ python -B -m unittest discover -s tests -p "*.py"
 node tests/test_web.js
 node tests/test_lab.js
 ```
+
+如果已安装 Chrome 和 Playwright，还可以运行 `node tests/test_i18n.js` 检查中英切换、回放状态、不同屏幕宽度和两种语言下的实验结果。
 
 ## 文件导航
 

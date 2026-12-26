@@ -1,6 +1,6 @@
 # Will paying an extra ¥5 get your food delivered faster in the rain?
 
-[**Twin-city simulator**](https://meigume.github.io/rainy-priority-delivery-simulation/) · [**Dedicated delivery lab**](https://meigume.github.io/rainy-priority-delivery-simulation/#dedicated) · [Research report](docs/report.md) · [Research background](docs/literature.md) · [中文](README.md) · [Download](https://github.com/meigume/rainy-priority-delivery-simulation/releases/latest)
+[**Twin-city simulator**](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=en) · [**Dedicated delivery lab**](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=en#dedicated) · [Research report](docs/report.md) · [Research background](docs/literature.md) · [中文](README.md) · [Download](https://github.com/meigume/rainy-priority-delivery-simulation/releases/latest)
 
 It’s pouring outside and you’re ordering dinner from your dorm room. At checkout, you can request priority delivery for an extra five yuan. You wonder, **“When would this same meal arrive if I skipped the upgrade?”**
 
@@ -10,7 +10,7 @@ In real life, the courier only delivers your meal once. On a computer, we can re
 >
 > I gave the same customers, restaurants and couriers the same rainy afternoon under different dispatch rules. A platform can move your order up the route or reserve a courier for your meal. Later orders can undo the first advantage. The second option leaves fewer couriers available for everyone else. In these simulations, whether a dedicated courier saves you time depends heavily on how the platform handles ordinary deliveries. Under one rule, people who requested the upgrade saved time while others waited longer. Under another, both groups waited longer.
 
-Follow one order in the [twin-city simulator](https://meigume.github.io/rainy-priority-delivery-simulation/) or explore 735 precomputed comparisons in the [dedicated delivery lab](https://meigume.github.io/rainy-priority-delivery-simulation/#dedicated). The interactive controls, chart labels and detailed reports are in Chinese. To see how the research works, start with one meal.
+Follow one order in the [twin-city simulator](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=en) or explore 735 precomputed comparisons in the [dedicated delivery lab](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=en#dedicated). Use **中文 / English** in the top right to switch languages without losing your settings or replay position. The full research report and the static figures below are in Chinese.
 
 ## If others can request priority, should I ask for it too?
 
@@ -61,7 +61,7 @@ The project uses three models. The **original model** traces what happened to pr
 
 ## Why does the effect of dedicated delivery reverse when dispatch changes?
 
-Open the [dedicated delivery lab](https://meigume.github.io/rainy-priority-delivery-simulation/#dedicated). Keep the defaults of heavy rain, 30% extra peak demand, 24 couriers and dedicated delivery. Change the dispatch method from fleet-wide time (兼顾全车队) to fastest for the new order (优先考虑新单).
+Open the [dedicated delivery lab](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=en#dedicated). Keep the defaults of heavy rain, 30% extra peak demand, 24 couriers and dedicated delivery. Change the dispatch method from **Fleet-wide time** to **Fastest new order**.
 
 | Compared with ordinary delivery under the same dispatch rule | Customers who requested priority | Other customers | At least 5 minutes earlier, out of 900 purchases |
 |---|---:|---:|---:|
@@ -78,7 +78,7 @@ When dispatch accounts for the whole fleet, ordinary shared delivery already wor
 
 ## Does a faster forecast mean an earlier delivery?
 
-Open the [twin-city simulator](https://meigume.github.io/rainy-priority-delivery-simulation/) with the default seed of 42. Press play and watch the couriers on both maps. Select an approved request, jump to the moment the order came in and compare the initial forecast with the actual delivery. Then switch the right-hand city to the priority cap (限制优先名额) and follow the same order again.
+Open the [twin-city simulator](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=en) with the default seed of 42. Press play and watch the couriers on both maps. Select an approved request, jump to the moment the order came in and compare the initial forecast with the actual delivery. Then switch map B to **Priority cap** and follow the same order again.
 
 The simulation runs in your browser. Each rainfall setting represents an assumed travel time. Changing the fee affects the bill, while a separate control sets how often people request priority. To run it offline, download the project and open [website/index.html](website/index.html).
 
@@ -151,6 +151,8 @@ python -B -m unittest discover -s tests -p "*.py"
 node tests/test_web.js
 node tests/test_lab.js
 ```
+
+For an optional browser check, run `node tests/test_i18n.js` with Chrome and Playwright installed. It checks language switching, replay state, screen widths and the lab results in both languages.
 
 ## Find your way around the repository
 

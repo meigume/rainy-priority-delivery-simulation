@@ -14,5 +14,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Run all self-checks and reproduction reviews
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test the simulator and replay samples
+        run: |
+          node tests/test_web.js
+          python -B -m unittest discover -s tests
+      - name: Regenerate street experiments and charts
+        run: |
+          python -B run_simulation.py
+          git diff --exit-code -- results figures
+  history:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run previous self-checks and reproduction reviews
+        working-directory: archive
         run: python run_all_checks.py

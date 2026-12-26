@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e37">
+  <meta name="description" content="在相同的雨天、订单与运力下，对比普通配送和优先配送。修改参数，跟踪一份外卖，查看不同规则对送达时间与取消率的影响。">
+  <title>多花 5 元，外卖会更快吗？ · 雨天外卖实验室</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" aria-hidden="true">
+          <path d="M9 19a6.5 6.5 0 0 1 0-13 9 9 0 0 1 16.7 3A5 5 0 1 1 27 19H9Z" fill="currentColor" stroke="none"/>
+          <path d="m10 23-3 6m11-6-5 10m13-10-3 6"/>
+        </svg>
+        雨天外卖实验室
+      </div>
+      <nav aria-label="项目资料">
+        <a href="https://github.com/meigume/rainy-priority-delivery-simulation/blob/main/docs/report.md">研究报告</a>
+        <a href="https://github.com/meigume/rainy-priority-delivery-simulation">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro" id="intro">
+      <div>
+        <h1><span id="headline">多花 5 元</span>，外卖会更快吗？</h1>
+        <p>同一批订单、同一组骑手，两种派单规则。拖动时间轴，看看每一单的去向。</p>
+      </div>
+      <a class="mobile-link" id="params" href="#settings">调整条件 ↓</a>
+      <button id="shuffle" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-3m4-6c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg>
+        换一批订单
+      </button>
+    </div>
+    <noscript>需要启用 JavaScript 才能在本机进行模拟。</noscript>
+    <div id="error" role="alert" hidden></div>
+    <div class="lab">
+      <form id="settings">
+        <div class="line">
+          <h2>实验条件</h2>
+          <a class="mobile-link" href="#intro">返回地图 ↑</a>
+          <button type="reset" class="text-button">恢复默认</button>
+        </div>
+        <label for="policy">右图的优先规则</label>
+        <select id="policy">
+          <option value="priority">基础优先</option>
+          <option value="protect">保护全部旧单</option>
+          <option value="quota">限制优先名额</option>
+          <option value="dynamic">严格准入</option>
+          <option value="refund">提速不足退款</option>
+        </select>
+        <p id="rule"></p>
+        <fieldset>
+          <legend>降雨程度</legend>
+          <div class="weather">
+            <label><input type="radio" name="rain" value="0"><span>无雨</span></label>
+            <label><input type="radio" name="rain" value="1"><span>小雨</span></label>
+            <label><input type="radio" name="rain" value="2" checked><span>中雨</span></label>
+            <label><input type="radio" name="rain" value="3"><span>大雨</span></label>
+            <label><input type="radio" name="rain" value="4"><span>暴雨</span></label>
+          </div>
+        </fieldset>
+        <div id="ranges"></div>
+        <p class="hint">价格只影响收费。耐心设为关闭时，顾客不会主动取消。</p>
+        <div class="line seed">
+          <label for="seed">随机种子</label>
+          <input type="number" id="seed" min="0" max="4294967295" value="42" step="1" required>
+        </div>
+        <details id="advanced">
+          <summary>扩展参数 <span id="changed"></span></summary>
+          <div id="budget-control"></div>
+          <p class="hint">上限用于每次优先插单的预计延迟，不约束累计耗时。</p>
+          <label><input id="longTail" type="checkbox">长尾备餐</label>
+          <p class="hint">平均备餐仍约 6 分钟，部分订单等待更久。</p>
+          <label><input id="refuse" type="checkbox">允许骑手拒绝长绕行</label>
+          <p class="hint">忙碌骑手拒绝使现有路线延长超过 2 千米的安排，空闲骑手照常接单。</p>
+        </details>
+      </form>
+      <section class="display" aria-label="同步配送回放">
+        <div class="maps">
+          <article class="map">
+            <div class="line">
+              <h2><span>A</span> 普通配送</h2>
+              <div class="live" id="liveA"></div>
+            </div>
+            <canvas id="mapA" width="616" height="460" role="img" aria-label="普通配送模拟地图"></canvas>
+          </article>
+          <article class="map alternative">
+            <div class="line">
+              <h2><span>B</span> <b id="mode">基础优先</b></h2>
+              <div class="live" id="liveB"></div>
+            </div>
+            <canvas id="mapB" width="616" height="460" role="img" aria-label="优先配送模拟地图"></canvas>
+          </article>
+        </div>
+        <div class="legend">
+          <span><i class="rider"></i>骑手与近期路线</span><span><i class="shop"></i>待取餐</span><span><i class="home"></i>待送达</span><span><i class="focus"></i>追踪订单</span>
+        </div>
+        <div class="transport">
+          <button id="play" aria-label="播放" title="播放" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path id="play-icon" d="M7 4v16l13-8z"/></svg>
+          </button>
+          <button id="restart" type="button" aria-label="回到起点" title="回到起点">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5v14M19 5 8 12l11 7z"/></svg>
+          </button>
+          <output id="now" for="timeline">0:00</output>
+          <input type="range" id="timeline" aria-label="已模拟时间" min="0" step="0.01" max="90" value="0">
+          <span id="end"></span>
+          <select id="speed" aria-label="每秒播放的模拟分钟数" title="每秒播放的模拟分钟数">
+            <option value="1">1 分/秒</option>
+            <option value="3" selected>3 分/秒</option>
+            <option value="6">6 分/秒</option>
+            <option value="12">12 分/秒</option>
+          </select>
+        </div>
+        <div class="tracker">
+          <div class="track-picker">
+            <label for="track">追踪一单</label>
+            <select id="track" aria-label="追踪订单"></select>
+          </div>
+          <div class="tracking">
+            <p><b class="badge">A</b><span id="trackA"></span></p>
+            <p class="alternative"><b class="badge">B</b><span id="trackB"></span></p>
+          </div>
+          <button type="button" id="jump">跳到下单时刻</button>
+        </div>
+        <p id="track-result"></p>
+      </section>
+    </div>
+    <section class="results" aria-labelledby="result-title">
+      <div class="line">
+        <h2 id="result-title">整批订单的最终结果</h2>
+        <span id="batch"></span>
+      </div>
+      <p id="takeaway" aria-live="polite"></p>
+      <table>
+        <thead><tr><th scope="col">指标</th><th scope="col">A 普通配送</th><th id="modeB" scope="col">B 基础优先</th><th scope="col">变化 B − A</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="note">耗时从下单算到送达。P95 表示约 95% 的已送达订单在这段时间内完成。两边分别统计已送达订单，取消会改变样本。取消率变化以百分点计。获准后收费，取消全退。实收未扣除配送等成本。</p>
+      <details>
+        <summary>怎样读懂这次实验？</summary>
+        <p>A 和 B 使用相同的订单、出餐时间、骑手起点和天气。A 也能把新订单插入已有路线。B 会为申请者寻找额外提速机会，只有符合条件的订单才能获得优先安排。</p>
+        <p>申请比例是每笔订单申请优先的概率。同一批申请者在 A 中依然按普通规则配送。申请者的平均耗时包含未获准的订单。B 中的预计提速以派单当时改走普通路线为参照，最终提速与 A 中同一笔订单的实际到达时间比较。先前与后续调度都会影响两者的差距。</p>
+        <p>每段街道长 250 米。地图显示最近 6 分钟的路线。黄色圆环标出追踪订单的下一处取送地点和已指派的骑手。时间轴显示模拟开始后经过的分钟与秒数。</p>
+        <p>每批订单在 90 分钟内陆续到达，模拟一直运行至所有订单送达或取消。只有尚未取餐的订单可以因等待过久而取消。切换随机种子可检查结论是否依赖某一批订单。</p>
+        <p>这是一座合成路网。天气、价格和时长均为模型设定。单次模拟无法代表真实平台效果，正式实验设计与多批次结果请见<a href="https://github.com/meigume/rainy-priority-delivery-simulation/blob/main/docs/report.md">研究报告</a>。</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap"><span>雨天外卖实验室 · 合成模拟</span><a href="https://github.com/meigume/rainy-priority-delivery-simulation">查看源代码 ↗</a></footer>
+</body>
+</html>

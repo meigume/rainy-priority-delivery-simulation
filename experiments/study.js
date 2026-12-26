@@ -104,4 +104,3 @@ function study() {
 }
 if(require.main===module) process.stdout.write(JSON.stringify(study()));
 module.exports={checked,compare,personal};
-

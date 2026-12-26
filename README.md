@@ -144,6 +144,14 @@ python -B run_simulation.py --full --jobs 4
 
 两条命令会更新相应的 `results/` 和 `figures/` 文件。建议在干净副本中运行。详见[核验说明](docs/validation.md)。
 
+在仓库根目录运行以下命令即可执行自动测试。
+
+```bash
+python -B -m unittest discover -s tests -p "*.py"
+node tests/test_web.js
+node tests/test_lab.js
+```
+
 ## 文件导航
 
 | 想看什么 | 从这里开始 |
@@ -160,3 +168,7 @@ python -B run_simulation.py --full --jobs 4
 | 历史推导、失败案例和版本记录 | [原版 V1–R34](archive/README.md) |
 
 历史内容保持原样，早期结论以对应版本的设定为限。当前版本的口径和更正请看[研究报告](docs/report.md)。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。Copyright (c) 2026 meigume。

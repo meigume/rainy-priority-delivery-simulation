@@ -28,3 +28,6 @@ __pycache__/
 /versions/r34/formal_main_v1/cells/
 # R34 测试专用临时目录（运行时自建自清理）
 /versions/r34/_test_tmp/
+/archive/versions/r34/formal_main_v1/cells/
+/archive/versions/r34/_test_tmp/
+/work/

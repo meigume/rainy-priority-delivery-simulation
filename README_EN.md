@@ -2,6 +2,8 @@
 
 [**Twin-city simulator**](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=en) · [**Dedicated delivery lab**](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=en#dedicated) · [Research report](docs/report.md) · [Research background](docs/literature.md) · [中文](README.md) · [Download](https://github.com/meigume/rainy-priority-delivery-simulation/releases/latest)
 
+**[Play six delivery games](https://meigume.github.io/rainy-priority-delivery-simulation/arcade/)** (Chinese) · [Rules and local multiplayer](docs/雨城游戏厅.md) · [Download the main branch with games](https://github.com/meigume/rainy-priority-delivery-simulation/archive/refs/heads/main.zip)
+
 It’s pouring outside and you’re ordering dinner from your dorm room. At checkout, you can request priority delivery for an extra five yuan. You wonder, **“When would this same meal arrive if I skipped the upgrade?”**
 
 In real life, the courier only delivers your meal once. On a computer, we can replay the same afternoon. Using synthetic orders, we ask three questions. How much time do paying customers save? Does anyone else have to wait longer? When couriers are scarce, should the platform keep selling priority?

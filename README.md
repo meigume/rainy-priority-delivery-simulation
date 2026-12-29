@@ -2,6 +2,8 @@
 
 [**双城模拟**](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=zh)　·　[**专送实验室**](https://meigume.github.io/rainy-priority-delivery-simulation/?lang=zh#dedicated)　·　[研究报告](docs/report.md)　·　[研究背景](docs/literature.md)　·　[English](README_EN.md)　·　[下载](https://github.com/meigume/rainy-priority-delivery-simulation/releases/latest)
 
+**[进入雨城游戏厅](https://meigume.github.io/rainy-priority-delivery-simulation/arcade/)**　六款中文小游戏，从花 5 元抢优先到指挥全城应对暴雨。[玩法、计分与多人联机](docs/雨城游戏厅.md) · [下载含游戏的主分支源码](https://github.com/meigume/rainy-priority-delivery-simulation/archive/refs/heads/main.zip)
+
 下着大雨，你在宿舍点了一份外卖。结账时有个选项，多付 5 元可以申请优先配送。你最想知道的可能是，**要是我没点这个选项，同一份饭会几点送到？**
 
 现实中，一份饭只能送一次。在计算机里，我们可以让同一个下午重来几遍。这个项目用合成订单研究三个问题。付费的人能省多少时间？其他人会不会多等？骑手不够时，平台还应该继续卖优先服务吗？

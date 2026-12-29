@@ -35,6 +35,12 @@
         rider:null, assigned:null, pickup:null, delivered:null, cancelled:null, accepted:false, gain:0};
     }).sort((a,b)=>a.at-b.at);
     orders.forEach((o,id)=>{o.id=id;});
+    // 游戏按到达顺序提交全体选择，不改变原模拟的随机数序列。
+    if(c.requests!==undefined) {
+      if(c.focus!==null || c.policy==="refund" || !Array.isArray(c.requests) || c.requests.length!==orders.length ||
+         orders.some(o=>typeof c.requests[o.id]!=="boolean")) throw RangeError("订单选择无效");
+      orders.forEach(o=>{o.applicant=c.requests[o.id];});
+    }
     if(c.focus!==null) orders[Math.floor(c.orders/2)].applicant=c.focus;
     return {initial,orders};
   }
